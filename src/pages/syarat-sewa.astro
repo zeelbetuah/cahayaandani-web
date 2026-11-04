@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, waLink } from '../data/site.js';
+---
+<Layout
+  title="Syarat & Ketentuan Sewa Mobil | Cahaya Andani"
+  description="Dokumen yang diperlukan, biaya yang belum termasuk, asuransi, dan ketentuan umum sewa mobil Cahaya Andani."
+>
+  <PageHead title="Syarat & Ketentuan Sewa" subtitle="Ringkasan ketentuan umum. Detail final disepakati saat pemesanan." />
+  <section>
+    <div class="container narrow">
+      <p class="notice">Draf awal berdasarkan FAQ. Pemilik perlu memeriksa dan menyesuaikan sebelum situs dipublikasikan.</p>
+
+      <h2>1. Dokumen untuk sewa lepas kunci</h2>
+      <ul>
+        <li>KTP</li>
+        <li>SIM A yang masih berlaku</li>
+        <li>Kartu identitas kerja / ID card</li>
+        <li>Verifikasi media sosial atau alamat domisili</li>
+        <li>Deposit jaminan, dikembalikan setelah masa sewa selesai</li>
+      </ul>
+
+      <h2>2. Biaya</h2>
+      <ul>
+        <li>Tarif sewa belum termasuk BBM, tol, parkir, dan tips pengemudi.</li>
+        <li>Paket all-in khusus korporat dapat mencakup biaya tersebut sesuai kesepakatan.</li>
+      </ul>
+
+      <h2>3. Asuransi & risiko</h2>
+      <ul>
+        <li>Armada umumnya dilindungi asuransi All Risk atau Collision Damage Waiver (CDW).</li>
+        <li>Penyewa menanggung biaya risiko sendiri (own risk/bengkel fee) per kejadian.</li>
+        <li>Perlindungan tidak berlaku jika ada kelalaian hukum, misalnya mengemudi di bawah pengaruh alkohol atau melanggar rambu lalu lintas.</li>
+      </ul>
+
+      <h2>4. Sewa jangka panjang</h2>
+      <ul>
+        <li>Servis rutin, penggantian suku cadang aus, dan perpanjangan STNK diurus penyedia rental.</li>
+        <li>Unit pengganti diberikan jika terjadi kendala mesin (paket bulanan).</li>
+      </ul>
+
+      <div class="card help">
+        <h3>Ada yang ingin ditanyakan?</h3>
+        <p class="muted">{site.legalName} siap membantu 24 jam.</p>
+        <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .narrow { max-width: 780px; }
+  h2 { text-align: left; font-size: 1.2rem; margin: 26px 0 10px; }
+  ul { padding-left: 22px; color: var(--muted); }
+  li { margin-bottom: 4px; }
+  .notice { background: #fff6dd; border: 1px solid var(--gold); border-radius: 8px; padding: 10px 14px; font-size: .88rem; }
+  .help { margin-top: 32px; text-align: center; display: grid; gap: 10px; justify-items: center; }
+</style>

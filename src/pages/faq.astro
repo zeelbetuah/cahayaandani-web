@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import { faqGroups, faqSchema } from '../data/faq.js';
+import { waLink } from '../data/site.js';
+---
+<Layout
+  title="FAQ Sewa Mobil Tanjungpinang, Bintan & Batam | Cahaya Andani"
+  description="Pertanyaan umum seputar syarat sewa, biaya BBM/tol, sewa bulanan, perawatan, dan asuransi rental mobil Cahaya Andani."
+>
+  <PageHead title="Pertanyaan Umum (FAQ)" subtitle="Jawaban cepat seputar penyewaan kendaraan kami." />
+  <section>
+    <div class="container narrow">
+      {faqGroups.map((g) => (
+        <div class="group">
+          <h2>{g.title}</h2>
+          {g.items.map((i) => (
+            <details class="card">
+              <summary>{i.q}</summary>
+              <p>{i.a}</p>
+            </details>
+          ))}
+        </div>
+      ))}
+      <div class="card help">
+        <h3>Masih ada pertanyaan?</h3>
+        <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener">Tanya via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Layout>
+
+<style>
+  .narrow { max-width: 780px; }
+  .group h2 { text-align: left; font-size: 1.25rem; margin: 28px 0 12px; }
+  details { margin-bottom: 10px; padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+  details p { margin-top: 10px; color: var(--muted); }
+  .help { margin-top: 32px; text-align: center; display: grid; gap: 10px; justify-items: center; }
+</style>

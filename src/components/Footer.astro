@@ -1,0 +1,37 @@
+---
+import { site, footerLinks } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container grid grid-3">
+    <div>
+      <h3>{site.legalName}</h3>
+      <p>{site.motto}. Penyedia rental mobil dan paket wisata di Kepulauan Riau.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <ul>{footerLinks.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <h3>Area Layanan</h3>
+      <ul>{site.areas.map((a) => <li>{a}</li>)}</ul>
+    </div>
+    <div>
+      <h3>Kontak</h3>
+      <ul>
+        {site.phones.map((p) => <li>📱 {p}</li>)}
+        <li>📸 <a href={site.instagramUrl} target="_blank" rel="noopener">Instagram</a></li>
+        <li>👍 <a href={site.facebookUrl} target="_blank" rel="noopener">Facebook</a></li>
+        <li>📍 <a href={site.mapsUrl} target="_blank" rel="noopener">Google Maps</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">Copyright © {year} {site.legalName}. All Rights Reserved.</p>
+</footer>
+<style>
+  .footer { background: var(--navy-dark); color: #cfd9e5; padding: 40px 0 16px; font-size: .92rem; }
+  .footer h3 { color: #fff; margin-bottom: 10px; font-size: 1rem; }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 4px; }
+  .copy { text-align: center; margin-top: 28px; font-size: .8rem; color: #8ea3b8; }
+</style>

@@ -1,0 +1,29 @@
+---
+import { site, nav, waLink } from '../data/site.js';
+---
+<div class="topbar">
+  <div class="container topbar-in">
+    <span>📞 {site.phones.join(' | ')}</span>
+    <span>🕒 {site.hours}</span>
+    <span>📍 {site.areas.join(' | ')}</span>
+  </div>
+</div>
+<header class="header">
+  <div class="container header-in">
+    <a href="/" class="brand">🚗 {site.name}</a>
+    <nav class="nav">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .topbar { background: var(--navy-dark); color: #dbe5f0; font-size: .82rem; padding: 6px 0; }
+  .topbar-in { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; }
+  .header { background: var(--navy); position: sticky; top: 0; z-index: 40; }
+  .header-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 10px; padding-bottom: 10px; }
+  .brand { color: #fff; font-weight: 700; font-size: 1.15rem; }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+  .nav a:not(.btn) { color: #fff; font-size: .92rem; }
+  .nav .btn { padding: 8px 16px; font-size: .9rem; }
+</style>
