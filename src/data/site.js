@@ -1,28 +1,14 @@
 // =====================================================
-// DATA SITUS - edit di sini untuk mengubah isi situs
-// (Nanti di Sesi 4 data ini dipindah ke CMS /admin)
+// DATA SITUS
+// Data yang diedit lewat CMS (/admin) ada di folder src/content/:
+//   settings.json, testimonials.json, faq.json, syarat.json, armada/
+// File ini hanya memuat data tetap (menu, layanan) dan fungsi bantu.
 // =====================================================
 
-export const site = {
-  name: 'Cahaya Andani Rent Car',
-  legalName: 'CV Berkah Cahaya Andani',
-  motto: 'We Prepare The Best For You',
-  // Nomor WhatsApp utama untuk booking (format internasional tanpa + atau 0)
-  whatsapp: '6282284340488',
-  // Nomor telepon yang tampil di situs
-  phones: ['0823-9196-6565', '0823-8577-5444'],
-  instagram: 'cahaya_andani_rentcar_travel',
-  instagramUrl: 'https://www.instagram.com/cahaya_andani_rentcar_travel/',
-  facebookUrl: 'https://www.facebook.com/cahaya.andani.car.rent/',
-  mapsUrl: 'https://maps.app.goo.gl/SaSbEM6yzGDKg1ZJ9',
-  hours: 'Layanan 24 Jam (Senin - Minggu)',
-  address:
-    'Perumahan Bandara Asri Blok C2 No. 25, Batu IX, Tanjungpinang Timur, Kota Tanjungpinang, Kepulauan Riau 29122',
-  areas: ['Tanjungpinang', 'Pulau Bintan', 'Batam'],
-  startingPrice: 'Rp250.000',
-  defaultMessage:
-    'Halo Cahaya Andani Rent Car, saya ingin bertanya mengenai ketersediaan unit sewa mobil / paket wisata Bintan.',
-};
+import settings from '../content/settings.json';
+import testimonialData from '../content/testimonials.json';
+
+export const site = settings;
 
 export const waLink = (message = site.defaultMessage) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
@@ -85,9 +71,4 @@ export const services = [
   },
 ];
 
-// Data armada ada di src/data/fleet.js
-
-export const testimonials = [
-  { text: 'Layanan sangat memuaskan, driver tepat waktu dan paham jalanan di Bintan & Tanjungpinang. Sangat merekomendasikan Cahaya Andani untuk kunjungan dinas maupun liburan!', by: 'Kunjungan Dinas Instansi Government' },
-  { text: 'Full Day All-In package was awesome! Seamless transfer from ferry terminal to Lagoi Bay.', by: 'Tourist from Singapore' },
-];
+export const testimonials = testimonialData.items;

@@ -1,0 +1,19 @@
+{
+  "order": 20,
+  "name": "Toyota Avanza / Xenia",
+  "category": "MPV",
+  "seats": 7,
+  "transmission": "Manual / Automatic",
+  "priceSelf": 300000,
+  "priceDriver": 500000,
+  "priceNote": "BBM tidak termasuk",
+  "suitable": "Keluarga kecil, urusan bisnis",
+  "features": [
+    "AC",
+    "Audio",
+    "Bagasi luas"
+  ],
+  "image": "https://res.cloudinary.com/mufautoshow/image/upload/f_auto,f_auto/w_1200/v1641778708/moas/news/1641778701_toyota-all-new-avanza-vs-daihatsu-all-new-xenia-lebih-baik-mana.png",
+  "featured": true,
+  "dummy": true
+}

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import { site, waLink } from '../data/site.js';
+import syarat from '../content/syarat.json';
 ---
 <Layout
   title="Syarat & Ketentuan Sewa Mobil | Cahaya Andani"
@@ -10,35 +11,14 @@ import { site, waLink } from '../data/site.js';
   <PageHead title="Syarat & Ketentuan Sewa" subtitle="Ringkasan ketentuan umum. Detail final disepakati saat pemesanan." />
   <section>
     <div class="container narrow">
-      <p class="notice">Draf awal berdasarkan FAQ. Pemilik perlu memeriksa dan menyesuaikan sebelum situs dipublikasikan.</p>
+      {syarat.notice && <p class="notice">{syarat.notice}</p>}
 
-      <h2>1. Dokumen untuk sewa lepas kunci</h2>
-      <ul>
-        <li>KTP</li>
-        <li>SIM A yang masih berlaku</li>
-        <li>Kartu identitas kerja / ID card</li>
-        <li>Verifikasi media sosial atau alamat domisili</li>
-        <li>Deposit jaminan, dikembalikan setelah masa sewa selesai</li>
-      </ul>
-
-      <h2>2. Biaya</h2>
-      <ul>
-        <li>Tarif sewa belum termasuk BBM, tol, parkir, dan tips pengemudi.</li>
-        <li>Paket all-in khusus korporat dapat mencakup biaya tersebut sesuai kesepakatan.</li>
-      </ul>
-
-      <h2>3. Asuransi & risiko</h2>
-      <ul>
-        <li>Armada umumnya dilindungi asuransi All Risk atau Collision Damage Waiver (CDW).</li>
-        <li>Penyewa menanggung biaya risiko sendiri (own risk/bengkel fee) per kejadian.</li>
-        <li>Perlindungan tidak berlaku jika ada kelalaian hukum, misalnya mengemudi di bawah pengaruh alkohol atau melanggar rambu lalu lintas.</li>
-      </ul>
-
-      <h2>4. Sewa jangka panjang</h2>
-      <ul>
-        <li>Servis rutin, penggantian suku cadang aus, dan perpanjangan STNK diurus penyedia rental.</li>
-        <li>Unit pengganti diberikan jika terjadi kendala mesin (paket bulanan).</li>
-      </ul>
+      {syarat.sections.map((sec, i) => (
+        <>
+          <h2>{i + 1}. {sec.title}</h2>
+          <ul>{sec.items.map((it) => <li>{it}</li>)}</ul>
+        </>
+      ))}
 
       <div class="card help">
         <h3>Ada yang ingin ditanyakan?</h3>

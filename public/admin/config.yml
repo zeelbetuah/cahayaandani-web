@@ -1,0 +1,125 @@
+# Konfigurasi CMS (Sveltia CMS, format sama dengan Decap CMS)
+# PENTING: ganti GANTI-USERNAME dengan nama akun GitHub pemilik repo.
+# Contoh: jika alamat repo https://github.com/budi/cahayaandani-web maka isi: budi/cahayaandani-web
+
+backend:
+  name: github
+  repo: zeelbetuah/cahayaandani-web
+  branch: main
+
+site_url: https://cahayaandanirentcar.pages.dev
+display_url: https://cahayaandanirentcar.pages.dev
+
+# Foto yang diunggah disimpan di public/armada dan tampil sebagai /armada/namafile
+media_folder: public/armada
+public_folder: /armada
+
+locale: id
+
+collections:
+  # ---------------------------------------------------------------
+  # ARMADA: satu file per mobil
+  # ---------------------------------------------------------------
+  - name: armada
+    label: Armada (Mobil)
+    label_singular: Mobil
+    folder: src/content/armada
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{name}} | {{category}}"
+    sortable_fields: [order, name, category]
+    fields:
+      - { label: Nama Mobil, name: name, widget: string }
+      - label: Kategori
+        name: category
+        widget: select
+        options: ["City Car", "MPV", "Premium MPV", "Van"]
+      - { label: Jumlah Kursi, name: seats, widget: number, value_type: int, min: 1 }
+      - label: Transmisi
+        name: transmission
+        widget: select
+        options: ["Manual", "Automatic", "Manual / Automatic"]
+      - { label: Harga Lepas Kunci per Hari (Rp, kosongkan jika tidak ada), name: priceSelf, widget: number, value_type: int, required: false }
+      - { label: Harga Dengan Driver per Hari (Rp, kosongkan jika tidak ada), name: priceDriver, widget: number, value_type: int, required: false }
+      - { label: Catatan Harga (contoh BBM tidak termasuk), name: priceNote, widget: string, required: false }
+      - { label: Cocok Untuk, name: suitable, widget: string }
+      - { label: Fasilitas, name: features, widget: list, required: false }
+      - { label: Foto Mobil, name: image, widget: image, required: false }
+      - { label: Tampil di Beranda, name: featured, widget: boolean, default: false }
+      - { label: Tandai sebagai Data Contoh (label kuning), name: dummy, widget: boolean, default: false }
+      - { label: Urutan (angka kecil tampil lebih dulu), name: order, widget: number, value_type: int, default: 100 }
+
+  # ---------------------------------------------------------------
+  # PENGATURAN & HALAMAN
+  # ---------------------------------------------------------------
+  - name: halaman
+    label: Pengaturan & Halaman
+    files:
+      - name: perusahaan
+        label: Info Perusahaan & Kontak
+        file: src/content/settings.json
+        format: json
+        fields:
+          - { label: Nama Brand, name: name, widget: string }
+          - { label: Nama Legal Perusahaan, name: legalName, widget: string }
+          - { label: Motto, name: motto, widget: string }
+          - { label: Nomor WhatsApp Booking (format 628xxxxxxxx, tanpa + dan spasi), name: whatsapp, widget: string }
+          - { label: Nomor Telepon yang Tampil, name: phones, widget: list }
+          - { label: Jam Operasional, name: hours, widget: string }
+          - { label: Alamat Kantor, name: address, widget: text }
+          - { label: Area Layanan, name: areas, widget: list }
+          - { label: Username Instagram (tanpa @), name: instagram, widget: string }
+          - { label: Link Instagram, name: instagramUrl, widget: string }
+          - { label: Link Facebook, name: facebookUrl, widget: string }
+          - { label: Link Google Maps, name: mapsUrl, widget: string }
+          - { label: Harga Mulai (teks), name: startingPrice, widget: string }
+          - { label: Pesan Otomatis WhatsApp, name: defaultMessage, widget: text }
+
+      - name: faq
+        label: FAQ
+        file: src/content/faq.json
+        format: json
+        fields:
+          - label: Kelompok Pertanyaan
+            name: groups
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Judul Kelompok, name: title, widget: string }
+              - label: Pertanyaan
+                name: items
+                widget: list
+                summary: "{{fields.q}}"
+                fields:
+                  - { label: Pertanyaan, name: q, widget: string }
+                  - { label: Jawaban, name: a, widget: text }
+
+      - name: syarat
+        label: Syarat & Ketentuan Sewa
+        file: src/content/syarat.json
+        format: json
+        fields:
+          - { label: Catatan di Atas Halaman (kosongkan untuk menyembunyikan), name: notice, widget: text, required: false }
+          - label: Bagian
+            name: sections
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Judul Bagian, name: title, widget: string }
+              - { label: Poin-poin, name: items, widget: list }
+
+      - name: testimoni
+        label: Testimoni Pelanggan
+        file: src/content/testimonials.json
+        format: json
+        fields:
+          - label: Testimoni
+            name: items
+            widget: list
+            summary: "{{fields.by}}"
+            fields:
+              - { label: Isi Testimoni, name: text, widget: text }
+              - { label: Dari (contoh Wisatawan dari Singapura), name: by, widget: string }

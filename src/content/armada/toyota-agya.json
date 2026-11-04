@@ -1,0 +1,19 @@
+{
+  "order": 10,
+  "name": "Toyota Agya / Brio",
+  "category": "City Car",
+  "seats": 5,
+  "transmission": "Manual / Automatic",
+  "priceSelf": 250000,
+  "priceDriver": 450000,
+  "priceNote": "BBM tidak termasuk",
+  "suitable": "Perjalanan dalam kota, pasangan, bisnis singkat",
+  "features": [
+    "AC",
+    "Audio",
+    "Irit BBM"
+  ],
+  "image": "https://imgcdnblog.carbay.com/wp-content/uploads/2023/03/27081758/Toyota-agya-vs-honda-brio.jpeg",
+  "featured": false,
+  "dummy": true
+}

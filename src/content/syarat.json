@@ -1,0 +1,37 @@
+{
+  "notice": "Draf awal berdasarkan FAQ. Pemilik perlu memeriksa dan menyesuaikan sebelum situs dipublikasikan.",
+  "sections": [
+    {
+      "title": "Dokumen untuk sewa lepas kunci",
+      "items": [
+        "KTP",
+        "SIM A yang masih berlaku",
+        "Kartu identitas kerja / ID card",
+        "Verifikasi media sosial atau alamat domisili",
+        "Deposit jaminan, dikembalikan setelah masa sewa selesai"
+      ]
+    },
+    {
+      "title": "Biaya",
+      "items": [
+        "Tarif sewa belum termasuk BBM, tol, parkir, dan tips pengemudi.",
+        "Paket all-in khusus korporat dapat mencakup biaya tersebut sesuai kesepakatan."
+      ]
+    },
+    {
+      "title": "Asuransi & risiko",
+      "items": [
+        "Armada umumnya dilindungi asuransi All Risk atau Collision Damage Waiver (CDW).",
+        "Penyewa menanggung biaya risiko sendiri (own risk/bengkel fee) per kejadian.",
+        "Perlindungan tidak berlaku jika ada kelalaian hukum, misalnya mengemudi di bawah pengaruh alkohol atau melanggar rambu lalu lintas."
+      ]
+    },
+    {
+      "title": "Sewa jangka panjang",
+      "items": [
+        "Servis rutin, penggantian suku cadang aus, dan perpanjangan STNK diurus penyedia rental.",
+        "Unit pengganti diberikan jika terjadi kendala mesin (paket bulanan)."
+      ]
+    }
+  ]
+}

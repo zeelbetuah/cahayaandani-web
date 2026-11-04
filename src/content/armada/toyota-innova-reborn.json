@@ -1,0 +1,20 @@
+{
+  "order": 30,
+  "name": "Toyota Innova Reborn",
+  "category": "Premium MPV",
+  "seats": 7,
+  "transmission": "Automatic",
+  "priceSelf": null,
+  "priceDriver": 750000,
+  "priceNote": "Dengan driver, BBM tidak termasuk",
+  "suitable": "Tamu VVIP, perjalanan dinas, keluarga premium",
+  "features": [
+    "AC double blower",
+    "Kursi nyaman",
+    "Audio",
+    "Bagasi luas"
+  ],
+  "image": "https://res.cloudinary.com/mufautoshow/image/upload/f_auto,f_auto/w_1200/v1608086374/moas/news/1604391565_toyota-innova-reborn-ini-dia-spesifikasi-dan-fitur-barunya.jpg",
+  "featured": true,
+  "dummy": true
+}

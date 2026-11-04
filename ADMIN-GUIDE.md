@@ -1,0 +1,109 @@
+# ADMIN-GUIDE.md - Panduan mengelola isi situs lewat /admin
+
+Alamat panel: https://cahayaandanirentcar.pages.dev/admin (nanti: cahayaandanirentcar.com/admin)
+
+Lewat panel ini kamu bisa mengubah: mobil dan harga, foto, kontak, nomor WhatsApp, FAQ, syarat sewa, dan testimoni. Tanpa coding.
+Setiap kali kamu menekan **Publish**, perubahan tersimpan ke GitHub lalu Cloudflare memperbarui situs otomatis (sekitar 1 sampai 2 menit).
+
+---
+
+## Bagian 1. Pengaturan awal (dilakukan SEKALI oleh pemilik repo)
+
+1. Buka GitHub, masuk ke repo `cahayaandani-web`.
+2. Unggah file baru dari Sesi 4 (lihat daftar di bawah), lalu **Commit changes**.
+3. Buka file `public/admin/config.yml` di GitHub, klik ikon pensil (Edit).
+4. Cari baris `repo: GANTI-USERNAME/cahayaandani-web`. Ganti `GANTI-USERNAME` dengan nama akun GitHub pemilik repo.
+   Contoh: alamat repo `https://github.com/budi/cahayaandani-web` maka tulis `repo: budi/cahayaandani-web`.
+5. Klik **Commit changes**. Tunggu Cloudflare selesai membangun ulang (1 sampai 2 menit).
+
+File yang diunggah di Sesi 4 (timpa jika sudah ada):
+- `public/admin/index.html`, `public/admin/config.yml`
+- folder `src/content/` (semua isinya)
+- `src/data/site.js`, `src/data/faq.js`, `src/data/fleet.js`
+- `src/pages/syarat-sewa.astro`
+- `ADMIN-GUIDE.md`, `PLAN.md`, `SETUP.md`
+
+PENTING: setelah CMS aktif, isi folder `src/content/` adalah data hidup yang kamu ubah lewat /admin. Jangan menimpanya lagi dari komputer. Saya juga tidak akan mengirim ulang file di folder itu.
+
+---
+
+## Bagian 2. Mengundang pengelola kedua
+
+Dilakukan pemilik repo.
+1. Di GitHub, buka repo `cahayaandani-web`, lalu **Settings** > **Collaborators** > **Add people**.
+2. Masukkan username GitHub atau email pengelola kedua, klik **Add**.
+3. Pengelola kedua membuka email dari GitHub dan klik **Accept invitation**.
+
+Pengelola kedua perlu akun GitHub gratis (github.com). Halaman masuk GitHub biasanya menyediakan tombol **Continue with Google**, jadi bisa memakai Gmail yang sama.
+
+---
+
+## Bagian 3. Membuat token untuk login ke /admin
+
+Token adalah "kunci" yang ditempel sekali di /admin. Setiap pengelola membuat token sendiri. Jangan dibagikan ke orang lain.
+
+### 3A. Pemilik repo (token terbatas, lebih aman)
+
+1. GitHub: klik foto profil (kanan atas) > **Settings**.
+2. Gulir ke bawah, klik **Developer settings** > **Personal access tokens** > **Fine-grained tokens**.
+3. Klik **Generate new token**.
+4. Isi:
+   - **Token name:** `cms-cahaya-andani`
+   - **Expiration:** pilih 90 hari atau lebih (setelah habis, buat ulang token baru)
+   - **Repository access:** pilih **Only select repositories**, lalu pilih `cahayaandani-web`
+   - **Permissions** > **Repository permissions** > **Contents:** pilih **Read and write**
+5. Klik **Generate token**, lalu **salin token** yang muncul (hanya tampil sekali).
+
+### 3B. Pengelola kedua (collaborator)
+
+GitHub saat ini belum mengizinkan token "fine-grained" dipakai oleh collaborator pada repo milik akun pribadi lain. Karena itu pengelola kedua memakai token klasik:
+
+1. GitHub: foto profil > **Settings** > **Developer settings** > **Personal access tokens** > **Tokens (classic)**.
+2. Klik **Generate new token** > **Generate new token (classic)**.
+3. Isi:
+   - **Note:** `cms-cahaya-andani`
+   - **Expiration:** 90 hari atau lebih
+   - **Select scopes:** centang **repo**
+4. Klik **Generate token**, lalu **salin token** (hanya tampil sekali).
+
+Catatan keamanan: token klasik berlaku untuk semua repo yang bisa diakses akun itu. Pakai akun GitHub khusus untuk pekerjaan ini dan jangan menyimpan token di chat atau email.
+Alternatif yang lebih rapi untuk jangka panjang: pindahkan repo ke GitHub Organization gratis, sehingga semua pengelola bisa memakai token terbatas. Beri tahu saya jika ingin ini.
+
+---
+
+## Bagian 4. Masuk dan mengedit
+
+1. Buka `https://cahayaandanirentcar.pages.dev/admin`.
+2. Pilih **Sign In with Token** (atau **Login dengan GitHub token**), tempel token, klik masuk. Browser mengingatnya, jadi tidak perlu mengulang di perangkat yang sama.
+3. Menu kiri:
+   - **Armada (Mobil):** tambah, ubah, atau hapus mobil, atur harga, unggah foto
+   - **Pengaturan & Halaman:** info perusahaan dan kontak, FAQ, syarat sewa, testimoni
+4. Ubah isian lalu klik **Save** / **Publish**. Tunggu 1 sampai 2 menit, lalu muat ulang situs.
+
+### Menambah mobil baru
+1. **Armada (Mobil)** > **New Mobil**.
+2. Isi nama, kategori, kursi, transmisi, harga, dan unggah foto.
+3. Biarkan "Tandai sebagai Data Contoh" mati jika data sudah asli.
+4. **Tampil di Beranda** dinyalakan hanya untuk mobil unggulan (disarankan 3).
+5. Publish.
+
+### Mengganti label "Data contoh"
+Pada tiap mobil, matikan opsi **Tandai sebagai Data Contoh**. Label kuning di situs hilang.
+
+### Foto mobil
+Gunakan JPG, landscape (rasio 16:10), lebar sekitar 1200 px, ukuran di bawah 500 KB agar situs cepat.
+
+### Mengganti nomor WhatsApp booking
+**Pengaturan & Halaman** > **Info Perusahaan & Kontak** > **Nomor WhatsApp Booking**. Format `628xxxxxxxxx`, tanpa `+`, spasi, atau `0` di depan. Semua tombol WhatsApp di situs ikut berubah.
+
+---
+
+## Jika ada masalah
+
+| Masalah | Solusi |
+|---|---|
+| "Failed to load config" atau gagal masuk | Pastikan `repo:` di `config.yml` sudah benar (Bagian 1 langkah 4). |
+| "Bad credentials" / token ditolak | Token salah, kedaluwarsa, atau izin kurang. Buat token baru (Bagian 3). |
+| "Not Found" setelah masuk | Akun belum menjadi collaborator, atau undangan belum diterima (Bagian 2). |
+| Perubahan belum tampil | Tunggu 2 menit lalu muat ulang (Ctrl+F5). Cek tab **Deployments** di Cloudflare. |
+| Situs error setelah mengedit | Cloudflare menyimpan versi lama. Kirim tangkapan layar ke saya. |

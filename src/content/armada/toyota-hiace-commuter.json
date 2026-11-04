@@ -1,0 +1,20 @@
+{
+  "order": 40,
+  "name": "Toyota Hiace Commuter",
+  "category": "Van",
+  "seats": 14,
+  "transmission": "Manual",
+  "priceSelf": null,
+  "priceDriver": 1300000,
+  "priceNote": "Dengan driver & BBM",
+  "suitable": "Rombongan wisata, outing perusahaan, group tour",
+  "features": [
+    "AC",
+    "Audio",
+    "Bagasi besar",
+    "Cocok rombongan"
+  ],
+  "image": "https://d1g6w7sntckt92.cloudfront.net/public/images/car_gallery_images/B17HCQ4YCm6pCsdObfEETjYXYQJziN4YZokMuh0H.jpg",
+  "featured": true,
+  "dummy": true
+}

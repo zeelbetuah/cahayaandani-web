@@ -1,6 +1,6 @@
 # PLAN.md - cahayaandanirentcar.com
 
-Stack: Astro + Decap CMS + Cloudflare Pages
+Stack: Astro + Sveltia CMS (format Decap) + Cloudflare Pages
 Booking: tombol WhatsApp
 Bahasa: ID + EN
 Status: DISETUJUI, sedang dikerjakan
@@ -12,9 +12,9 @@ Kamu tidak perlu coding. Semua kode saya yang buat. Tugasmu: buat akun, siapkan 
 | Sesi | Isi | Hasil | Status |
 |------|-----|-------|--------|
 | 1 | Kerangka situs + desain dasar (beranda, header, footer) | Situs tampil di komputer | SELESAI |
-| 2 | Halaman armada (daftar mobil, harga, foto) + tombol WA per mobil | Katalog jalan | BERJALAN |
-| 3 | Halaman: Tentang, Kontak (+ Google Maps), Syarat Sewa, FAQ | Halaman lengkap | MENUNGGU TES |
-| 4 | Pasang CMS di /admin (edit mobil, harga, artikel tanpa coding) | Kamu bisa edit sendiri | - |
+| 2 | Halaman armada (daftar mobil, harga, foto) + tombol WA per mobil | Katalog jalan | SELESAI |
+| 3 | Halaman: Tentang, Kontak (+ Google Maps), Syarat Sewa, FAQ | Halaman lengkap | SELESAI (online) |
+| 4 | Pasang CMS Sveltia di /admin (login token GitHub, 2 pengelola) | Kamu bisa edit sendiri | MENUNGGU TES |
 | 5 | Bahasa Inggris (EN): tombol ID/EN, semua halaman dan CMS dua bahasa | Wisatawan SG/MY bisa baca | - |
 | 6 | SEO dasar (judul, deskripsi, sitemap, Google Local) | Siap muncul di Google | - |
 | 7 | Deploy ke Cloudflare Pages + sambungkan domain | Situs online | - |
