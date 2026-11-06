@@ -29,6 +29,15 @@ Tanpa foto, situs menampilkan gambar placeholder.
 ## Memasang online
 Lihat `CLOUDFLARE.md`.
 
+## Logo dan ikon
+- Logo header: `public/logo.png` (latar terang). Logo footer: `public/logo-white.png` (teks putih, untuk latar gelap).
+- Ikon tab browser: `public/favicon.png` (192 x 192). Ikon layar HP iPhone: `public/apple-touch-icon.png` (180 x 180).
+- Mengganti logo: timpa file di atas dengan nama sama (PNG transparan, lebar sekitar 700 px).
+- Ikon tampilan (telepon, jam, mobil, dan lain-lain): file SVG di `src/icons/` (Lucide, lisensi ISC; WhatsApp/Instagram/Facebook dari Simple Icons, CC0).
+- Menambah ikon: unduh SVG dari https://lucide.dev, simpan di `src/icons/nama.svg`, panggil dengan `<Icon name="nama" />`.
+- Warna tema ada di bagian atas `src/styles/global.css` (`--accent` merah logo, `--ink` hitam arang).
+- `public/favicon.svg` lama sudah tidak dipakai dan boleh dihapus.
+
 ## Isi folder
 - `src/data/site.js` : menu, layanan, dan fungsi bantu (data tetap)
 - `src/content/` : data yang diedit lewat CMS

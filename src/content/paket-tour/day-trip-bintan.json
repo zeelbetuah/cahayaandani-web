@@ -1,0 +1,36 @@
+{
+  "order": 10,
+  "name": "Paket Day Trip ke Bintan",
+  "type": "Day Trip",
+  "duration": "1 Hari",
+  "minPax": 4,
+  "priceAdult": 330000,
+  "priceChild": null,
+  "priceNote": "Minimal 4 peserta",
+  "meetingPoint": "Pelabuhan Tanjung Uban (pagi). Jemput di hotel area Lagoi atau pelabuhan Tanjungpinang bisa diatur.",
+  "summary": "Wisata sehari keliling ikon Bintan: patung Buddha tidur, gurun pasir, danau biru, hingga pantai Lagoi.",
+  "itinerary": [
+    "Kumpul di Pelabuhan Tanjung Uban",
+    "Sleeping Buddha (Tanjung Uban)",
+    "Gurun Pasir Bintan",
+    "Danau Biru",
+    "Lagoi Bay",
+    "Makan siang di Pujasera Lagoi",
+    "Treasure Bay Bintan",
+    "Antar kembali ke Pelabuhan Tanjung Uban"
+  ],
+  "includes": [
+    "Tiket masuk wisata",
+    "Makan siang",
+    "Transportasi + driver",
+    "Pemandu wisata",
+    "Dokumentasi",
+    "Air mineral"
+  ],
+  "excludes": [
+    "Pengeluaran pribadi"
+  ],
+  "image": "https://res.klook.com/image/upload/w_500,h_313,c_fill,q_85/activities/mw6147xnzsrgex4zpa64.jpg",
+  "featured": true,
+  "dummy": true
+}

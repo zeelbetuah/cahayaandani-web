@@ -1,13 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CarCard from '../components/CarCard.astro';
+import TourCard from '../components/TourCard.astro';
+import Icon from '../components/Icon.astro';
 import { site, waLink, pickupLocations, serviceTypes, whyUs, services, testimonials } from '../data/site.js';
 import { fleet } from '../data/fleet.js';
+import { tours } from '../data/tours.js';
 const featured = fleet.filter((c) => c.featured);
+const featuredTours = tours.filter((t) => t.featured);
 ---
 <Layout
-  title="Sewa Mobil & Travel Terpercaya di Tanjungpinang, Bintan & Batam | Cahaya Andani"
-  description="Rental mobil lepas kunci, dengan driver, paket wisata one day trip Bintan, dan layanan korporat VVIP. Mulai Rp250.000/hari."
+  title="Sewa Mobil & Travel Terpercaya di Tanjungpinang, Bintan & Batam"
+  description="Rental mobil lepas kunci, dengan driver, paket tour Bintan, dan layanan korporat VVIP. Mulai Rp250.000/hari."
 >
   <section class="hero">
     <div class="container">
@@ -31,7 +35,7 @@ const featured = fleet.filter((c) => c.featured);
         <label>Tanggal Selesai
           <input type="date" name="selesai" required />
         </label>
-        <button type="submit" class="btn btn-gold">Pesan via WhatsApp</button>
+        <button type="submit" class="btn btn-accent">Pesan via WhatsApp</button>
       </form>
     </div>
   </section>
@@ -41,7 +45,7 @@ const featured = fleet.filter((c) => c.featured);
       <h2>Mengapa Memilih Cahaya Andani?</h2>
       <div class="grid grid-3">
         {whyUs.map((w) => (
-          <div class="card"><h3>{w.icon} {w.title}</h3><p class="muted">{w.text}</p></div>
+          <div class="card"><span class="icon-badge"><Icon name={w.icon} size="24px" /></span><h3>{w.title}</h3><p class="muted">{w.text}</p></div>
         ))}
       </div>
     </div>
@@ -52,7 +56,12 @@ const featured = fleet.filter((c) => c.featured);
       <h2>Layanan Utama Kami</h2>
       <div class="grid grid-3">
         {services.map((s) => (
-          <div class="card"><h3>{s.title}</h3><ul>{s.points.map((p) => <li>{p}</li>)}</ul></div>
+          <div class="card">
+            <h3>{s.title}</h3>
+            <ul class:list={[s.points.some((p) => typeof p !== 'string') && 'icon-list']}>
+              {s.points.map((p) => typeof p === 'string' ? <li>{p}</li> : <li><Icon name={p.icon} /> <span>{p.text}</span></li>)}
+            </ul>
+          </div>
         ))}
       </div>
     </div>
@@ -64,11 +73,21 @@ const featured = fleet.filter((c) => c.featured);
       <div class="grid grid-3">
         {featured.map((car) => <CarCard car={car} />)}
       </div>
-      <p class="more"><a class="btn btn-gold" href="/armada">Lihat Semua Armada</a></p>
+      <p class="more"><a class="btn btn-accent" href="/armada">Lihat Semua Armada</a></p>
     </div>
   </section>
 
-  <section class="alt">
+  <section id="paket-tour" class="alt">
+    <div class="container">
+      <h2>Paket Tour Populer</h2>
+      <div class="grid grid-3">
+        {featuredTours.map((tour) => <TourCard tour={tour} />)}
+      </div>
+      <p class="more"><a class="btn btn-accent" href="/paket-tour">Lihat Semua Paket Tour</a></p>
+    </div>
+  </section>
+
+  <section>
     <div class="container">
       <h2>Testimoni Pelanggan</h2>
       <div class="grid grid-3">
@@ -93,10 +112,10 @@ const featured = fleet.filter((c) => c.featured);
     <div class="container narrow">
       <h2>Kontak & Lokasi</h2>
       <p><strong>{site.legalName}</strong></p>
-      <p>📍 {site.address}</p>
-      {site.phones.map((p) => <p>📱 {p}</p>)}
-      <p>📸 <a href={site.instagramUrl} target="_blank" rel="noopener">Instagram @{site.instagram}</a></p>
-      <p><a class="btn btn-gold" href="/kontak">Peta & Kontak Lengkap</a></p>
+      <p><Icon name="map-pin" /> {site.address}</p>
+      {site.phones.map((p) => <p><Icon name="phone" /> {p}</p>)}
+      <p><Icon name="instagram" /> <a href={site.instagramUrl} target="_blank" rel="noopener">Instagram @{site.instagram}</a></p>
+      <p><a class="btn btn-accent" href="/kontak">Peta & Kontak Lengkap</a></p>
     </div>
   </section>
 
@@ -116,14 +135,14 @@ const featured = fleet.filter((c) => c.featured);
 </Layout>
 
 <style>
-  .hero { background: linear-gradient(135deg, var(--navy), #1d4a7a); color: #fff; padding: 64px 0; }
+  .hero { background: var(--hero-grad); color: #fff; padding: 64px 0; }
   .hero h1 { color: #fff; font-size: clamp(1.7rem, 4.5vw, 2.7rem); max-width: 800px; }
-  .sub { margin: 14px 0 22px; max-width: 700px; color: #dbe5f0; }
+  .sub { margin: 14px 0 22px; max-width: 700px; color: var(--on-dark); }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
   .booking { background: #fff; color: var(--text); border-radius: var(--radius); padding: 18px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-items: end; }
   .booking label { display: grid; gap: 4px; font-size: .85rem; font-weight: 600; }
-  .booking select, .booking input { padding: 10px; border: 1px solid #c9d3de; border-radius: 8px; font-size: .95rem; }
-  .alt { background: #eaf0f7; }
+  .booking select, .booking input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: .95rem; }
+  .alt { background: var(--surface-alt); }
   .more { text-align: center; margin-top: 24px; }
   .narrow { max-width: 760px; }
   .narrow p { margin-bottom: 10px; }

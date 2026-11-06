@@ -1,12 +1,13 @@
 ---
+import Icon from './Icon.astro';
 import { site, footerLinks } from '../data/site.js';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container grid grid-3">
     <div>
-      <h3>{site.legalName}</h3>
-      <p>{site.motto}. Penyedia rental mobil dan paket wisata di Kepulauan Riau.</p>
+      <img class="flogo" src="/logo-white.png" alt={site.name} width="212" height="75" loading="lazy" />
+      <p>{site.legalName}. {site.motto}. Penyedia rental mobil dan paket wisata di Kepulauan Riau.</p>
     </div>
     <div>
       <h3>Quick Links</h3>
@@ -14,24 +15,27 @@ const year = new Date().getFullYear();
     </div>
     <div>
       <h3>Area Layanan</h3>
-      <ul>{site.areas.map((a) => <li>{a}</li>)}</ul>
+      <ul>{site.areas.map((a) => <li><Icon name="map-pin" /> {a}</li>)}</ul>
     </div>
     <div>
       <h3>Kontak</h3>
       <ul>
-        {site.phones.map((p) => <li>📱 {p}</li>)}
-        <li>📸 <a href={site.instagramUrl} target="_blank" rel="noopener">Instagram</a></li>
-        <li>👍 <a href={site.facebookUrl} target="_blank" rel="noopener">Facebook</a></li>
-        <li>📍 <a href={site.mapsUrl} target="_blank" rel="noopener">Google Maps</a></li>
+        {site.phones.map((p) => <li><Icon name="phone" /> {p}</li>)}
+        <li><Icon name="instagram" /> <a href={site.instagramUrl} target="_blank" rel="noopener">Instagram</a></li>
+        <li><Icon name="facebook" /> <a href={site.facebookUrl} target="_blank" rel="noopener">Facebook</a></li>
+        <li><Icon name="map-pin" /> <a href={site.mapsUrl} target="_blank" rel="noopener">Google Maps</a></li>
       </ul>
     </div>
   </div>
   <p class="copy">Copyright © {year} {site.legalName}. All Rights Reserved.</p>
 </footer>
 <style>
-  .footer { background: var(--navy-dark); color: #cfd9e5; padding: 40px 0 16px; font-size: .92rem; }
+  .footer { background: var(--ink-dark); color: var(--on-dark); padding: 40px 0 16px; font-size: .92rem; border-top: 4px solid var(--accent); }
   .footer h3 { color: #fff; margin-bottom: 10px; font-size: 1rem; }
   .footer ul { list-style: none; }
-  .footer li { margin-bottom: 4px; }
-  .copy { text-align: center; margin-top: 28px; font-size: .8rem; color: #8ea3b8; }
+  .footer li { margin-bottom: 6px; }
+  .footer .icon { color: #ff6b70; }
+  .footer a:hover { color: #fff; text-decoration: underline; }
+  .flogo { height: 75px; width: auto; display: block; margin-bottom: 10px; }
+  .copy { text-align: center; margin-top: 28px; font-size: .8rem; color: var(--muted-on-dark); }
 </style>

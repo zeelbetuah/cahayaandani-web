@@ -1,0 +1,25 @@
+{
+  "order": 30,
+  "name": "Paket Day Trip ke Tanjungpinang",
+  "type": "Day Trip",
+  "duration": "1 Hari",
+  "minPax": null,
+  "priceAdult": 250000,
+  "priceChild": null,
+  "priceNote": "",
+  "meetingPoint": "",
+  "summary": "Wisata sehari di Tanjungpinang. Rute dan titik jemput dikonfirmasi saat pemesanan via WhatsApp.",
+  "itinerary": [],
+  "includes": [
+    "Tiket masuk wisata",
+    "Makan siang",
+    "Transportasi + driver",
+    "Pemandu wisata"
+  ],
+  "excludes": [
+    "Pengeluaran pribadi"
+  ],
+  "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSELuKMn23UBJrU2-KZ0sVG8T9eCCPrrb9hn31xRXx5dSGrX0SWppclIP9D&s=10",
+  "featured": false,
+  "dummy": true
+}

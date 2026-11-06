@@ -1,10 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
 import { site, waLink, whyUs } from '../data/site.js';
 ---
 <Layout
-  title="Tentang Kami | CV Berkah Cahaya Andani, Rental Mobil Tanjungpinang"
+  title="Tentang Kami"
   description="CV Berkah Cahaya Andani, penyedia rental mobil dan paket wisata di Tanjungpinang, Bintan, dan Batam dengan standar layanan VVIP."
 >
   <PageHead title="Tentang Kami" subtitle={site.motto} />
@@ -29,7 +30,7 @@ import { site, waLink, whyUs } from '../data/site.js';
       <h2 class="center">Keunggulan Kami</h2>
       <div class="grid grid-3">
         {whyUs.map((w) => (
-          <div class="card"><h3>{w.icon} {w.title}</h3><p class="muted">{w.text}</p></div>
+          <div class="card"><span class="icon-badge"><Icon name={w.icon} size="24px" /></span><h3>{w.title}</h3><p class="muted">{w.text}</p></div>
         ))}
       </div>
       <p class="center cta"><a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener">Hubungi Kami via WhatsApp</a></p>
@@ -41,6 +42,6 @@ import { site, waLink, whyUs } from '../data/site.js';
   .narrow { max-width: 780px; }
   .narrow h2 { text-align: left; font-size: 1.2rem; margin: 24px 0 8px; }
   .center { text-align: center; }
-  .alt { background: #eaf0f7; }
+  .alt { background: var(--surface-alt); }
   .cta { margin-top: 24px; }
 </style>

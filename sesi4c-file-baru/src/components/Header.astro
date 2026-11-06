@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { site, nav, waLink } from '../data/site.js';
+---
+<div class="topbar">
+  <div class="container topbar-in">
+    <span><Icon name="phone" /> {site.phones.join(' | ')}</span>
+    <span><Icon name="clock" /> {site.hours}</span>
+    <span><Icon name="map-pin" /> {site.areas.join(' | ')}</span>
+  </div>
+</div>
+<header class="header">
+  <div class="container header-in">
+    <a href="/" class="brand" aria-label={site.name}>
+      <img src="/logo.png" alt={site.name} width="158" height="56" />
+    </a>
+    <nav class="nav">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a class="btn btn-wa" href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" /> Hubungi via WhatsApp</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .topbar { background: var(--ink-dark); color: var(--on-dark); font-size: .82rem; padding: 6px 0; }
+  .topbar-in { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center; }
+  .topbar .icon { color: #ff6b70; }
+  .header { background: #fff; position: sticky; top: 0; z-index: 40; border-bottom: 3px solid var(--accent); box-shadow: 0 2px 10px rgba(17, 17, 20, .08); }
+  .header-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 6px; padding-bottom: 6px; }
+  .brand { display: block; line-height: 0; }
+  .brand img { height: 56px; width: auto; }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+  .nav a:not(.btn) { color: var(--ink); font-size: .92rem; font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
+  .nav a:not(.btn):hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .nav .btn { padding: 8px 16px; font-size: .9rem; }
+</style>

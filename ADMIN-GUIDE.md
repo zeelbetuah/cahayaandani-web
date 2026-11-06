@@ -93,6 +93,14 @@ Pada tiap mobil, matikan opsi **Tandai sebagai Data Contoh**. Label kuning di si
 ### Foto mobil
 Gunakan JPG, landscape (rasio 16:10), lebar sekitar 1200 px, ukuran di bawah 500 KB agar situs cepat.
 
+### Paket Tour
+Menu **Paket Tour** sama seperti Armada: tambah, ubah, hapus paket, atur harga dewasa/anak, rute (urut dari awal ke akhir), apa yang termasuk, dan foto.
+- Nyalakan **Tampil di Beranda** hanya untuk paket unggulan (disarankan 2 sampai 3).
+- Data awal (harga, rute) berasal dari referensi pihak lain dan ditandai "Data contoh". Sesuaikan dengan paket dan harga Cahaya Andani, lalu matikan tanda data contoh.
+
+### Mengganti nama / judul situs
+**Pengaturan & Halaman** > **Info Perusahaan & Kontak** > **Nama Brand**. Isi `Cahaya Andani Rent Car & Travel`. Nama ini tampil di header dan di judul tab browser semua halaman.
+
 ### Mengganti nomor WhatsApp booking
 **Pengaturan & Halaman** > **Info Perusahaan & Kontak** > **Nomor WhatsApp Booking**. Format `628xxxxxxxxx`, tanpa `+`, spasi, atau `0` di depan. Semua tombol WhatsApp di situs ikut berubah.
 

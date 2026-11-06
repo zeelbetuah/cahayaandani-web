@@ -15,8 +15,8 @@ export const waLink = (message = site.defaultMessage) =>
 
 export const nav = [
   { label: 'Beranda', href: '/' },
-  { label: 'Layanan & Paket', href: '/#layanan' },
   { label: 'Pilihan Armada', href: '/armada' },
+  { label: 'Paket Tour', href: '/paket-tour' },
   { label: 'Sewa Korporat/VVIP', href: '/#layanan' },
   { label: 'Tentang Kami', href: '/tentang' },
   { label: 'FAQ', href: '/faq' },
@@ -25,7 +25,7 @@ export const nav = [
 
 export const footerLinks = [
   { label: 'Armada', href: '/armada' },
-  { label: 'Paket Wisata Bintan', href: '/#layanan' },
+  { label: 'Paket Tour Bintan', href: '/paket-tour' },
   { label: 'Sewa Korporat', href: '/#layanan' },
   { label: 'Syarat & Ketentuan', href: '/syarat-sewa' },
   { label: 'FAQ', href: '/faq' },
@@ -42,11 +42,11 @@ export const pickupLocations = [
 export const serviceTypes = ['Lepas Kunci', 'Dengan Driver', 'Paket Wisata One Day Trip'];
 
 export const whyUs = [
-  { icon: '🛡️', title: 'Layanan VVIP & Profesional', text: 'Berpengalaman menangani kunjungan dinas instansi pemerintah serta tamu VIP.' },
-  { icon: '🚗', title: 'Armada Bersih & Terawat', text: 'Pilihan kendaraan dari City Car, Innova Reborn, hingga Hiace Commuter (14 seat).' },
-  { icon: '⏱️', title: 'Layanan 24/7', text: 'Siap melayani penjemputan bandara, pelabuhan, dan pemesanan kapan saja.' },
-  { icon: '💸', title: 'Harga Transparan', text: 'Sewa mobil mulai dari Rp250.000.' },
-  { icon: '🌏', title: 'Mitra Wisata Internasional', text: 'Berpengalaman mendampingi wisatawan dari Singapura, Malaysia, dan negara lainnya.' },
+  { icon: 'shield-check', title: 'Layanan VVIP & Profesional', text: 'Berpengalaman menangani kunjungan dinas instansi pemerintah serta tamu VIP.' },
+  { icon: 'car', title: 'Armada Bersih & Terawat', text: 'Pilihan kendaraan dari City Car, Innova Reborn, hingga Hiace Commuter (14 seat).' },
+  { icon: 'timer', title: 'Layanan 24/7', text: 'Siap melayani penjemputan bandara, pelabuhan, dan pemesanan kapan saja.' },
+  { icon: 'wallet', title: 'Harga Transparan', text: 'Sewa mobil mulai dari Rp250.000.' },
+  { icon: 'globe', title: 'Mitra Wisata Internasional', text: 'Berpengalaman mendampingi wisatawan dari Singapura, Malaysia, dan negara lainnya.' },
 ];
 
 export const services = [
@@ -67,7 +67,12 @@ export const services = [
   },
   {
     title: 'Paket Wisata One Day Trip Bintan',
-    points: ['⛩️ Vihara Patung 1000', '🏜️ Gurun Pasir & Danau Biru Bintan', '🏖️ Lagoi Bay Bintan', '🛶 Wisata Mangrove Bintan'],
+    points: [
+      { icon: 'landmark', text: 'Vihara Patung 1000' },
+      { icon: 'sun', text: 'Gurun Pasir & Danau Biru Bintan' },
+      { icon: 'waves', text: 'Lagoi Bay Bintan' },
+      { icon: 'trees', text: 'Wisata Mangrove Bintan' },
+    ],
   },
 ];
 

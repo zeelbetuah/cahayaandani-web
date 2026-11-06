@@ -1,0 +1,38 @@
+{
+  "order": 20,
+  "name": "Paket Full Day di Bintan",
+  "type": "Full Day",
+  "duration": "1 Hari Penuh",
+  "minPax": 2,
+  "priceAdult": 600000,
+  "priceChild": 300000,
+  "priceNote": "Harga anak untuk usia 4-11 tahun. Minimal 2 peserta",
+  "meetingPoint": "Jemput di akomodasi area Lagoi atau Pelabuhan Tanjung Uban. Antar kembali ke pelabuhan atau hotel.",
+  "summary": "Rute lebih panjang: wisata alam, vihara, kuliner Tanjungpinang, pasar lokal, dan Pantai Trikora.",
+  "itinerary": [
+    "Titik kumpul di Pelabuhan Tanjung Uban atau hotel",
+    "Sleeping Buddha (Tanjung Uban)",
+    "Gurun Pasir Bintan",
+    "Danau Biru",
+    "Vihara Mitra Graha",
+    "Vihara Patung Seribu",
+    "Makan siang kuliner lokal di Tanjungpinang",
+    "Pasar lokal",
+    "Pantai Trikora",
+    "Antar kembali ke pelabuhan atau hotel"
+  ],
+  "includes": [
+    "Tiket masuk wisata",
+    "Makan siang",
+    "Transportasi + driver",
+    "Pemandu wisata",
+    "Dokumentasi",
+    "Air mineral"
+  ],
+  "excludes": [
+    "Pengeluaran pribadi"
+  ],
+  "image": "https://travelbuddies.co.id/_next/image?url=https%3A%2F%2Fapi.travelbuddies.co.id%2Fuploads%2FCuplikan%20layar%202025-12-11%20160355.png&w=3840&q=75",
+  "featured": true,
+  "dummy": true
+}

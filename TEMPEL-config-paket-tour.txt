@@ -1,0 +1,42 @@
+# CARA PAKAI (jangan menimpa config.yml, karena username GitHub-mu ada di sana):
+# 1. Buka public/admin/config.yml (di GitHub: ikon pensil).
+# 2. Cari baris yang berisi: # PENGATURAN & HALAMAN (ada garis ------ di atasnya).
+# 3. Tempel SELURUH teks di bawah garis ===== ini tepat DI ATAS garis ------ milik baris itu.
+# 4. Pastikan spasi di awal baris tidak berubah (2 spasi sebelum tanda -). Simpan/commit.
+# ==========================================================
+
+  # ---------------------------------------------------------------
+  # PAKET TOUR: satu file per paket
+  # ---------------------------------------------------------------
+  - name: paket-tour
+    label: Paket Tour
+    label_singular: Paket Tour
+    folder: src/content/paket-tour
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{name}} | {{type}}"
+    sortable_fields: [order, name, type]
+    fields:
+      - { label: Nama Paket, name: name, widget: string }
+      - label: Jenis Paket
+        name: type
+        widget: select
+        options: ["Day Trip", "Full Day", "Paket Menginap"]
+      - { label: Durasi (contoh 1 Hari, 2 Hari 1 Malam), name: duration, widget: string }
+      - { label: Minimal Peserta (kosongkan jika tidak ada), name: minPax, widget: number, value_type: int, required: false }
+      - { label: Harga Dewasa per Orang (Rp), name: priceAdult, widget: number, value_type: int, required: false }
+      - { label: Harga Anak per Orang (Rp, kosongkan jika tidak ada), name: priceChild, widget: number, value_type: int, required: false }
+      - { label: Catatan Harga (contoh per orang, min. 4 peserta), name: priceNote, widget: string, required: false }
+      - { label: Ringkasan Singkat, name: summary, widget: text }
+      - { label: Titik Kumpul / Penjemputan, name: meetingPoint, widget: text, required: false }
+      - { label: Rute / Itinerary (urut dari awal ke akhir), name: itinerary, widget: list, required: false }
+      - { label: Sudah Termasuk, name: includes, widget: list, required: false }
+      - { label: Tidak Termasuk, name: excludes, widget: list, required: false }
+      - { label: Foto Paket, name: image, widget: image, required: false }
+      - { label: Tampil di Beranda, name: featured, widget: boolean, default: false }
+      - { label: Tandai sebagai Data Contoh (label kuning), name: dummy, widget: boolean, default: false }
+      - { label: Urutan (angka kecil tampil lebih dulu), name: order, widget: number, value_type: int, default: 100 }
+
