@@ -15,12 +15,12 @@ Kamu tidak perlu coding. Semua kode saya yang buat. Tugasmu: buat akun, siapkan 
 | 2 | Halaman armada (daftar mobil, harga, foto) + tombol WA per mobil | Katalog jalan | SELESAI |
 | 3 | Halaman: Tentang, Kontak (+ Google Maps), Syarat Sewa, FAQ | Halaman lengkap | SELESAI (online) |
 | 4 | Pasang CMS Sveltia di /admin (login token GitHub, 2 pengelola) | Kamu bisa edit sendiri | MENUNGGU TES |
-| 4b | Paket Tour: halaman /paket-tour, TourCard, CMS paket, judul situs "Cahaya Andani Rent Car & Travel" | Layanan tour tampil | MENUNGGU TES |
-| 4c | Logo, tema warna sesuai logo, ikon Lucide (pengganti emoji), favicon | Tampilan merek konsisten | MENUNGGU TES |
 | 5 | Bahasa Inggris (EN): tombol ID/EN, semua halaman dan CMS dua bahasa | Wisatawan SG/MY bisa baca | - |
 | 6 | SEO dasar (judul, deskripsi, sitemap, Google Local) | Siap muncul di Google | - |
 | 7 | Deploy ke Cloudflare Pages + sambungkan domain | Situs online | - |
 | 8 | Panduan admin (ADMIN-GUIDE.md) + README final | Dokumentasi | - |
+
+Daftar tambahan (belum dijadwalkan): tampilkan review Google di beranda (butuh keputusan cara pengambilan data), foto asli mobil dan paket, harga dan rute asli paket tour.
 
 Catatan urutan: EN dikerjakan setelah CMS (Sesi 4) supaya isi dua bahasa bisa diedit lewat CMS.
 
@@ -30,7 +30,7 @@ Jika batas pemakaian gratis Claude tercapai, saya tampilkan tombol **Lanjut**.
 
 - Foto tiap mobil (opsional untuk sekarang, memakai placeholder)
 - Harga asli per mobil (sekarang dummy)
-- Logo dan warna favorit (jika ada)
+- Logo: sudah dipasang (Sesi 4c)
 
 Sebelum Sesi 4 dan 7:
 - Akun GitHub (gratis): github.com
