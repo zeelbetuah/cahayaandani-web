@@ -1,0 +1,19 @@
+{
+  "name": "Toyota Alphard",
+  "category": "Premium MPV",
+  "seats": 6,
+  "transmission": "Automatic",
+  "priceSelf": null,
+  "priceDriver": 5000000,
+  "priceNote": "",
+  "suitable": "VVIP",
+  "features": [
+    "Snack",
+    "Buah",
+    "Mineral Water"
+  ],
+  "image": "/armada/pasted-image-1794919396759.png",
+  "featured": true,
+  "dummy": false,
+  "order": 1
+}
