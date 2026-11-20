@@ -1,6 +1,6 @@
 # ADMIN-GUIDE.md - Panduan mengelola isi situs lewat /admin
 
-Alamat panel: https://cahayaandanirentcar.pages.dev/admin (nanti: cahayaandanirentcar.com/admin)
+Alamat panel: https://cahayaandanibintantravel.com/admin
 
 Lewat panel ini kamu bisa mengubah: mobil dan harga, foto, kontak, nomor WhatsApp, FAQ, syarat sewa, dan testimoni. Tanpa coding.
 Setiap kali kamu menekan **Publish**, perubahan tersimpan ke GitHub lalu Cloudflare memperbarui situs otomatis (sekitar 1 sampai 2 menit).
@@ -73,7 +73,7 @@ Alternatif yang lebih rapi untuk jangka panjang: pindahkan repo ke GitHub Organi
 
 ## Bagian 4. Masuk dan mengedit
 
-1. Buka `https://cahayaandanirentcar.pages.dev/admin`.
+1. Buka `https://cahayaandanibintantravel.com/admin`.
 2. Pilih **Sign In with Token** (atau **Login dengan GitHub token**), tempel token, klik masuk. Browser mengingatnya, jadi tidak perlu mengulang di perangkat yang sama.
 3. Menu kiri:
    - **Armada (Mobil):** tambah, ubah, atau hapus mobil, atur harga, unggah foto
@@ -100,6 +100,18 @@ Menu **Paket Tour** sama seperti Armada: tambah, ubah, hapus paket, atur harga d
 
 ### Mengganti nama / judul situs
 **Pengaturan & Halaman** > **Info Perusahaan & Kontak** > **Nama Brand**. Isi `Cahaya Andani Rent Car & Travel`. Nama ini tampil di header dan di judul tab browser semua halaman.
+
+### Memasang widget Google Review (Elfsight)
+Widget menampilkan ulasan Google asli di beranda. Paket gratis Elfsight dibatasi 200 views per bulan dan memuat label Elfsight. Jika kuota habis, kosongkan ID di langkah 6 dan situs kembali memakai testimoni manual.
+1. Buka https://elfsight.com/google-reviews-widget dan buat akun (paket Free).
+2. Klik **Create widget**, cari bisnis **Cahaya Andani** (nama di Google Maps), lalu pilih tampilan.
+3. Klik **Add to website** (atau **Install**), pilih **HTML**.
+4. Di kode yang muncul, cari tulisan seperti `elfsight-app-1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d`.
+5. Salin bagian setelah `elfsight-app-` (atau salin seluruhnya, keduanya diterima).
+6. Di /admin buka **Pengaturan & Halaman** > **Info Perusahaan & Kontak**, tempel di kolom **ID Widget Google Review Elfsight**, lalu Publish.
+7. Tunggu 1 sampai 2 menit, buka beranda, dan cek bagian "Ulasan Pelanggan".
+Tidak perlu menempel script apa pun. Situs sudah memuatnya otomatis.
+Kolom ini baru ada setelah kamu menempel perubahan dari `TEMPEL-config-ulasan-domain.txt` ke `config.yml`.
 
 ### Mengganti nomor WhatsApp booking
 **Pengaturan & Halaman** > **Info Perusahaan & Kontak** > **Nomor WhatsApp Booking**. Format `628xxxxxxxxx`, tanpa `+`, spasi, atau `0` di depan. Semua tombol WhatsApp di situs ikut berubah.

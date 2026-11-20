@@ -7,8 +7,8 @@ backend:
   repo: zeelbetuah/cahayaandani-web
   branch: main
 
-site_url: https://cahayaandanirentcar.pages.dev
-display_url: https://cahayaandanirentcar.pages.dev
+site_url: https://cahayaandanibintantravel.com
+display_url: https://cahayaandanibintantravel.com
 
 # Foto yang diunggah disimpan di public/armada dan tampil sebagai /armada/namafile
 media_folder: public/armada
@@ -112,6 +112,7 @@ collections:
           - { label: Link Google Maps, name: mapsUrl, widget: string }
           - { label: Harga Mulai (teks), name: startingPrice, widget: string }
           - { label: Pesan Otomatis WhatsApp, name: defaultMessage, widget: text }
+          - { label: "ID Widget Google Review Elfsight (kosongkan untuk memakai testimoni manual)", name: elfsightId, widget: string, required: false }          
 
       - name: faq
         label: FAQ

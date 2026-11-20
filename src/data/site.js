@@ -46,7 +46,7 @@ export const whyUs = [
   { icon: 'car', title: 'Armada Bersih & Terawat', text: 'Pilihan kendaraan dari City Car, Innova Reborn, hingga Hiace Commuter (14 seat).' },
   { icon: 'timer', title: 'Layanan 24/7', text: 'Siap melayani penjemputan bandara, pelabuhan, dan pemesanan kapan saja.' },
   { icon: 'wallet', title: 'Harga Transparan', text: 'Sewa mobil mulai dari Rp250.000.' },
-  { icon: 'globe', title: 'Mitra Wisata Internasional', text: 'Berpengalaman mendampingi wisatawan dari Singapura, Malaysia, dan negara lainnya.' },
+  // { icon: 'globe', title: 'Mitra Wisata Internasional', text: 'Berpengalaman mendampingi wisatawan dari Singapura, Malaysia, dan negara lainnya.' },
 ];
 
 export const services = [

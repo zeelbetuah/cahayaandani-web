@@ -3,7 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import CarCard from '../components/CarCard.astro';
 import TourCard from '../components/TourCard.astro';
 import Icon from '../components/Icon.astro';
-import { site, waLink, pickupLocations, serviceTypes, whyUs, services, testimonials } from '../data/site.js';
+import ReviewsWidget from '../components/ReviewsWidget.astro';
+import { site, waLink, pickupLocations, serviceTypes, whyUs, services } from '../data/site.js';
 import { fleet } from '../data/fleet.js';
 import { tours } from '../data/tours.js';
 const featured = fleet.filter((c) => c.featured);
@@ -87,16 +88,7 @@ const featuredTours = tours.filter((t) => t.featured);
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <h2>Testimoni Pelanggan</h2>
-      <div class="grid grid-3">
-        {testimonials.map((t) => (
-          <blockquote class="card"><p>"{t.text}"</p><p class="muted">- {t.by}</p></blockquote>
-        ))}
-      </div>
-    </div>
-  </section>
+  <ReviewsWidget />
 
   <section id="tentang">
     <div class="container narrow">

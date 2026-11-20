@@ -1,11 +1,10 @@
 {
-  "name": "Cahaya Andani Rent Car",
+  "name": "Cahaya Andani Rent Car & Travel",
   "legalName": "CV Berkah Cahaya Andani",
   "motto": "We Prepare The Best For You",
-  "whatsapp": "6282284340488",
+  "whatsapp": "6282385775444",
   "phones": [
-    "0823-9196-6565",
-    "0823-8577-5444"
+    "(62) 823-8577-5444"
   ],
   "instagram": "cahaya_andani_rentcar_travel",
   "instagramUrl": "https://www.instagram.com/cahaya_andani_rentcar_travel/",
@@ -19,5 +18,5 @@
     "Batam"
   ],
   "startingPrice": "Rp250.000",
-  "defaultMessage": "Halo Cahaya Andani Rent Car, saya ingin bertanya mengenai ketersediaan unit sewa mobil / paket wisata Bintan."
+  "defaultMessage": "Halo Cahaya Andani, saya ingin bertanya mengenai ketersediaan unit sewa mobil / paket wisata Bintan."
 }

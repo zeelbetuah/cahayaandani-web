@@ -1,6 +1,6 @@
 # CLOUDFLARE.md - Panduan memasang situs ke Cloudflare Pages
 
-Tujuan: situs tayang online gratis di alamat `namaproyek.pages.dev`. Domain `cahayaandanirentcar.com` disambungkan belakangan (Sesi 7).
+Tujuan: situs tayang online gratis di alamat `namaproyek.pages.dev`. Domain sudah tersambung: `cahayaandanibintantravel.com`.
 Panduan resmi: https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/
 
 ## Bagian A. Siapkan akun Cloudflare (gratis)
@@ -46,4 +46,4 @@ Di Sesi 4 (CMS) langkah ini otomatis lewat /admin.
 
 ## Sebelum Sesi 7 (domain)
 
-Siapkan akses ke tempat domain `cahayaandanirentcar.com` dibeli (untuk mengubah nameserver/DNS).
+Domain `cahayaandanibintantravel.com` sudah terpasang. Jika mengganti domain, ubah juga `site` di `astro.config.mjs` dan `site_url` di `public/admin/config.yml`.

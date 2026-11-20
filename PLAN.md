@@ -1,4 +1,4 @@
-# PLAN.md - cahayaandanirentcar.com
+# PLAN.md - cahayaandanibintantravel.com
 
 Stack: Astro + Sveltia CMS (format Decap) + Cloudflare Pages
 Booking: tombol WhatsApp
@@ -14,10 +14,13 @@ Kamu tidak perlu coding. Semua kode saya yang buat. Tugasmu: buat akun, siapkan 
 | 1 | Kerangka situs + desain dasar (beranda, header, footer) | Situs tampil di komputer | SELESAI |
 | 2 | Halaman armada (daftar mobil, harga, foto) + tombol WA per mobil | Katalog jalan | SELESAI |
 | 3 | Halaman: Tentang, Kontak (+ Google Maps), Syarat Sewa, FAQ | Halaman lengkap | SELESAI (online) |
-| 4 | Pasang CMS Sveltia di /admin (login token GitHub, 2 pengelola) | Kamu bisa edit sendiri | MENUNGGU TES |
+| 4 | Pasang CMS Sveltia di /admin (login token GitHub, 2 pengelola) | Kamu bisa edit sendiri | SELESAI (v0.4.0) |
+| 4b | Paket Tour: halaman /paket-tour, TourCard, CMS paket, judul situs "Cahaya Andani Rent Car & Travel" | Layanan tour tampil | SELESAI (v0.5.0) |
+| 4c | Logo, tema warna sesuai logo, ikon Lucide (pengganti emoji), favicon | Tampilan merek konsisten | SELESAI (v0.5.0) |
+| 4d | Widget Google Review Elfsight (ID lewat /admin, cadangan testimoni manual) | Ulasan Google tampil | MENUNGGU TES |
 | 5 | Bahasa Inggris (EN): tombol ID/EN, semua halaman dan CMS dua bahasa | Wisatawan SG/MY bisa baca | - |
 | 6 | SEO dasar (judul, deskripsi, sitemap, Google Local) | Siap muncul di Google | - |
-| 7 | Deploy ke Cloudflare Pages + sambungkan domain | Situs online | - |
+| 7 | Deploy ke Cloudflare Pages + sambungkan domain | Situs online | SELESAI (cahayaandanibintantravel.com) |
 | 8 | Panduan admin (ADMIN-GUIDE.md) + README final | Dokumentasi | - |
 
 Daftar tambahan (belum dijadwalkan): tampilkan review Google di beranda (butuh keputusan cara pengambilan data), foto asli mobil dan paket, harga dan rute asli paket tour.
