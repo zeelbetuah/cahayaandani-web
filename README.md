@@ -1,10 +1,10 @@
-# Cahaya Andani Rent Car - cahayaandanirentcar.com
+# Cahaya Andani Rent Car & Travel - cahayaandanibintantravel.com
 
 Website rental mobil & travel CV Berkah Cahaya Andani (Tanjungpinang, Bintan, Batam).
 Booking lewat WhatsApp. Dibangun dengan Astro (situs statis), diedit lewat Sveltia CMS, tayang di Cloudflare Pages.
 
-Versi saat ini: **v0.5.0**
-Situs online (sementara): https://cahayaandanirentcar.pages.dev
+Versi saat ini: **v1.1.0**
+Situs online: https://cahayaandanibintantravel.com
 
 ## Status
 
@@ -16,9 +16,10 @@ Situs online (sementara): https://cahayaandanirentcar.pages.dev
 | 4 | CMS Sveltia di /admin, data dipindah ke `src/content/` | Selesai |
 | 4b | Paket Tour: /paket-tour, TourCard, koleksi CMS, judul situs baru | Selesai |
 | 4c | Logo, tema warna sesuai logo, ikon Lucide, favicon | Selesai |
+| 4d | Widget Google Review (Elfsight) | Selesai |
 | 5 | Bahasa Inggris (ID/EN) | Berikutnya |
 | 6 | SEO dasar | - |
-| 7 | Domain cahayaandanirentcar.com | - |
+| 7 | Domain cahayaandanibintantravel.com | Selesai |
 | 8 | Panduan admin final + README final | - |
 
 Dokumen lain: `PLAN.md` (rencana), `SETUP.md` (menjalankan lokal), `CLOUDFLARE.md` (hosting), `ADMIN-GUIDE.md` (pakai /admin).
@@ -46,7 +47,7 @@ src/content/         DATA HIDUP, diedit lewat /admin
 src/data/            site.js (menu, layanan), fleet.js, tours.js, faq.js (pembaca data)
 src/icons/           ikon SVG (Lucide, Simple Icons)
 src/pages/           index, armada, paket-tour, tentang, kontak, faq, syarat-sewa
-src/components/      Header, Footer, WhatsAppButton, CarCard, TourCard, Icon, PageHead
+src/components/      Header, Footer, WhatsAppButton, CarCard, TourCard, ReviewsWidget, Icon, PageHead
 src/layouts/Layout.astro
 src/styles/global.css
 ```
@@ -68,7 +69,9 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 - Foto mobil dan paket belum ada (placeholder).
 - Nama Brand diatur lewat /admin > Info Perusahaan (isi: Cahaya Andani Rent Car & Travel).
 - `public/admin/config.yml` harus memuat koleksi `paket-tour` (lihat `TEMPEL-config-paket-tour.txt` dari Sesi 4b).
-- Belum dikerjakan: bahasa Inggris (Sesi 5), review Google, SEO (Sesi 6), domain (Sesi 7).
+- Ulasan Google: tempel ID widget Elfsight di /admin > Info Perusahaan > "ID Widget Google Review Elfsight". Kosong = tampil testimoni manual. Paket gratis Elfsight dibatasi 200 views per bulan dan berlabel Elfsight.
+- Domain: ubah `site` di `astro.config.mjs` dan `site_url` di `public/admin/config.yml` jika domain berganti.
+- Belum dikerjakan: bahasa Inggris (Sesi 5) dan SEO (Sesi 6).
 - `public/admin/config.yml`: `repo:` harus berisi `USERNAME-GITHUB/cahayaandani-web` (bukan `GANTI-USERNAME`).
 - Pembayaran online dan kalender ketersediaan tidak termasuk.
 
@@ -81,6 +84,8 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | v0.3.0 | Tentang, Kontak, Syarat Sewa, FAQ, panduan Cloudflare |
 | v0.4.0 | CMS Sveltia di /admin |
 | v0.5.0 | Paket Tour, logo, tema warna, ikon Lucide |
+| v1.0.0 | Rilis perdana (gabungan v0.1.0 sampai v0.5.0), tayang di Cloudflare Pages |
+| v1.1.0 | Widget Google Review Elfsight, domain cahayaandanibintantravel.com |
 
 ## Jam kerja (perkiraan dari waktu pesan)
 
@@ -91,11 +96,20 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | 4 Nov siang | Sesi 4 (CMS), uji lokal | 54 menit |
 | 5 Nov | Paket Tour, diskusi logo dan ikon | 10 menit |
 | 6 Nov | Logo, tema, ikon Lucide, uji | 30 menit |
-| **Total** | | **sekitar 2 jam 33 menit** |
+| 20 Nov dini hari | Diskusi widget Google Review | 5 menit |
+| 20 Nov pagi | Widget Elfsight, domain, uji lokal | 45 menit |
+| **Total** | | **sekitar 3 jam 23 menit** |
 
-Rentang kalender: 3 Nov 23:25 sampai 6 Nov 10:46 (sekitar 59 jam). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
+Rentang kalender: 3 Nov 23:25 sampai 20 Nov 09:19 (sekitar 16 hari). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
 
 ## Change log
+
+### v1.1.0 - Widget Google Review dan domain
+- Tambah komponen `ReviewsWidget.astro`: menampilkan widget Google Review Elfsight bila ID diisi, jika kosong tampil testimoni manual.
+- Tambah field "ID Widget Google Review Elfsight" di CMS (Info Perusahaan & Kontak). ID diambil dengan pola UUID sehingga input tidak valid diabaikan.
+- Bagian "Testimoni Pelanggan" di beranda menjadi "Ulasan Pelanggan", dengan tombol "Lihat Kami di Google Maps".
+- Domain baru cahayaandanibintantravel.com: `astro.config.mjs`, `site_url` di config CMS, serta ADMIN-GUIDE, CLOUDFLARE, PLAN.
+- Format embed Elfsight sudah dikonfirmasi cocok dengan kode resmi dari dasbor Elfsight.
 
 ### v0.5.0 - Paket Tour dan branding
 - Tambah halaman /paket-tour, komponen `TourCard`, `src/data/tours.js`, data `src/content/paket-tour/*.json`, koleksi CMS "Paket Tour".
