@@ -1,24 +1,28 @@
 ---
 import Icon from './Icon.astro';
-import { site, footerLinks } from '../data/site.js';
+import { site } from '../data/site.js';
+import { getLang, ui, href, trList } from '../i18n/index.js';
+
+const lang = getLang(Astro.url);
+const u = ui[lang];
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container grid grid-3">
     <div>
       <img class="flogo" src="/logo-white.png" alt={site.name} width="212" height="75" loading="lazy" />
-      <p>{site.legalName}. {site.motto}. Penyedia rental mobil dan paket wisata di Kepulauan Riau.</p>
+      <p>{site.legalName}. {site.motto}. {u.footer.about}</p>
     </div>
     <div>
-      <h3>Quick Links</h3>
-      <ul>{footerLinks.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      <h3>{u.footer.links}</h3>
+      <ul>{u.footerLinks.map((n) => <li><a href={href(lang, n.key, n.hash)}>{n.label}</a></li>)}</ul>
     </div>
     <div>
-      <h3>Area Layanan</h3>
-      <ul>{site.areas.map((a) => <li><Icon name="map-pin" /> {a}</li>)}</ul>
+      <h3>{u.footer.areas}</h3>
+      <ul>{trList(lang, site, 'areas').map((a) => <li><Icon name="map-pin" /> {a}</li>)}</ul>
     </div>
     <div>
-      <h3>Kontak</h3>
+      <h3>{u.footer.contact}</h3>
       <ul>
         {site.phones.map((p) => <li><Icon name="phone" /> {p}</li>)}
         <li><Icon name="instagram" /> <a href={site.instagramUrl} target="_blank" rel="noopener">Instagram</a></li>

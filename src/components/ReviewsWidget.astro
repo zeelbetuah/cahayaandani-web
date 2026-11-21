@@ -3,6 +3,10 @@
 // - Jika "ID Widget Google Review Elfsight" diisi di /admin > Info Perusahaan, widget Elfsight tampil.
 // - Jika kosong, tampil kartu testimoni manual (src/content/testimonials.json).
 import { site, testimonials } from '../data/site.js';
+import { getLang, ui, tr } from '../i18n/index.js';
+
+const lang = getLang(Astro.url);
+const u = ui[lang];
 
 // Ambil ID (format UUID) dari apa pun yang ditempel, misalnya "elfsight-app-xxxxxxxx-xxxx-...".
 const found = String(site.elfsightId ?? '').match(/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/i);
@@ -10,7 +14,7 @@ const appId = found ? found[0] : null;
 ---
 <section id="ulasan">
   <div class="container">
-    <h2>Ulasan Pelanggan</h2>
+    <h2>{u.reviews.title}</h2>
 
     {appId ? (
       <div class="reviews-wrap">
@@ -20,13 +24,13 @@ const appId = found ? found[0] : null;
     ) : (
       <div class="grid grid-3">
         {testimonials.map((t) => (
-          <blockquote class="card"><p>"{t.text}"</p><p class="muted">- {t.by}</p></blockquote>
+          <blockquote class="card"><p>"{tr(lang, t, 'text')}"</p><p class="muted">- {tr(lang, t, 'by')}</p></blockquote>
         ))}
       </div>
     )}
 
     {site.mapsUrl && (
-      <p class="more"><a class="btn btn-accent" href={site.mapsUrl} target="_blank" rel="noopener">Lihat Kami di Google Maps</a></p>
+      <p class="more"><a class="btn btn-accent" href={site.mapsUrl} target="_blank" rel="noopener">{u.reviews.maps}</a></p>
     )}
   </div>
 </section>

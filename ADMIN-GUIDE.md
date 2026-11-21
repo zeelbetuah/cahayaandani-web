@@ -113,6 +113,26 @@ Widget menampilkan ulasan Google asli di beranda. Paket gratis Elfsight dibatasi
 Tidak perlu menempel script apa pun. Situs sudah memuatnya otomatis.
 Kolom ini baru ada setelah kamu menempel perubahan dari `TEMPEL-config-ulasan-domain.txt` ke `config.yml`.
 
+### Bahasa Inggris (EN)
+Situs punya dua bahasa: Indonesia (alamat biasa) dan Inggris (alamat berawalan `/en/`, contoh `/en/fleet`). Tombol **ID | EN** ada di menu atas.
+
+**Cara kerja terjemahan data (armada, paket tour, FAQ, syarat, testimoni, kontak):**
+1. Jika kolom **(EN)** di /admin diisi, isi itu yang tampil di halaman Inggris.
+2. Jika kosong, situs memakai draf terjemahan bawaan (`src/i18n/en-draft.js`) bila teks Indonesianya masih sama persis.
+3. Jika tidak ada keduanya, halaman Inggris menampilkan teks Indonesia.
+
+Jadi **saat mengubah teks Indonesia**, isi juga kolom **(EN)** di bawahnya. Untuk daftar (fasilitas, rute, termasuk), isi dengan urutan yang sama seperti versi Indonesia.
+Untuk item baru (mobil/paket baru), isi kolom (EN) agar halaman Inggris tidak tampil Indonesia.
+
+Teks tetap situs (menu, tombol, judul bagian) ada di `src/i18n/ui.js`. Minta saya jika ingin mengubahnya.
+
+**Memasang kolom (EN) ke /admin (dilakukan SEKALI):**
+1. Buka terminal di folder proyek.
+2. Jalankan: `node scripts/tambah-kolom-en.mjs`
+3. Muncul tulisan "Selesai. 23 kolom EN ditambahkan". Jalankan lagi tidak berbahaya.
+4. Commit dan push seperti biasa. Setelah Cloudflare selesai, kolom "(EN)" muncul di /admin.
+Skrip hanya menambah baris di `public/admin/config.yml` dan tidak mengubah baris `repo:`. Untuk membatalkan: `git checkout public/admin/config.yml`.
+
 ### Mengganti nomor WhatsApp booking
 **Pengaturan & Halaman** > **Info Perusahaan & Kontak** > **Nomor WhatsApp Booking**. Format `628xxxxxxxxx`, tanpa `+`, spasi, atau `0` di depan. Semua tombol WhatsApp di situs ikut berubah.
 

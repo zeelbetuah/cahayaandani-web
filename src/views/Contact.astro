@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink, waMsg } from '../data/site.js';
+import { getLang, ui, tr } from '../i18n/index.js';
+
+const lang = getLang(Astro.url);
+const c = ui[lang].contact;
+const hours = tr(lang, site, 'hours');
+
+// Peta tertanam memakai pencarian alamat (tanpa API key).
+// Jika pin kurang tepat, ganti dengan link "Embed a map" dari Google Maps (lihat SETUP.md).
+const embedUrl = 'https://www.google.com/maps?q=' + encodeURIComponent('Perumahan Bandara Asri, Batu IX, Tanjungpinang') + '&output=embed';
+---
+<Layout title={c.title} description={c.description}>
+  <PageHead title={c.title} subtitle={hours} />
+  <section>
+    <div class="container grid two">
+      <div class="card info">
+        <h3>{site.legalName}</h3>
+        <p><Icon name="map-pin" /> {site.address}</p>
+        {site.phones.map((p) => <p><Icon name="phone" /> <a href={`tel:+62${p.replace(/-/g, '').slice(1)}`}>{p}</a></p>)}
+        <p><Icon name="clock" /> {hours}</p>
+        <p><Icon name="instagram" /> <a href={site.instagramUrl} target="_blank" rel="noopener">{c.ig} @{site.instagram}</a></p>
+        <p><Icon name="facebook" /> <a href={site.facebookUrl} target="_blank" rel="noopener">{c.fb}</a></p>
+        <div class="actions">
+          <a class="btn btn-wa" href={waLink(waMsg(lang))} target="_blank" rel="noopener"><Icon name="whatsapp" /> {c.chat}</a>
+          <a class="btn btn-accent" href={site.mapsUrl} target="_blank" rel="noopener"><Icon name="map-pin" /> {c.openMaps}</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe
+          title={c.mapTitle}
+          src={embedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: stretch; }
+  .info p { margin-bottom: 10px; }
+  .info a:not(.btn) { color: var(--ink); text-decoration: underline; }
+  .info > p .icon { color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .map { min-height: 360px; border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 10px rgba(15, 42, 71, .08); }
+  .map iframe { width: 100%; height: 100%; min-height: 360px; border: 0; }
+</style>

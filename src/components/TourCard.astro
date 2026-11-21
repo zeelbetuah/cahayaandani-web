@@ -2,45 +2,50 @@
 import Icon from './Icon.astro';
 import { waLink } from '../data/site.js';
 import { formatRupiah } from '../data/fleet.js';
+import { getLang, ui, tr, trList, trText } from '../i18n/index.js';
 
 const { tour } = Astro.props;
-const message =
-  `Halo Cahaya Andani Rent Car & Travel, saya ingin menanyakan ${tour.name}.\n` +
-  'Tanggal: \nJumlah peserta (dewasa/anak): \nLokasi penjemputan: ';
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const name = tr(lang, tour, 'name');
+const message = u.tour.msg(name);
+const itinerary = trList(lang, tour, 'itinerary');
+const includes = trList(lang, tour, 'includes');
+const excludes = trList(lang, tour, 'excludes');
 ---
 <article class="tour card" data-type={tour.type}>
   <div class="photo">
     {tour.image
-      ? <img src={tour.image} alt={tour.name} loading="lazy" />
-      : <div class="placeholder" role="img" aria-label={`Foto ${tour.name} (belum tersedia)`}><Icon name="tree-palm" size="3.2rem" /></div>}
-    <span class="badge">{tour.type}</span>
-    {tour.dummy && <span class="badge dummy">Data contoh</span>}
+      ? <img src={tour.image} alt={name} loading="lazy" />
+      : <div class="placeholder" role="img" aria-label={u.common.photoNA(name)}><Icon name="tree-palm" size="3.2rem" /></div>}
+    <span class="badge">{trText(lang, tour.type)}</span>
+    {tour.dummy && <span class="badge dummy">{u.common.sample}</span>}
   </div>
-  <h3>{tour.name}</h3>
-  <p class="specs"><Icon name="clock" /> {tour.duration}{tour.minPax && <> · <Icon name="users" /> min. {tour.minPax} orang</>}</p>
-  <p class="muted">{tour.summary}</p>
+  <h3>{name}</h3>
+  <p class="specs"><Icon name="clock" /> {tr(lang, tour, 'duration')}{tour.minPax && <> · <Icon name="users" /> {u.tour.minPax(tour.minPax)}</>}</p>
+  <p class="muted">{tr(lang, tour, 'summary')}</p>
 
-  {tour.itinerary?.length > 0 && (
+  {itinerary.length > 0 && (
     <details class="route">
-      <summary>Lihat rute ({tour.itinerary.length} titik)</summary>
-      <ol>{tour.itinerary.map((s) => <li>{s}</li>)}</ol>
+      <summary>{u.tour.route(itinerary.length)}</summary>
+      <ol>{itinerary.map((s) => <li>{s}</li>)}</ol>
     </details>
   )}
 
-  {tour.includes?.length > 0 && (
-    <ul class="inc">{tour.includes.map((i) => <li><Icon name="check" /> {i}</li>)}</ul>
+  {includes.length > 0 && (
+    <ul class="inc">{includes.map((i) => <li><Icon name="check" /> {i}</li>)}</ul>
   )}
-  {tour.excludes?.length > 0 && (
-    <p class="muted note">Tidak termasuk: {tour.excludes.join(', ')}</p>
+  {excludes.length > 0 && (
+    <p class="muted note">{u.tour.excl} {excludes.join(', ')}</p>
   )}
-  {tour.meetingPoint && <p class="muted note"><Icon name="map-pin" /> {tour.meetingPoint}</p>}
+  {tour.meetingPoint && <p class="muted note"><Icon name="map-pin" /> {tr(lang, tour, 'meetingPoint')}</p>}
 
   <div class="prices">
-    {tour.priceAdult && <p>Dewasa: <strong>{formatRupiah(tour.priceAdult)}</strong>/orang</p>}
-    {tour.priceChild && <p>Anak: <strong>{formatRupiah(tour.priceChild)}</strong>/orang</p>}
-    {tour.priceNote && <p class="muted note">{tour.priceNote}</p>}
+    {tour.priceAdult && <p>{u.tour.adult} <strong>{formatRupiah(tour.priceAdult)}</strong>{u.tour.perPerson}</p>}
+    {tour.priceChild && <p>{u.tour.child} <strong>{formatRupiah(tour.priceChild)}</strong>{u.tour.perPerson}</p>}
+    {tour.priceNote && <p class="muted note">{tr(lang, tour, 'priceNote')}</p>}
   </div>
-  <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener">Pesan via WhatsApp</a>
+  <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener">{u.common.bookWa}</a>
 </article>
 <style>
   .tour { display: flex; flex-direction: column; gap: 6px; }

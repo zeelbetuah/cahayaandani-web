@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CarCard from '../components/CarCard.astro';
+import TourCard from '../components/TourCard.astro';
+import Icon from '../components/Icon.astro';
+import ReviewsWidget from '../components/ReviewsWidget.astro';
+import { site, waLink, waMsg } from '../data/site.js';
+import { fleet } from '../data/fleet.js';
+import { tours } from '../data/tours.js';
+import { getLang, ui, href, trList } from '../i18n/index.js';
+
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const h = u.home;
+const featured = fleet.filter((c) => c.featured);
+const featuredTours = tours.filter((t) => t.featured);
+---
+<Layout title={h.title} description={h.description}>
+  <section class="hero">
+    <div class="container">
+      <h1>{h.h1}</h1>
+      <p class="sub">{h.sub(site.motto)}</p>
+      <div class="cta">
+        <a class="btn btn-wa" href={waLink(waMsg(lang))} target="_blank" rel="noopener">{h.ctaAsk}</a>
+        <a class="btn btn-outline" href="#armada">{h.ctaFleet}</a>
+      </div>
+
+      <form id="booking" class="booking">
+        <label>{h.fPickup}
+          <select name="lokasi">{u.pickupLocations.map((l) => <option>{l}</option>)}</select>
+        </label>
+        <label>{h.fService}
+          <select name="layanan">{u.serviceTypes.map((s) => <option>{s}</option>)}</select>
+        </label>
+        <label>{h.fStart}
+          <input type="date" name="mulai" required />
+        </label>
+        <label>{h.fEnd}
+          <input type="date" name="selesai" required />
+        </label>
+        <button type="submit" class="btn btn-accent">{h.fSubmit}</button>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>{h.why}</h2>
+      <div class="grid grid-3">
+        {u.whyUs.map((w) => (
+          <div class="card"><span class="icon-badge"><Icon name={w.icon} size="24px" /></span><h3>{w.title}</h3><p class="muted">{w.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan" class="alt">
+    <div class="container">
+      <h2>{h.services}</h2>
+      <div class="grid grid-3">
+        {u.services.map((s) => (
+          <div class="card">
+            <h3>{s.title}</h3>
+            <ul class:list={[s.points.some((p) => typeof p !== 'string') && 'icon-list']}>
+              {s.points.map((p) => typeof p === 'string' ? <li>{p}</li> : <li><Icon name={p.icon} /> <span>{p.text}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="armada">
+    <div class="container">
+      <h2>{h.fleet}</h2>
+      <div class="grid grid-3">
+        {featured.map((car) => <CarCard car={car} />)}
+      </div>
+      <p class="more"><a class="btn btn-accent" href={href(lang, 'fleet')}>{h.fleetAll}</a></p>
+    </div>
+  </section>
+
+  <section id="paket-tour" class="alt">
+    <div class="container">
+      <h2>{h.tours}</h2>
+      <div class="grid grid-3">
+        {featuredTours.map((tour) => <TourCard tour={tour} />)}
+      </div>
+      <p class="more"><a class="btn btn-accent" href={href(lang, 'tours')}>{h.toursAll}</a></p>
+    </div>
+  </section>
+
+  <ReviewsWidget />
+
+  <section id="tentang">
+    <div class="container narrow">
+      <h2>{h.about}</h2>
+      <p>{h.aboutP(site.legalName)}</p>
+      <p><strong>{h.vision}</strong> {h.visionP}</p>
+      <p><strong>{h.motto}</strong> "{site.motto}"</p>
+      <p><strong>{h.area}</strong> {trList(lang, site, 'areas').join(', ')}.</p>
+    </div>
+  </section>
+
+  <section id="kontak" class="alt">
+    <div class="container narrow">
+      <h2>{h.contact}</h2>
+      <p><strong>{site.legalName}</strong></p>
+      <p><Icon name="map-pin" /> {site.address}</p>
+      {site.phones.map((p) => <p><Icon name="phone" /> {p}</p>)}
+      <p><Icon name="instagram" /> <a href={site.instagramUrl} target="_blank" rel="noopener">{h.ig} @{site.instagram}</a></p>
+      <p><a class="btn btn-accent" href={href(lang, 'contact')}>{h.mapFull}</a></p>
+    </div>
+  </section>
+
+  <script define:vars={{ wa: site.whatsapp, m: h.bookMsg }}>
+    document.getElementById('booking').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const msg =
+        m.hello + '\n' +
+        m.pickup + f.get('lokasi') + '\n' +
+        m.service + f.get('layanan') + '\n' +
+        m.date + f.get('mulai') + m.to + f.get('selesai') + '\n' +
+        m.ask;
+      window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank');
+    });
+  </script>
+</Layout>
+
+<style>
+  .hero { background: var(--hero-grad); color: #fff; padding: 64px 0; }
+  .hero h1 { color: #fff; font-size: clamp(1.7rem, 4.5vw, 2.7rem); max-width: 800px; }
+  .sub { margin: 14px 0 22px; max-width: 700px; color: var(--on-dark); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+  .booking { background: #fff; color: var(--text); border-radius: var(--radius); padding: 18px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-items: end; }
+  .booking label { display: grid; gap: 4px; font-size: .85rem; font-weight: 600; }
+  .booking select, .booking input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: .95rem; }
+  .alt { background: var(--surface-alt); }
+  .more { text-align: center; margin-top: 24px; }
+  .narrow { max-width: 760px; }
+  .narrow p { margin-bottom: 10px; }
+</style>

@@ -33,6 +33,7 @@ collections:
     sortable_fields: [order, name, category]
     fields:
       - { label: Nama Mobil, name: name, widget: string }
+      - { label: "Nama Mobil (EN)", name: name_en, widget: string, required: false }
       - label: Kategori
         name: category
         widget: select
@@ -45,8 +46,11 @@ collections:
       - { label: Harga Lepas Kunci per Hari (Rp, kosongkan jika tidak ada), name: priceSelf, widget: number, value_type: int, required: false }
       - { label: Harga Dengan Driver per Hari (Rp, kosongkan jika tidak ada), name: priceDriver, widget: number, value_type: int, required: false }
       - { label: Catatan Harga (contoh BBM tidak termasuk), name: priceNote, widget: string, required: false }
+      - { label: "Catatan Harga (EN)", name: priceNote_en, widget: string, required: false }
       - { label: Cocok Untuk, name: suitable, widget: string }
+      - { label: "Cocok Untuk (EN)", name: suitable_en, widget: string, required: false }
       - { label: Fasilitas, name: features, widget: list, required: false }
+      - { label: "Fasilitas (EN)", name: features_en, widget: list, required: false }
       - { label: Foto Mobil, name: image, widget: image, required: false }
       - { label: Tampil di Beranda, name: featured, widget: boolean, default: false }
       - { label: Tandai sebagai Data Contoh (label kuning), name: dummy, widget: boolean, default: false }
@@ -68,20 +72,28 @@ collections:
     sortable_fields: [order, name, type]
     fields:
       - { label: Nama Paket, name: name, widget: string }
+      - { label: "Nama Paket (EN)", name: name_en, widget: string, required: false }
       - label: Jenis Paket
         name: type
         widget: select
         options: ["Day Trip", "Full Day", "Paket Menginap"]
       - { label: Durasi (contoh 1 Hari, 2 Hari 1 Malam), name: duration, widget: string }
+      - { label: "Durasi (EN)", name: duration_en, widget: string, required: false }
       - { label: Minimal Peserta (kosongkan jika tidak ada), name: minPax, widget: number, value_type: int, required: false }
       - { label: Harga Dewasa per Orang (Rp), name: priceAdult, widget: number, value_type: int, required: false }
       - { label: Harga Anak per Orang (Rp, kosongkan jika tidak ada), name: priceChild, widget: number, value_type: int, required: false }
       - { label: Catatan Harga (contoh per orang, min. 4 peserta), name: priceNote, widget: string, required: false }
+      - { label: "Catatan Harga (EN)", name: priceNote_en, widget: string, required: false }
       - { label: Ringkasan Singkat, name: summary, widget: text }
+      - { label: "Ringkasan Singkat (EN)", name: summary_en, widget: text, required: false }
       - { label: Titik Kumpul / Penjemputan, name: meetingPoint, widget: text, required: false }
+      - { label: "Titik Kumpul / Penjemputan (EN)", name: meetingPoint_en, widget: text, required: false }
       - { label: Rute / Itinerary (urut dari awal ke akhir), name: itinerary, widget: list, required: false }
+      - { label: "Rute / Itinerary (EN, urutan sama dengan versi Indonesia)", name: itinerary_en, widget: list, required: false }
       - { label: Sudah Termasuk, name: includes, widget: list, required: false }
+      - { label: "Sudah Termasuk (EN)", name: includes_en, widget: list, required: false }
       - { label: Tidak Termasuk, name: excludes, widget: list, required: false }
+      - { label: "Tidak Termasuk (EN)", name: excludes_en, widget: list, required: false }
       - { label: Foto Paket, name: image, widget: image, required: false }
       - { label: Tampil di Beranda, name: featured, widget: boolean, default: false }
       - { label: Tandai sebagai Data Contoh (label kuning), name: dummy, widget: boolean, default: false }
@@ -104,14 +116,17 @@ collections:
           - { label: Nomor WhatsApp Booking (format 628xxxxxxxx, tanpa + dan spasi), name: whatsapp, widget: string }
           - { label: Nomor Telepon yang Tampil, name: phones, widget: list }
           - { label: Jam Operasional, name: hours, widget: string }
+          - { label: "Jam Operasional (EN)", name: hours_en, widget: string, required: false }
           - { label: Alamat Kantor, name: address, widget: text }
           - { label: Area Layanan, name: areas, widget: list }
+          - { label: "Area Layanan (EN, urutan sama dengan versi Indonesia)", name: areas_en, widget: list, required: false }
           - { label: Username Instagram (tanpa @), name: instagram, widget: string }
           - { label: Link Instagram, name: instagramUrl, widget: string }
           - { label: Link Facebook, name: facebookUrl, widget: string }
           - { label: Link Google Maps, name: mapsUrl, widget: string }
           - { label: Harga Mulai (teks), name: startingPrice, widget: string }
           - { label: Pesan Otomatis WhatsApp, name: defaultMessage, widget: text }
+          - { label: "Pesan Otomatis WhatsApp (EN)", name: defaultMessage_en, widget: text, required: false }
           - { label: "ID Widget Google Review Elfsight (kosongkan untuk memakai testimoni manual)", name: elfsightId, widget: string, required: false }          
 
       - name: faq
@@ -125,13 +140,16 @@ collections:
             summary: "{{fields.title}}"
             fields:
               - { label: Judul Kelompok, name: title, widget: string }
+              - { label: "Judul Kelompok (EN)", name: title_en, widget: string, required: false }
               - label: Pertanyaan
                 name: items
                 widget: list
                 summary: "{{fields.q}}"
                 fields:
                   - { label: Pertanyaan, name: q, widget: string }
+                  - { label: "Pertanyaan (EN)", name: q_en, widget: string, required: false }
                   - { label: Jawaban, name: a, widget: text }
+                  - { label: "Jawaban (EN)", name: a_en, widget: text, required: false }
 
       - name: syarat
         label: Syarat & Ketentuan Sewa
@@ -139,13 +157,16 @@ collections:
         format: json
         fields:
           - { label: Catatan di Atas Halaman (kosongkan untuk menyembunyikan), name: notice, widget: text, required: false }
+          - { label: "Catatan di Atas Halaman (EN)", name: notice_en, widget: text, required: false }
           - label: Bagian
             name: sections
             widget: list
             summary: "{{fields.title}}"
             fields:
               - { label: Judul Bagian, name: title, widget: string }
+              - { label: "Judul Bagian (EN)", name: title_en, widget: string, required: false }
               - { label: Poin-poin, name: items, widget: list }
+              - { label: "Poin-poin (EN, urutan sama dengan versi Indonesia)", name: items_en, widget: list, required: false }
 
       - name: testimoni
         label: Testimoni Pelanggan
@@ -158,4 +179,6 @@ collections:
             summary: "{{fields.by}}"
             fields:
               - { label: Isi Testimoni, name: text, widget: text }
+              - { label: "Isi Testimoni (EN)", name: text_en, widget: text, required: false }
               - { label: Dari (contoh Wisatawan dari Singapura), name: by, widget: string }
+              - { label: "Dari (EN)", name: by_en, widget: string, required: false }

@@ -4,12 +4,18 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../data/site.js';
+import { getLang, altPaths, ui } from '../i18n/index.js';
 
 const { title = '', description = '' } = Astro.props;
+const lang = getLang(Astro.url);
 const fullTitle = !title ? site.name : title.includes(site.name) ? title : `${title} | ${site.name}`;
+
+// Alamat padanan bahasa lain (hreflang) untuk Google.
+const alt = altPaths(Astro.url);
+const abs = (p) => (Astro.site ? new URL(p, Astro.site).href : p);
 ---
 <!doctype html>
-<html lang="id">
+<html lang={ui[lang].htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,6 +24,13 @@ const fullTitle = !title ? site.name : title.includes(site.name) ? title : `${ti
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#b3191e" />
+    {alt && (
+      <>
+        <link rel="alternate" hreflang="id" href={abs(alt.id)} />
+        <link rel="alternate" hreflang="en" href={abs(alt.en)} />
+        <link rel="alternate" hreflang="x-default" href={abs(alt.id)} />
+      </>
+    )}
   </head>
   <body>
     <Header />

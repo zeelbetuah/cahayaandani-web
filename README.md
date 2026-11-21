@@ -3,7 +3,7 @@
 Website rental mobil & travel CV Berkah Cahaya Andani (Tanjungpinang, Bintan, Batam).
 Booking lewat WhatsApp. Dibangun dengan Astro (situs statis), diedit lewat Sveltia CMS, tayang di Cloudflare Pages.
 
-Versi saat ini: **v1.1.0**
+Versi saat ini: **v1.2.0**
 Situs online: https://cahayaandanibintantravel.com
 
 ## Status
@@ -17,8 +17,8 @@ Situs online: https://cahayaandanibintantravel.com
 | 4b | Paket Tour: /paket-tour, TourCard, koleksi CMS, judul situs baru | Selesai |
 | 4c | Logo, tema warna sesuai logo, ikon Lucide, favicon | Selesai |
 | 4d | Widget Google Review (Elfsight) | Selesai |
-| 5 | Bahasa Inggris (ID/EN) | Berikutnya |
-| 6 | SEO dasar | - |
+| 5 | Bahasa Inggris (ID/EN), menu hamburger | Selesai |
+| 6 | SEO dasar | Berikutnya |
 | 7 | Domain cahayaandanibintantravel.com | Selesai |
 | 8 | Panduan admin final + README final | - |
 
@@ -46,7 +46,10 @@ src/content/         DATA HIDUP, diedit lewat /admin
   faq.json  syarat.json  testimonials.json
 src/data/            site.js (menu, layanan), fleet.js, tours.js, faq.js (pembaca data)
 src/icons/           ikon SVG (Lucide, Simple Icons)
-src/pages/           index, armada, paket-tour, tentang, kontak, faq, syarat-sewa
+src/pages/           halaman Indonesia (index, armada, paket-tour, ...) dan en/ (fleet, tours, about, ...); hanya pembungkus tipis
+src/views/           isi tiap halaman (dipakai ID dan EN)
+src/i18n/            index.js (fungsi bahasa), ui.js (teks tetap ID/EN), en-draft.js (draf terjemahan data)
+scripts/             tambah-kolom-en.mjs (menambah kolom EN ke config CMS)
 src/components/      Header, Footer, WhatsAppButton, CarCard, TourCard, ReviewsWidget, Icon, PageHead
 src/layouts/Layout.astro
 src/styles/global.css
@@ -71,7 +74,8 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 - `public/admin/config.yml` harus memuat koleksi `paket-tour` (lihat `TEMPEL-config-paket-tour.txt` dari Sesi 4b).
 - Ulasan Google: tempel ID widget Elfsight di /admin > Info Perusahaan > "ID Widget Google Review Elfsight". Kosong = tampil testimoni manual. Paket gratis Elfsight dibatasi 200 views per bulan dan berlabel Elfsight.
 - Domain: ubah `site` di `astro.config.mjs` dan `site_url` di `public/admin/config.yml` jika domain berganti.
-- Belum dikerjakan: bahasa Inggris (Sesi 5) dan SEO (Sesi 6).
+- Bahasa Inggris: alamat `/en/...`. Kolom "(EN)" di /admin diutamakan, lalu `src/i18n/en-draft.js`, lalu teks Indonesia. Kolom EN dipasang dengan `node scripts/tambah-kolom-en.mjs` (sekali). Lihat ADMIN-GUIDE.
+- Belum dikerjakan: SEO (Sesi 6).
 - `public/admin/config.yml`: `repo:` harus berisi `USERNAME-GITHUB/cahayaandani-web` (bukan `GANTI-USERNAME`).
 - Pembayaran online dan kalender ketersediaan tidak termasuk.
 
@@ -86,6 +90,7 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | v0.5.0 | Paket Tour, logo, tema warna, ikon Lucide |
 | v1.0.0 | Rilis perdana (gabungan v0.1.0 sampai v0.5.0), tayang di Cloudflare Pages |
 | v1.1.0 | Widget Google Review Elfsight, domain cahayaandanibintantravel.com |
+| v1.2.0 | Bahasa Inggris (/en/), tombol ID/EN, menu hamburger, kolom EN di CMS |
 
 ## Jam kerja (perkiraan dari waktu pesan)
 
@@ -98,11 +103,21 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | 6 Nov | Logo, tema, ikon Lucide, uji | 30 menit |
 | 20 Nov dini hari | Diskusi widget Google Review | 5 menit |
 | 20 Nov pagi | Widget Elfsight, domain, uji lokal | 45 menit |
-| **Total** | | **sekitar 3 jam 23 menit** |
+| 20 Nov siang | Sesi 5: bahasa Inggris, kolom EN CMS | 10 menit |
+| 21 Nov | Menu lebih lebar + hamburger, update | 5 menit |
+| **Total** | | **sekitar 3 jam 38 menit** |
 
-Rentang kalender: 3 Nov 23:25 sampai 20 Nov 09:19 (sekitar 16 hari). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
+Rentang kalender: 3 Nov 23:25 sampai 21 Nov 12:36 (sekitar 17,5 hari). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
 
 ## Change log
+
+### v1.2.0 - Bahasa Inggris dan menu hamburger
+- Situs dua bahasa: Indonesia (alamat biasa) dan Inggris (`/en/`, `/en/fleet`, `/en/tours`, `/en/about`, `/en/contact`, `/en/faq`, `/en/terms`). Tombol ID | EN di menu, tag `hreflang` untuk Google.
+- Isi halaman dipindah ke `src/views/`, dipakai bersama oleh versi ID dan EN. File di `src/pages/` hanya pembungkus.
+- Teks tetap ID/EN di `src/i18n/ui.js`. Draf terjemahan data (armada, paket, FAQ, syarat, testimoni) di `src/i18n/en-draft.js`.
+- 23 kolom "(EN)" di CMS lewat `scripts/tambah-kolom-en.mjs`. Kolom EN kosong memakai draf, lalu teks Indonesia.
+- Pesan WhatsApp, form booking, dan FAQ schema ikut berbahasa Inggris di halaman EN.
+- Header: menu lebih lebar satu baris, hamburger di layar 1100px ke bawah.
 
 ### v1.1.0 - Widget Google Review dan domain
 - Tambah komponen `ReviewsWidget.astro`: menampilkan widget Google Review Elfsight bila ID diisi, jika kosong tampil testimoni manual.

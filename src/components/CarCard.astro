@@ -2,30 +2,32 @@
 import Icon from './Icon.astro';
 import { waLink } from '../data/site.js';
 import { formatRupiah } from '../data/fleet.js';
+import { getLang, ui, tr, trList, trText } from '../i18n/index.js';
 
 const { car } = Astro.props;
-const message =
-  `Halo Cahaya Andani Rent Car, saya ingin menanyakan sewa ${car.name}.\n` +
-  'Tanggal sewa: \nLayanan (lepas kunci / dengan driver): \nLokasi penjemputan: ';
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const name = tr(lang, car, 'name');
+const message = u.car.msg(name);
 ---
 <article class="car card" data-category={car.category}>
   <div class="photo">
     {car.image
-      ? <img src={car.image} alt={car.name} loading="lazy" />
-      : <div class="placeholder" role="img" aria-label={`Foto ${car.name} (belum tersedia)`}><Icon name="car" size="3.2rem" /></div>}
-    <span class="badge">{car.category}</span>
-    {car.dummy && <span class="badge dummy">Data contoh</span>}
+      ? <img src={car.image} alt={name} loading="lazy" />
+      : <div class="placeholder" role="img" aria-label={u.common.photoNA(name)}><Icon name="car" size="3.2rem" /></div>}
+    <span class="badge">{trText(lang, car.category)}</span>
+    {car.dummy && <span class="badge dummy">{u.common.sample}</span>}
   </div>
-  <h3>{car.name}</h3>
-  <p class="specs"><Icon name="users" /> {car.seats} seat · <Icon name="settings-2" /> {car.transmission}</p>
-  <p class="muted">Cocok untuk: {car.suitable}</p>
-  <ul class="features">{car.features.map((f) => <li>{f}</li>)}</ul>
+  <h3>{name}</h3>
+  <p class="specs"><Icon name="users" /> {car.seats} {u.car.seat} · <Icon name="settings-2" /> {trText(lang, car.transmission)}</p>
+  <p class="muted">{u.car.suitable} {tr(lang, car, 'suitable')}</p>
+  <ul class="features">{trList(lang, car, 'features').map((f) => <li>{f}</li>)}</ul>
   <div class="prices">
-    {car.priceSelf && <p>Lepas kunci: <strong>{formatRupiah(car.priceSelf)}</strong>/hari</p>}
-    {car.priceDriver && <p>Dengan driver: <strong>{formatRupiah(car.priceDriver)}</strong>/hari</p>}
-    {car.priceNote && <p class="muted note">{car.priceNote}</p>}
+    {car.priceSelf && <p>{u.car.self} <strong>{formatRupiah(car.priceSelf)}</strong>{u.common.perDay}</p>}
+    {car.priceDriver && <p>{u.car.driver} <strong>{formatRupiah(car.priceDriver)}</strong>{u.common.perDay}</p>}
+    {car.priceNote && <p class="muted note">{tr(lang, car, 'priceNote')}</p>}
   </div>
-  <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener">Pesan via WhatsApp</a>
+  <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener">{u.common.bookWa}</a>
 </article>
 <style>
   .car { display: flex; flex-direction: column; gap: 6px; }

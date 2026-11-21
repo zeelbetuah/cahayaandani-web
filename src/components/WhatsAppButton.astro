@@ -1,8 +1,11 @@
 ---
 import Icon from './Icon.astro';
-import { waLink } from '../data/site.js';
+import { waLink, waMsg } from '../data/site.js';
+import { getLang, ui } from '../i18n/index.js';
+
+const lang = getLang(Astro.url);
 ---
-<a class="wa-float" href={waLink()} target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+<a class="wa-float" href={waLink(waMsg(lang))} target="_blank" rel="noopener" aria-label={ui[lang].common.waChat}>
   <Icon name="whatsapp" size="30px" />
 </a>
 <style>

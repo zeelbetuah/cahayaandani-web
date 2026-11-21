@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink, waMsg } from '../data/site.js';
+import { getLang, ui, trList } from '../i18n/index.js';
+
+const lang = getLang(Astro.url);
+const a = ui[lang].about;
+---
+<Layout title={a.title} description={a.description}>
+  <PageHead title={a.title} subtitle={site.motto} />
+  <section>
+    <div class="container narrow">
+      <h2>{a.profile}</h2>
+      <p>{a.profileP(site.legalName)}</p>
+
+      <h2>{a.vision}</h2>
+      <p>{a.visionP}</p>
+
+      <h2>{a.motto}</h2>
+      <p>"{site.motto}"</p>
+
+      <h2>{a.area}</h2>
+      <p>{trList(lang, site, 'areas').join(', ')}.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="center">{a.strengths}</h2>
+      <div class="grid grid-3">
+        {ui[lang].whyUs.map((w) => (
+          <div class="card"><span class="icon-badge"><Icon name={w.icon} size="24px" /></span><h3>{w.title}</h3><p class="muted">{w.text}</p></div>
+        ))}
+      </div>
+      <p class="center cta"><a class="btn btn-wa" href={waLink(waMsg(lang))} target="_blank" rel="noopener">{a.cta}</a></p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .narrow { max-width: 780px; }
+  .narrow h2 { text-align: left; font-size: 1.2rem; margin: 24px 0 8px; }
+  .center { text-align: center; }
+  .alt { background: var(--surface-alt); }
+  .cta { margin-top: 24px; }
+</style>
