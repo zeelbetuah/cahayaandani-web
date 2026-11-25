@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
 import CarCard from '../components/CarCard.astro';
 import { fleet, categories } from '../data/fleet.js';
 import { waLink, waMsg } from '../data/site.js';
@@ -10,12 +11,7 @@ const f = ui[lang].fleet;
 const c = ui[lang].common;
 ---
 <Layout title={f.title} description={f.description}>
-  <section class="page-head">
-    <div class="container">
-      <h1>{f.h1}</h1>
-      <p>{f.sub}</p>
-    </div>
-  </section>
+  <PageHead title={f.h1} subtitle={f.sub} />
 
   <section>
     <div class="container">
@@ -59,9 +55,6 @@ const c = ui[lang].common;
 </Layout>
 
 <style>
-  .page-head { background: var(--hero-grad); color: #fff; padding: 40px 0; }
-  .page-head h1 { color: #fff; margin-bottom: 8px; }
-  .page-head p { color: var(--on-dark); }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
   .chip { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: .9rem; color: var(--ink); }
   .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }

@@ -133,6 +133,13 @@ Teks tetap situs (menu, tombol, judul bagian) ada di `src/i18n/ui.js`. Minta say
 4. Commit dan push seperti biasa. Setelah Cloudflare selesai, kolom "(EN)" muncul di /admin.
 Skrip hanya menambah baris di `public/admin/config.yml` dan tidak mengubah baris `repo:`. Untuk membatalkan: `git checkout public/admin/config.yml`.
 
+### Tampilan Beranda (foto hero, kartu, layanan)
+Foto di beranda diatur di **Pengaturan & Halaman** > **Tampilan Beranda (Foto)**. Semua boleh kosong: situs memakai latar gradasi dan ikon.
+- **Foto Latar Hero:** 3 sampai 5 foto landscape (sekitar 1920x1080, di bawah 500 KB). Berganti otomatis tiap 6 detik. Isi **Nama Lokasi** (dan versi EN) yang tampil kecil di pojok kanan atas.
+- **Foto Kartu "Mengapa Memilih":** 5 foto, urutannya sama dengan kartu 01 sampai 05.
+- **Foto Lingkaran "Layanan Utama":** 3 foto, urut: Sewa Mobil, Korporat, Paket Wisata.
+Menu ini baru ada setelah menjalankan `node scripts/tambah-beranda-cms.mjs` (sekali) dan push. Aman dijalankan ulang. Untuk membatalkan: `git checkout public/admin/config.yml`.
+
 ### Mengganti nomor WhatsApp booking
 **Pengaturan & Halaman** > **Info Perusahaan & Kontak** > **Nomor WhatsApp Booking**. Format `628xxxxxxxxx`, tanpa `+`, spasi, atau `0` di depan. Semua tombol WhatsApp di situs ikut berubah.
 

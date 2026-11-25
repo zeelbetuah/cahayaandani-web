@@ -7,11 +7,16 @@ const lang = getLang(Astro.url);
 const u = ui[lang];
 const year = new Date().getFullYear();
 ---
-<footer class="footer">
-  <div class="container grid grid-3">
+<footer class="footer on-dark">
+  <div class="container fgrid">
     <div>
       <img class="flogo" src="/logo-white.png" alt={site.name} width="212" height="75" loading="lazy" />
-      <p>{site.legalName}. {site.motto}. {u.footer.about}</p>
+      <p class="about">{site.legalName}. {site.motto}. {u.footer.about}</p>
+      <div class="social">
+        <a href={site.instagramUrl} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" size="18px" /></a>
+        <a href={site.facebookUrl} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" size="18px" /></a>
+        <a href={site.mapsUrl} target="_blank" rel="noopener" aria-label="Google Maps"><Icon name="map-pin" size="18px" /></a>
+      </div>
     </div>
     <div>
       <h3>{u.footer.links}</h3>
@@ -27,19 +32,26 @@ const year = new Date().getFullYear();
         {site.phones.map((p) => <li><Icon name="phone" /> {p}</li>)}
         <li><Icon name="instagram" /> <a href={site.instagramUrl} target="_blank" rel="noopener">Instagram</a></li>
         <li><Icon name="facebook" /> <a href={site.facebookUrl} target="_blank" rel="noopener">Facebook</a></li>
-        <li><Icon name="map-pin" /> <a href={site.mapsUrl} target="_blank" rel="noopener">Google Maps</a></li>
       </ul>
     </div>
   </div>
-  <p class="copy">Copyright © {year} {site.legalName}. All Rights Reserved.</p>
+  <div class="container"><p class="copy">Copyright © {year} {site.legalName}. All Rights Reserved.</p></div>
 </footer>
 <style>
-  .footer { background: var(--ink-dark); color: var(--on-dark); padding: 40px 0 16px; font-size: .92rem; border-top: 4px solid var(--accent); }
-  .footer h3 { color: #fff; margin-bottom: 10px; font-size: 1rem; }
+  .footer { background: var(--ink-dark); color: var(--on-dark); padding: 64px 0 22px; font-size: .88rem; border-radius: 48px 48px 0 0; margin-top: 24px; }
+  .fgrid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 36px; }
+  .footer h3 { font-family: var(--font-body); color: #fff; margin-bottom: 14px; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
   .footer ul { list-style: none; }
-  .footer li { margin-bottom: 6px; }
+  .footer li { margin-bottom: 9px; }
   .footer .icon { color: #ff6b70; }
   .footer a:hover { color: #fff; text-decoration: underline; }
-  .flogo { height: 75px; width: auto; display: block; margin-bottom: 10px; }
-  .copy { text-align: center; margin-top: 28px; font-size: .8rem; color: var(--muted-on-dark); }
+  .flogo { height: 70px; width: auto; display: block; margin-bottom: 14px; }
+  .about { color: var(--muted-on-dark); max-width: 320px; margin-bottom: 18px; }
+  .social { display: flex; gap: 10px; }
+  .social a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); color: #fff; transition: background .18s; }
+  .social a:hover { background: var(--accent); text-decoration: none; }
+  .social .icon { color: #fff; }
+  .copy { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .76rem; color: var(--muted-on-dark); }
+  @media (max-width: 860px) { .fgrid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .fgrid { grid-template-columns: 1fr; } .footer { border-radius: 32px 32px 0 0; } }
 </style>

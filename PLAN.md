@@ -19,9 +19,19 @@ Kamu tidak perlu coding. Semua kode saya yang buat. Tugasmu: buat akun, siapkan 
 | 4c | Logo, tema warna sesuai logo, ikon Lucide (pengganti emoji), favicon | Tampilan merek konsisten | SELESAI (v0.5.0) |
 | 4d | Widget Google Review Elfsight (ID lewat /admin, cadangan testimoni manual) | Ulasan Google tampil | SELESAI (v1.1.0) |
 | 5 | Bahasa Inggris (EN): tombol ID/EN, semua halaman dan CMS dua bahasa | Wisatawan SG/MY bisa baca | SELESAI (v1.2.0) |
-| 6 | SEO dasar (judul, deskripsi, sitemap, Google Local) | Siap muncul di Google | - |
+| 6 | SEO dasar (judul, deskripsi, sitemap, Google Local) | Siap muncul di Google | SELESAI (v1.3.0) |
 | 7 | Deploy ke Cloudflare Pages + sambungkan domain | Situs online | SELESAI (cahayaandanibintantravel.com) |
 | 8 | Panduan admin (ADMIN-GUIDE.md) + README final | Dokumentasi | - |
+
+Waiting list SEO lanjutan (ditahan atas permintaan pemilik, 25 Nov): 
+1. halaman detail per mobil dan per paket tour, 
+2. halaman tujuan per kata kunci (Rental Mobil Tanjungpinang, Sewa Mobil Bandara RHF, Rental Mobil Batam, Paket Wisata Bintan), 
+3. data terstruktur tambahan (breadcrumb, harga, paket wisata), 
+4. judul dan deskripsi Google yang bisa diedit di /admin, 
+5. blog lewat CMS, 
+6. cek kecepatan, teks alternatif foto, halaman 404.
+
+Sedang dikerjakan: penyegaran tema dan tampilan (referensi: banggaiparadise.com/eng/).
 
 Daftar tambahan (belum dijadwalkan): tampilkan review Google di beranda (butuh keputusan cara pengambilan data), foto asli mobil dan paket, harga dan rute asli paket tour.
 

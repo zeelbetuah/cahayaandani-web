@@ -41,6 +41,8 @@ export const ui = {
     services: [
       {
         title: 'Sewa Mobil Lepas Kunci & Driver',
+        icon: 'car',
+        link: { key: 'fleet', label: 'Lihat Armada' },
         points: [
           'Lepas Kunci (Self Drive): hemat dan fleksibel di Tanjungpinang dan Bintan.',
           'Dengan Driver Profesional: aman, nyaman, paham rute lokal.',
@@ -49,6 +51,8 @@ export const ui = {
       },
       {
         title: 'Rental Korporat & Dinas',
+        icon: 'shield-check',
+        link: { key: 'contact', label: 'Hubungi Kami' },
         points: [
           'Kontrak sewa jangka panjang (bulanan hingga tahunan) untuk perusahaan, BUMN, dan kementerian.',
           'Layanan khusus penjemputan tamu penting VVIP/protokoler.',
@@ -56,6 +60,8 @@ export const ui = {
       },
       {
         title: 'Paket Wisata One Day Trip Bintan',
+        icon: 'tree-palm',
+        link: { key: 'tours', label: 'Lihat Paket Tour' },
         points: [
           { icon: 'landmark', text: 'Vihara Patung 1000' },
           { icon: 'sun', text: 'Gurun Pasir & Danau Biru Bintan' },
@@ -64,6 +70,7 @@ export const ui = {
         ],
       },
     ],
+    eyebrows: { fleet: 'Armada Kami', tours: 'Paket Tour', about: 'Tentang Kami', contact: 'Hubungi Kami', faq: 'Pertanyaan Umum', terms: 'Ketentuan' },
     common: {
       waButton: 'Hubungi via WhatsApp',
       waChat: 'Chat WhatsApp',
@@ -73,6 +80,7 @@ export const ui = {
       askAdminWa: 'Tanya Admin via WhatsApp',
       photoNA: (n) => `Foto ${n} (belum tersedia)`,
       perDay: '/hari',
+      detail: 'Lihat detail',
     },
     footer: {
       about: 'Penyedia rental mobil dan paket wisata di Kepulauan Riau.',
@@ -101,7 +109,7 @@ export const ui = {
         'Tanggal: \nJumlah peserta (dewasa/anak): \nLokasi penjemputan: ',
       customMsg: 'Halo Cahaya Andani Rent Car & Travel, saya ingin dibuatkan paket tour sesuai rencana saya.',
     },
-    reviews: { title: 'Ulasan Pelanggan', maps: 'Lihat Kami di Google Maps' },
+    reviews: { eyebrow: 'Testimoni', title: 'Ulasan Pelanggan', maps: 'Lihat Kami di Google Maps' },
     home: {
       title: 'Sewa Mobil & Travel Terpercaya di Tanjungpinang, Bintan & Batam',
       description: 'Rental mobil lepas kunci, dengan driver, paket tour Bintan, dan layanan korporat VVIP. Mulai Rp250.000/hari.',
@@ -114,6 +122,7 @@ export const ui = {
       fStart: 'Tanggal Mulai',
       fEnd: 'Tanggal Selesai',
       fSubmit: 'Pesan via WhatsApp',
+      eyebrows: { why: 'Keunggulan Kami', services: 'Layanan', fleet: 'Armada', tours: 'Paket Wisata', reviews: 'Testimoni', about: 'Tentang Kami', contact: 'Kontak' },
       why: 'Mengapa Memilih Cahaya Andani?',
       services: 'Layanan Utama Kami',
       fleet: 'Pilihan Armada Populer',
@@ -238,6 +247,8 @@ export const ui = {
     services: [
       {
         title: 'Self-Drive & Chauffeur Car Rental',
+        icon: 'car',
+        link: { key: 'fleet', label: 'View Fleet' },
         points: [
           'Self-Drive: economical and flexible around Tanjungpinang and Bintan.',
           'With a Professional Driver: safe, comfortable, and knows the local roads.',
@@ -246,6 +257,8 @@ export const ui = {
       },
       {
         title: 'Corporate & Government Rental',
+        icon: 'shield-check',
+        link: { key: 'contact', label: 'Contact Us' },
         points: [
           'Long-term rental contracts (monthly to yearly) for companies, state-owned enterprises, and ministries.',
           'Dedicated pickup service for VVIP/protocol guests.',
@@ -253,6 +266,8 @@ export const ui = {
       },
       {
         title: 'Bintan One Day Trip Packages',
+        icon: 'tree-palm',
+        link: { key: 'tours', label: 'View Tour Packages' },
         points: [
           { icon: 'landmark', text: 'Thousand Buddha Temple' },
           { icon: 'sun', text: 'Bintan Desert Sands & Blue Lake' },
@@ -261,6 +276,7 @@ export const ui = {
         ],
       },
     ],
+    eyebrows: { fleet: 'Our Fleet', tours: 'Tour Packages', about: 'About Us', contact: 'Get in Touch', faq: 'Common Questions', terms: 'Terms' },
     common: {
       waButton: 'Contact via WhatsApp',
       waChat: 'Chat on WhatsApp',
@@ -270,6 +286,7 @@ export const ui = {
       askAdminWa: 'Ask Admin via WhatsApp',
       photoNA: (n) => `Photo of ${n} (not available yet)`,
       perDay: '/day',
+      detail: 'View details',
     },
     footer: {
       about: 'Car rental and tour package provider in the Riau Islands.',
@@ -298,7 +315,7 @@ export const ui = {
         'Date: \nNumber of guests (adults/children): \nPickup location: ',
       customMsg: 'Hello Cahaya Andani Rent Car & Travel, I would like a tour package tailored to my plans.',
     },
-    reviews: { title: 'Customer Reviews', maps: 'Find Us on Google Maps' },
+    reviews: { eyebrow: 'Reviews', title: 'Customer Reviews', maps: 'Find Us on Google Maps' },
     home: {
       title: 'Trusted Car Rental & Travel in Tanjungpinang, Bintan & Batam',
       description: 'Self-drive and chauffeur car rental, Bintan tour packages, and VVIP corporate services. From Rp250,000/day.',
@@ -311,6 +328,7 @@ export const ui = {
       fStart: 'Start Date',
       fEnd: 'End Date',
       fSubmit: 'Book via WhatsApp',
+      eyebrows: { why: 'Why Us', services: 'Services', fleet: 'Fleet', tours: 'Tour Packages', reviews: 'Reviews', about: 'About Us', contact: 'Contact' },
       why: 'Why Choose Cahaya Andani?',
       services: 'Our Main Services',
       fleet: 'Popular Fleet',

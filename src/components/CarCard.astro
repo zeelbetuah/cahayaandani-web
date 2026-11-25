@@ -9,37 +9,53 @@ const lang = getLang(Astro.url);
 const u = ui[lang];
 const name = tr(lang, car, 'name');
 const message = u.car.msg(name);
+const detail = null; // halaman detail aktif di Sesi 7c
 ---
 <article class="car card" data-category={car.category}>
   <div class="photo">
     {car.image
       ? <img src={car.image} alt={name} loading="lazy" />
-      : <div class="placeholder" role="img" aria-label={u.common.photoNA(name)}><Icon name="car" size="3.2rem" /></div>}
+      : <div class="placeholder" role="img" aria-label={u.common.photoNA(name)}><Icon name="car" size="3.4rem" /></div>}
     <span class="badge">{trText(lang, car.category)}</span>
     {car.dummy && <span class="badge dummy">{u.common.sample}</span>}
   </div>
-  <h3>{name}</h3>
-  <p class="specs"><Icon name="users" /> {car.seats} {u.car.seat} · <Icon name="settings-2" /> {trText(lang, car.transmission)}</p>
-  <p class="muted">{u.car.suitable} {tr(lang, car, 'suitable')}</p>
-  <ul class="features">{trList(lang, car, 'features').map((f) => <li>{f}</li>)}</ul>
-  <div class="prices">
-    {car.priceSelf && <p>{u.car.self} <strong>{formatRupiah(car.priceSelf)}</strong>{u.common.perDay}</p>}
-    {car.priceDriver && <p>{u.car.driver} <strong>{formatRupiah(car.priceDriver)}</strong>{u.common.perDay}</p>}
-    {car.priceNote && <p class="muted note">{tr(lang, car, 'priceNote')}</p>}
+  <div class="body">
+    <h3>{name}</h3>
+    <p class="specs"><Icon name="users" /> {car.seats} {u.car.seat} <span class="sep">·</span> <Icon name="settings-2" /> {trText(lang, car.transmission)}</p>
+    <p class="muted suit">{u.car.suitable} {tr(lang, car, 'suitable')}</p>
+    <ul class="features">{trList(lang, car, 'features').map((f) => <li>{f}</li>)}</ul>
+    <div class="prices">
+      {car.priceSelf && <p>{u.car.self} <strong>{formatRupiah(car.priceSelf)}</strong>{u.common.perDay}</p>}
+      {car.priceDriver && <p>{u.car.driver} <strong>{formatRupiah(car.priceDriver)}</strong>{u.common.perDay}</p>}
+      {car.priceNote && <p class="muted note">{tr(lang, car, 'priceNote')}</p>}
+    </div>
+    <div class="foot">
+      {detail && <a class="detail" href={detail}>{u.common.detail} <span class="arrow-btn"><Icon name="arrow-right" /></span></a>}
+      <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {u.common.bookWa}</a>
+    </div>
   </div>
-  <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener">{u.common.bookWa}</a>
 </article>
 <style>
-  .car { display: flex; flex-direction: column; gap: 6px; }
-  .photo { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; margin-bottom: 8px; background: #ececf0; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--accent); background: linear-gradient(135deg, #ececf0, #d7d9df); }
-  .badge { position: absolute; top: 8px; left: 8px; background: var(--ink); color: #fff; font-size: .72rem; padding: 3px 9px; border-radius: 999px; }
-  .badge.dummy { left: auto; right: 8px; background: var(--warn); color: var(--ink-dark); }
-  .specs { font-weight: 600; font-size: .92rem; }
-  .features { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
-  .features li { background: var(--surface-alt); color: var(--ink); font-size: .76rem; padding: 2px 9px; border-radius: 999px; }
-  .prices { margin: 6px 0 10px; font-size: .92rem; }
-  .note { font-size: .8rem; }
-  .btn { text-align: center; margin-top: auto; }
+  .car { display: flex; flex-direction: column; padding: 0; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+  .car:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #ececf0; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .car:hover .photo img { transform: scale(1.05); }
+  .placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--accent); background: linear-gradient(135deg, #f1e7d8, #e4d3bc); }
+  .badge { position: absolute; top: 14px; left: 14px; background: #fff; color: var(--ink); font-size: .7rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+  .badge.dummy { left: auto; right: 14px; background: var(--warn); color: var(--ink-dark); }
+  .body { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; flex: 1; }
+  .body h3 { font-size: 1.25rem; margin: 0; }
+  .specs { font-weight: 500; font-size: .86rem; color: var(--ink); }
+  .specs .icon { color: var(--accent); }
+  .sep { color: var(--muted); margin: 0 4px; }
+  .suit { font-size: .86rem; }
+  .features { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; }
+  .features li { background: var(--surface-alt); color: var(--ink); font-size: .74rem; padding: 3px 11px; border-radius: 999px; }
+  .prices { margin: 8px 0 4px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: .88rem; }
+  .prices strong { color: var(--accent); }
+  .note { font-size: .78rem; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; }
+  .foot .btn { flex: 1; padding: 11px 16px; }
+  .detail { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: .86rem; color: var(--ink); }
 </style>

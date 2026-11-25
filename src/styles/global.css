@@ -1,43 +1,80 @@
+/* =====================================================
+   TEMA: kaca (glass), serif Lora + Poppins, krem hangat.
+   Warna mengikuti logo: merah, hitam arang, abu perak.
+   Font disimpan di public/fonts (tanpa Google Fonts).
+   ===================================================== */
+@font-face { font-family: 'Poppins'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/poppins-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/poppins-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600 700; font-style: normal; font-display: swap; src: url('/fonts/poppins-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Lora'; font-weight: 400 700; font-style: normal; font-display: swap; src: url('/fonts/lora-var.woff2') format('woff2'); }
+@font-face { font-family: 'Lora'; font-weight: 400 700; font-style: italic; font-display: swap; src: url('/fonts/lora-italic-var.woff2') format('woff2'); }
+
 :root {
-  /* Warna mengikuti logo: merah, hitam arang, abu perak */
   --ink: #1b1b1f;
   --ink-dark: #111114;
   --accent: #b3191e;
+  --accent-light: #d12a30;
   --accent-dark: #8f1317;
   --accent-soft: #fbeaea;
   --warn: #f2a900;
   --green: #15803d;
-  --bg: #f6f6f8;
-  --surface-alt: #f0f1f4;
-  --border: #d5d8de;
-  --text: #1d1f24;
-  --muted: #5d626c;
-  --on-dark: #e6e6ea;
-  --muted-on-dark: #a0a3ac;
+  --green-light: #1c9a4b;
+  --bg: #fbf6ee;
+  --surface-alt: #f5ecdf;
+  --border: #e7dccb;
+  --text: #2a2522;
+  --muted: #6b625b;
+  --on-dark: #ece8e6;
+  --muted-on-dark: #b3aaa6;
   --hero-grad: linear-gradient(135deg, #111114 0%, #2b1316 55%, #8f1317 100%);
-  --radius: 12px;
+  --glass: rgba(255, 255, 255, .12);
+  --glass-strong: rgba(255, 255, 255, .2);
+  --glass-border: rgba(255, 255, 255, .24);
+  --radius: 24px;
+  --radius-sm: 14px;
+  --shadow: 0 10px 30px rgba(70, 40, 25, .09);
+  --shadow-lg: 0 18px 44px rgba(70, 40, 25, .16);
+  --header-h: 84px;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Lora', Georgia, 'Times New Roman', serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); }
+body { font-family: var(--font-body); font-size: 15.5px; color: var(--text); background: var(--bg); line-height: 1.65; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-section { padding: 56px 0; }
-h1, h2, h3 { line-height: 1.25; color: var(--ink); }
-h2 { font-size: 1.8rem; margin-bottom: 24px; text-align: center; }
-h2::after { content: ''; display: block; width: 48px; height: 3px; background: var(--accent); border-radius: 2px; margin: 10px auto 0; }
-.btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; border: 2px solid transparent; cursor: pointer; font-size: 1rem; transition: filter .15s, transform .15s; }
-.btn:hover { filter: brightness(1.08); }
-.btn-wa { background: var(--green); color: #fff; }
-.btn-accent { background: var(--accent); color: #fff; }
-.btn-outline { border-color: #fff; color: #fff; }
-.grid { display: grid; gap: 20px; }
-.grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-.card { background: #fff; border-radius: var(--radius); padding: 22px; box-shadow: 0 2px 10px rgba(17, 17, 20, 0.08); }
+img { max-width: 100%; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+section { padding: 72px 0; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.25; color: var(--ink); font-weight: 700; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom: 28px; text-align: center; }
+h3 { font-size: 1.15rem; }
+
+/* Label kecil di atas judul bagian */
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-body); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.eyebrow::before { content: ''; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
+.on-dark .eyebrow, .eyebrow.light { color: #ff8f94; }
+
+/* Tombol: bentuk pil, gradasi tipis, bayangan lembut */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 26px; border-radius: 999px; font-family: var(--font-body); font-weight: 600; font-size: .92rem; border: 1px solid transparent; cursor: pointer; transition: transform .18s, box-shadow .18s, filter .18s; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.btn-wa { background: linear-gradient(135deg, var(--green-light), var(--green)); color: #fff; box-shadow: 0 8px 20px rgba(21, 128, 61, .32); }
+.btn-accent { background: linear-gradient(135deg, var(--accent-light), var(--accent-dark)); color: #fff; box-shadow: 0 8px 20px rgba(179, 25, 30, .34); }
+.btn-outline { background: var(--glass); border-color: var(--glass-border); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.btn-outline:hover { background: var(--glass-strong); }
+
+/* Tombol panah bulat (kartu) */
+.arrow-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: #fff; box-shadow: 0 6px 14px rgba(17, 17, 20, .25); transition: transform .18s, background .18s; }
+.arrow-btn:hover { background: var(--accent); transform: translateX(3px); }
+
+.grid { display: grid; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card { background: #fff; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid rgba(120, 80, 50, .06); }
 .card h3 { margin-bottom: 8px; }
 .card ul { padding-left: 18px; color: var(--muted); }
 .muted { color: var(--muted); }
-.icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); margin-bottom: 10px; }
+.icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); margin-bottom: 12px; }
 .icon-list { list-style: none; padding: 0 !important; display: grid; gap: 8px; }
 .icon-list li { display: flex; gap: 10px; align-items: flex-start; }
 .icon-list .icon { color: var(--accent); margin-top: .2em; }
+
+input, select, textarea { font-family: var(--font-body); }

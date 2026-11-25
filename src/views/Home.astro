@@ -3,25 +3,47 @@ import Layout from '../layouts/Layout.astro';
 import CarCard from '../components/CarCard.astro';
 import TourCard from '../components/TourCard.astro';
 import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
 import ReviewsWidget from '../components/ReviewsWidget.astro';
 import { site, waLink, waMsg } from '../data/site.js';
 import { fleet } from '../data/fleet.js';
 import { tours } from '../data/tours.js';
-import { getLang, ui, href, trList } from '../i18n/index.js';
+import { heroSlides, whyPhotos, servicePhotos } from '../data/beranda.js';
+import { getLang, ui, href, trList, tr } from '../i18n/index.js';
 
 const lang = getLang(Astro.url);
 const u = ui[lang];
 const h = u.home;
+const e = h.eyebrows;
 const featured = fleet.filter((c) => c.featured);
 const featuredTours = tours.filter((t) => t.featured);
+const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'label') || '' }));
 ---
 <Layout title={h.title} description={h.description}>
-  <section class="hero">
-    <div class="container">
+  <section class:list={['hero', 'on-dark', slides.length > 0 && 'has-photos']}>
+    {slides.length > 0 && (
+      <div class="slides" aria-hidden="true">
+        {slides.map((s, i) => (
+          <img class:list={['slide', i === 0 && 'on']} src={s.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+        ))}
+      </div>
+    )}
+    <div class="hero-shade"></div>
+
+    {slides.length > 1 && (
+      <div class="pager" aria-label="Slides">
+        <span class="pager-label" id="pager-label">{slides[0].label}</span>
+        <span class="dots">
+          {slides.map((s, i) => <button type="button" class:list={['dot', i === 0 && 'on']} data-i={i} data-label={s.label} aria-label={`Slide ${i + 1}`}></button>)}
+        </span>
+      </div>
+    )}
+
+    <div class="container hero-in">
       <h1>{h.h1}</h1>
       <p class="sub">{h.sub(site.motto)}</p>
       <div class="cta">
-        <a class="btn btn-wa" href={waLink(waMsg(lang))} target="_blank" rel="noopener">{h.ctaAsk}</a>
+        <a class="btn btn-wa" href={waLink(waMsg(lang))} target="_blank" rel="noopener">{h.ctaAsk} <Icon name="arrow-right" /></a>
         <a class="btn btn-outline" href="#armada">{h.ctaFleet}</a>
       </div>
 
@@ -38,17 +60,25 @@ const featuredTours = tours.filter((t) => t.featured);
         <label>{h.fEnd}
           <input type="date" name="selesai" required />
         </label>
-        <button type="submit" class="btn btn-accent">{h.fSubmit}</button>
+        <button type="submit" class="btn btn-accent">{h.fSubmit} <Icon name="arrow-right" /></button>
       </form>
     </div>
   </section>
 
   <section>
     <div class="container">
-      <h2>{h.why}</h2>
-      <div class="grid grid-3">
-        {u.whyUs.map((w) => (
-          <div class="card"><span class="icon-badge"><Icon name={w.icon} size="24px" /></span><h3>{w.title}</h3><p class="muted">{w.text}</p></div>
+      <SectionHead eyebrow={e.why} title={h.why} />
+      <div class="why">
+        {u.whyUs.map((w, i) => (
+          <article class="why-card">
+            <div class="why-photo">
+              {whyPhotos[i]
+                ? <img src={whyPhotos[i]} alt={w.title} loading="lazy" />
+                : <div class="ph" aria-hidden="true"><Icon name={w.icon} size="3.4rem" /></div>}
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <div class="why-body"><h3>{w.title}</h3><p class="muted">{w.text}</p></div>
+          </article>
         ))}
       </div>
     </div>
@@ -56,14 +86,23 @@ const featuredTours = tours.filter((t) => t.featured);
 
   <section id="layanan" class="alt">
     <div class="container">
-      <h2>{h.services}</h2>
-      <div class="grid grid-3">
-        {u.services.map((s) => (
-          <div class="card">
+      <SectionHead eyebrow={e.services} title={h.services} />
+      <div class="steps">
+        {u.services.map((s, i) => (
+          <div class="step">
+            <div class="circle">
+              {servicePhotos[i]
+                ? <img src={servicePhotos[i]} alt={s.title} loading="lazy" />
+                : <Icon name={s.icon} size="3.2rem" />}
+              <span class="n">{i + 1}</span>
+            </div>
             <h3>{s.title}</h3>
-            <ul class:list={[s.points.some((p) => typeof p !== 'string') && 'icon-list']}>
-              {s.points.map((p) => typeof p === 'string' ? <li>{p}</li> : <li><Icon name={p.icon} /> <span>{p.text}</span></li>)}
+            <ul class="icon-list">
+              {s.points.map((p) => typeof p === 'string'
+                ? <li><Icon name="check" /> <span>{p}</span></li>
+                : <li><Icon name={p.icon} /> <span>{p.text}</span></li>)}
             </ul>
+            <a class="btn btn-accent" href={href(lang, s.link.key)}>{s.link.label} <Icon name="arrow-right" /></a>
           </div>
         ))}
       </div>
@@ -72,29 +111,29 @@ const featuredTours = tours.filter((t) => t.featured);
 
   <section id="armada">
     <div class="container">
-      <h2>{h.fleet}</h2>
+      <SectionHead eyebrow={e.fleet} title={h.fleet} />
       <div class="grid grid-3">
         {featured.map((car) => <CarCard car={car} />)}
       </div>
-      <p class="more"><a class="btn btn-accent" href={href(lang, 'fleet')}>{h.fleetAll}</a></p>
+      <p class="more"><a class="btn btn-accent" href={href(lang, 'fleet')}>{h.fleetAll} <Icon name="arrow-right" /></a></p>
     </div>
   </section>
 
   <section id="paket-tour" class="alt">
     <div class="container">
-      <h2>{h.tours}</h2>
+      <SectionHead eyebrow={e.tours} title={h.tours} />
       <div class="grid grid-3">
         {featuredTours.map((tour) => <TourCard tour={tour} />)}
       </div>
-      <p class="more"><a class="btn btn-accent" href={href(lang, 'tours')}>{h.toursAll}</a></p>
+      <p class="more"><a class="btn btn-accent" href={href(lang, 'tours')}>{h.toursAll} <Icon name="arrow-right" /></a></p>
     </div>
   </section>
 
   <ReviewsWidget />
 
-  <section id="tentang">
+  <section id="tentang" class="alt">
     <div class="container narrow">
-      <h2>{h.about}</h2>
+      <SectionHead eyebrow={e.about} title={h.about} />
       <p>{h.aboutP(site.legalName)}</p>
       <p><strong>{h.vision}</strong> {h.visionP}</p>
       <p><strong>{h.motto}</strong> "{site.motto}"</p>
@@ -102,14 +141,16 @@ const featuredTours = tours.filter((t) => t.featured);
     </div>
   </section>
 
-  <section id="kontak" class="alt">
+  <section id="kontak">
     <div class="container narrow">
-      <h2>{h.contact}</h2>
-      <p><strong>{site.legalName}</strong></p>
-      <p><Icon name="map-pin" /> {site.address}</p>
-      {site.phones.map((p) => <p><Icon name="phone" /> {p}</p>)}
-      <p><Icon name="instagram" /> <a href={site.instagramUrl} target="_blank" rel="noopener">{h.ig} @{site.instagram}</a></p>
-      <p><a class="btn btn-accent" href={href(lang, 'contact')}>{h.mapFull}</a></p>
+      <SectionHead eyebrow={e.contact} title={h.contact} />
+      <div class="card contact">
+        <p><strong>{site.legalName}</strong></p>
+        <p><Icon name="map-pin" /> {site.address}</p>
+        {site.phones.map((p) => <p><Icon name="phone" /> {p}</p>)}
+        <p><Icon name="instagram" /> <a href={site.instagramUrl} target="_blank" rel="noopener">{h.ig} @{site.instagram}</a></p>
+        <p><a class="btn btn-accent" href={href(lang, 'contact')}>{h.mapFull} <Icon name="arrow-right" /></a></p>
+      </div>
     </div>
   </section>
 
@@ -126,18 +167,83 @@ const featuredTours = tours.filter((t) => t.featured);
       window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank');
     });
   </script>
+
+  <script>
+    // Latar hero berganti otomatis (berhenti jika pengunjung memilih "kurangi gerakan")
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const label = document.getElementById('pager-label');
+    if (slides.length > 1) {
+      let cur = 0, timer;
+      const show = (n) => {
+        cur = (n + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('on', i === cur));
+        dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+        if (label) label.textContent = dots[cur]?.dataset.label ?? '';
+      };
+      const start = () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        clearInterval(timer);
+        timer = setInterval(() => show(cur + 1), 6000);
+      };
+      dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.i)); start(); }));
+      start();
+    }
+  </script>
 </Layout>
 
 <style>
-  .hero { background: var(--hero-grad); color: #fff; padding: 64px 0; }
-  .hero h1 { color: #fff; font-size: clamp(1.7rem, 4.5vw, 2.7rem); max-width: 800px; }
-  .sub { margin: 14px 0 22px; max-width: 700px; color: var(--on-dark); }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-  .booking { background: #fff; color: var(--text); border-radius: var(--radius); padding: 18px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-items: end; }
-  .booking label { display: grid; gap: 4px; font-size: .85rem; font-weight: 600; }
-  .booking select, .booking input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: .95rem; }
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; background: var(--hero-grad); color: #fff; padding: calc(var(--header-h) + 60px) 0 84px; border-radius: 0 0 48px 48px; }
+  .slides { position: absolute; inset: 0; }
+  .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; transform: scale(1.04); }
+  .slide.on { opacity: 1; transform: scale(1.1); transition: opacity 1.4s ease, transform 8s ease-out; }
+  .hero-shade { position: absolute; inset: 0; pointer-events: none; }
+  .has-photos .hero-shade { background: linear-gradient(120deg, rgba(17, 17, 20, .9) 0%, rgba(43, 19, 22, .72) 55%, rgba(143, 19, 23, .5) 100%); }
+  .hero-in { position: relative; }
+  .hero h1 { color: #fff; font-size: clamp(1.9rem, 4.4vw, 2.85rem); max-width: 900px; margin-bottom: 14px; }
+  .sub { margin: 0 0 26px; max-width: 700px; color: var(--on-dark); font-size: 1.02rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+  .booking { background: #fff; color: var(--text); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-lg); display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); align-items: end; }
+  .booking label { display: grid; gap: 4px; font-size: .8rem; font-weight: 600; }
+  .booking select, .booking input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 12px; font-size: .9rem; background: #fff; }
+
+  .pager { position: absolute; z-index: 2; top: calc(var(--header-h) + 14px); right: max(20px, calc((100vw - 1100px) / 2)); display: flex; align-items: center; gap: 12px; padding: 7px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: .76rem; font-weight: 500; }
+  .dots { display: inline-flex; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .45); cursor: pointer; transition: width .25s, background .25s; padding: 0; }
+  .dot.on { width: 22px; background: #fff; }
+
+  /* ---------- Bagian umum ---------- */
   .alt { background: var(--surface-alt); }
-  .more { text-align: center; margin-top: 24px; }
+  .more { text-align: center; margin-top: 36px; }
   .narrow { max-width: 760px; }
   .narrow p { margin-bottom: 10px; }
+  .contact p { margin-bottom: 8px; }
+  .contact .icon { color: var(--accent); }
+
+  /* ---------- Mengapa memilih: kartu foto bernomor ---------- */
+  .why { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+  .why-card { flex: 1 1 280px; max-width: 340px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid rgba(120, 80, 50, .06); transition: transform .2s, box-shadow .2s; }
+  .why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .why-photo { position: relative; aspect-ratio: 16 / 10; background: #222; }
+  .why-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, .35); background: radial-gradient(circle at 30% 20%, rgba(209, 42, 48, .5), transparent 60%), var(--hero-grad); }
+  .num { position: absolute; right: 16px; bottom: 6px; font-family: var(--font-head); font-weight: 700; font-size: 2.6rem; line-height: 1; color: rgba(255, 255, 255, .85); text-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+  .why-body { padding: 20px 22px 24px; }
+  .why-body h3 { margin-bottom: 6px; }
+  .why-body p { font-size: .9rem; }
+
+  /* ---------- Layanan utama: 3 lingkaran bernomor ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  .step:not(:last-child)::after { content: ''; position: absolute; top: 80px; left: calc(50% + 100px); width: calc(100% + 32px - 200px); border-top: 2px dashed rgba(179, 25, 30, .45); }
+  .circle { position: relative; width: 160px; height: 160px; border-radius: 50%; border: 6px solid var(--accent); box-shadow: 0 12px 28px rgba(179, 25, 30, .25); background: #fff; display: flex; align-items: center; justify-content: center; color: var(--accent); }
+  .circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+  .circle .n { position: absolute; top: -4px; right: -8px; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 3px solid var(--surface-alt); }
+  .step .icon-list { text-align: left; font-size: .9rem; color: var(--muted); }
+  .step .btn { margin-top: auto; }
+  @media (max-width: 860px) {
+    .steps { grid-template-columns: 1fr; gap: 44px; }
+    .step:not(:last-child)::after { display: none; }
+  }
 </style>

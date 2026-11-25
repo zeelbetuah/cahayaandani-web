@@ -3,6 +3,8 @@
 // - Jika "ID Widget Google Review Elfsight" diisi di /admin > Info Perusahaan, widget Elfsight tampil.
 // - Jika kosong, tampil kartu testimoni manual (src/content/testimonials.json).
 import { site, testimonials } from '../data/site.js';
+import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
 import { getLang, ui, tr } from '../i18n/index.js';
 
 const lang = getLang(Astro.url);
@@ -14,7 +16,7 @@ const appId = found ? found[0] : null;
 ---
 <section id="ulasan">
   <div class="container">
-    <h2>{u.reviews.title}</h2>
+    <SectionHead eyebrow={u.reviews.eyebrow} title={u.reviews.title} />
 
     {appId ? (
       <div class="reviews-wrap">
@@ -30,11 +32,12 @@ const appId = found ? found[0] : null;
     )}
 
     {site.mapsUrl && (
-      <p class="more"><a class="btn btn-accent" href={site.mapsUrl} target="_blank" rel="noopener">{u.reviews.maps}</a></p>
+      <p class="more"><a class="btn btn-accent" href={site.mapsUrl} target="_blank" rel="noopener">{u.reviews.maps} <Icon name="arrow-right" /></a></p>
     )}
   </div>
 </section>
 <style>
   .reviews-wrap { min-height: 220px; }
-  .more { text-align: center; margin-top: 24px; }
+  .more { text-align: center; margin-top: 32px; }
+  blockquote.card p:first-child { font-family: var(--font-head); font-style: italic; font-size: 1.02rem; color: var(--ink); }
 </style>

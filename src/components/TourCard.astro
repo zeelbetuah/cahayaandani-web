@@ -12,55 +12,70 @@ const message = u.tour.msg(name);
 const itinerary = trList(lang, tour, 'itinerary');
 const includes = trList(lang, tour, 'includes');
 const excludes = trList(lang, tour, 'excludes');
+const detail = null; // halaman detail aktif di Sesi 7c
 ---
 <article class="tour card" data-type={tour.type}>
   <div class="photo">
     {tour.image
       ? <img src={tour.image} alt={name} loading="lazy" />
-      : <div class="placeholder" role="img" aria-label={u.common.photoNA(name)}><Icon name="tree-palm" size="3.2rem" /></div>}
+      : <div class="placeholder" role="img" aria-label={u.common.photoNA(name)}><Icon name="tree-palm" size="3.4rem" /></div>}
     <span class="badge">{trText(lang, tour.type)}</span>
     {tour.dummy && <span class="badge dummy">{u.common.sample}</span>}
   </div>
-  <h3>{name}</h3>
-  <p class="specs"><Icon name="clock" /> {tr(lang, tour, 'duration')}{tour.minPax && <> · <Icon name="users" /> {u.tour.minPax(tour.minPax)}</>}</p>
-  <p class="muted">{tr(lang, tour, 'summary')}</p>
+  <div class="body">
+    <h3>{name}</h3>
+    <p class="specs"><Icon name="clock" /> {tr(lang, tour, 'duration')}{tour.minPax && <><span class="sep">·</span><Icon name="users" /> {u.tour.minPax(tour.minPax)}</>}</p>
+    <p class="muted">{tr(lang, tour, 'summary')}</p>
 
-  {itinerary.length > 0 && (
-    <details class="route">
-      <summary>{u.tour.route(itinerary.length)}</summary>
-      <ol>{itinerary.map((s) => <li>{s}</li>)}</ol>
-    </details>
-  )}
+    {itinerary.length > 0 && (
+      <details class="route">
+        <summary>{u.tour.route(itinerary.length)}</summary>
+        <ol>{itinerary.map((s) => <li>{s}</li>)}</ol>
+      </details>
+    )}
 
-  {includes.length > 0 && (
-    <ul class="inc">{includes.map((i) => <li><Icon name="check" /> {i}</li>)}</ul>
-  )}
-  {excludes.length > 0 && (
-    <p class="muted note">{u.tour.excl} {excludes.join(', ')}</p>
-  )}
-  {tour.meetingPoint && <p class="muted note"><Icon name="map-pin" /> {tr(lang, tour, 'meetingPoint')}</p>}
+    {includes.length > 0 && (
+      <ul class="inc">{includes.map((i) => <li><Icon name="check" /> {i}</li>)}</ul>
+    )}
+    {excludes.length > 0 && (
+      <p class="muted note">{u.tour.excl} {excludes.join(', ')}</p>
+    )}
+    {tour.meetingPoint && <p class="muted note"><Icon name="map-pin" /> {tr(lang, tour, 'meetingPoint')}</p>}
 
-  <div class="prices">
-    {tour.priceAdult && <p>{u.tour.adult} <strong>{formatRupiah(tour.priceAdult)}</strong>{u.tour.perPerson}</p>}
-    {tour.priceChild && <p>{u.tour.child} <strong>{formatRupiah(tour.priceChild)}</strong>{u.tour.perPerson}</p>}
-    {tour.priceNote && <p class="muted note">{tr(lang, tour, 'priceNote')}</p>}
+    <div class="prices">
+      {tour.priceAdult && <p>{u.tour.adult} <strong>{formatRupiah(tour.priceAdult)}</strong>{u.tour.perPerson}</p>}
+      {tour.priceChild && <p>{u.tour.child} <strong>{formatRupiah(tour.priceChild)}</strong>{u.tour.perPerson}</p>}
+      {tour.priceNote && <p class="muted note">{tr(lang, tour, 'priceNote')}</p>}
+    </div>
+    <div class="foot">
+      {detail && <a class="detail" href={detail}>{u.common.detail} <span class="arrow-btn"><Icon name="arrow-right" /></span></a>}
+      <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {u.common.bookWa}</a>
+    </div>
   </div>
-  <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener">{u.common.bookWa}</a>
 </article>
 <style>
-  .tour { display: flex; flex-direction: column; gap: 6px; }
-  .photo { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; margin-bottom: 8px; background: #ececf0; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--accent); background: linear-gradient(135deg, #f6e6e6, #e6c9ca); }
-  .badge { position: absolute; top: 8px; left: 8px; background: var(--ink); color: #fff; font-size: .72rem; padding: 3px 9px; border-radius: 999px; }
-  .badge.dummy { left: auto; right: 8px; background: var(--warn); color: var(--ink-dark); }
-  .specs { font-weight: 600; font-size: .92rem; }
-  .route { background: var(--surface-alt); border-radius: 8px; padding: 8px 12px; font-size: .88rem; }
+  .tour { display: flex; flex-direction: column; padding: 0; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+  .tour:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #ececf0; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .tour:hover .photo img { transform: scale(1.05); }
+  .placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--accent); background: linear-gradient(135deg, #f6e6e3, #e8c9c4); }
+  .badge { position: absolute; top: 14px; left: 14px; background: #fff; color: var(--ink); font-size: .7rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+  .badge.dummy { left: auto; right: 14px; background: var(--warn); color: var(--ink-dark); }
+  .body { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; flex: 1; }
+  .body h3 { font-size: 1.25rem; margin: 0; }
+  .specs { font-weight: 500; font-size: .86rem; color: var(--ink); }
+  .specs .icon { color: var(--accent); }
+  .sep { color: var(--muted); margin: 0 8px; }
+  .route { background: var(--surface-alt); border-radius: var(--radius-sm); padding: 9px 14px; font-size: .86rem; }
   .route summary { cursor: pointer; font-weight: 600; color: var(--ink); }
   .route ol { padding-left: 20px; margin-top: 6px; color: var(--muted); }
   .inc .icon { color: var(--green); }
-  .inc { list-style: none; padding: 0 !important; font-size: .85rem; display: grid; gap: 2px; margin: 4px 0; }
-  .prices { margin: 6px 0 10px; font-size: .92rem; }
-  .note { font-size: .8rem; }
-  .btn { text-align: center; margin-top: auto; }
+  .inc { list-style: none; padding: 0 !important; font-size: .84rem; display: grid; gap: 2px; margin: 4px 0; }
+  .prices { margin: 8px 0 4px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: .88rem; }
+  .prices strong { color: var(--accent); }
+  .note { font-size: .78rem; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; }
+  .foot .btn { flex: 1; padding: 11px 16px; }
+  .detail { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: .86rem; color: var(--ink); }
 </style>

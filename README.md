@@ -3,7 +3,7 @@
 Website rental mobil & travel CV Berkah Cahaya Andani (Tanjungpinang, Bintan, Batam).
 Booking lewat WhatsApp. Dibangun dengan Astro (situs statis), diedit lewat Sveltia CMS, tayang di Cloudflare Pages.
 
-Versi saat ini: **v1.2.0**
+Versi saat ini: **v1.3.0**
 Situs online: https://cahayaandanibintantravel.com
 
 ## Status
@@ -18,11 +18,11 @@ Situs online: https://cahayaandanibintantravel.com
 | 4c | Logo, tema warna sesuai logo, ikon Lucide, favicon | Selesai |
 | 4d | Widget Google Review (Elfsight) | Selesai |
 | 5 | Bahasa Inggris (ID/EN), menu hamburger | Selesai |
-| 6 | SEO dasar | Berikutnya |
+| 6 | SEO dasar (sitemap, robots, og, data bisnis lokal) | Selesai |
 | 7 | Domain cahayaandanibintantravel.com | Selesai |
-| 8 | Panduan admin final + README final | - |
+| 8 | Panduan admin final + README final | Berikutnya |
 
-Dokumen lain: `PLAN.md` (rencana), `SETUP.md` (menjalankan lokal), `CLOUDFLARE.md` (hosting), `ADMIN-GUIDE.md` (pakai /admin).
+Dokumen lain: `PLAN.md` (rencana), `SETUP.md` (menjalankan lokal), `CLOUDFLARE.md` (hosting), `ADMIN-GUIDE.md` (pakai /admin), `SEO-GUIDE.md` (Google Search Console dan Business Profile).
 
 ## Menjalankan lokal
 
@@ -39,6 +39,7 @@ Panel admin (lokal): http://localhost:4321/admin/index.html (versi online cukup 
 public/admin/        panel CMS (index.html, config.yml)
 public/armada/       foto mobil dan paket (diunggah lewat CMS)
 public/logo.png, logo-white.png, favicon.png, apple-touch-icon.png
+public/og-image.png  gambar pratinjau tautan (1200x630); public/robots.txt
 src/content/         DATA HIDUP, diedit lewat /admin
   armada/*.json      satu file = satu mobil
   paket-tour/*.json  satu file = satu paket tour
@@ -46,6 +47,7 @@ src/content/         DATA HIDUP, diedit lewat /admin
   faq.json  syarat.json  testimonials.json
 src/data/            site.js (menu, layanan), fleet.js, tours.js, faq.js (pembaca data)
 src/icons/           ikon SVG (Lucide, Simple Icons)
+src/pages/sitemap.xml.js  peta situs ID+EN otomatis
 src/pages/           halaman Indonesia (index, armada, paket-tour, ...) dan en/ (fleet, tours, about, ...); hanya pembungkus tipis
 src/views/           isi tiap halaman (dipakai ID dan EN)
 src/i18n/            index.js (fungsi bahasa), ui.js (teks tetap ID/EN), en-draft.js (draf terjemahan data)
@@ -75,7 +77,7 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 - Ulasan Google: tempel ID widget Elfsight di /admin > Info Perusahaan > "ID Widget Google Review Elfsight". Kosong = tampil testimoni manual. Paket gratis Elfsight dibatasi 200 views per bulan dan berlabel Elfsight.
 - Domain: ubah `site` di `astro.config.mjs` dan `site_url` di `public/admin/config.yml` jika domain berganti.
 - Bahasa Inggris: alamat `/en/...`. Kolom "(EN)" di /admin diutamakan, lalu `src/i18n/en-draft.js`, lalu teks Indonesia. Kolom EN dipasang dengan `node scripts/tambah-kolom-en.mjs` (sekali). Lihat ADMIN-GUIDE.
-- Belum dikerjakan: SEO (Sesi 6).
+- SEO: lihat `SEO-GUIDE.md`. Pemilik perlu mendaftar di Google Search Console dan melengkapi Google Business Profile.
 - `public/admin/config.yml`: `repo:` harus berisi `USERNAME-GITHUB/cahayaandani-web` (bukan `GANTI-USERNAME`).
 - Pembayaran online dan kalender ketersediaan tidak termasuk.
 
@@ -91,6 +93,7 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | v1.0.0 | Rilis perdana (gabungan v0.1.0 sampai v0.5.0), tayang di Cloudflare Pages |
 | v1.1.0 | Widget Google Review Elfsight, domain cahayaandanibintantravel.com |
 | v1.2.0 | Bahasa Inggris (/en/), tombol ID/EN, menu hamburger, kolom EN di CMS |
+| v1.3.0 | SEO: sitemap, robots, kanonis, og/Twitter, data bisnis lokal, SEO-GUIDE |
 
 ## Jam kerja (perkiraan dari waktu pesan)
 
@@ -104,12 +107,20 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | 20 Nov dini hari | Diskusi widget Google Review | 5 menit |
 | 20 Nov pagi | Widget Elfsight, domain, uji lokal | 45 menit |
 | 20 Nov siang | Sesi 5: bahasa Inggris, kolom EN CMS | 10 menit |
-| 21 Nov | Menu lebih lebar + hamburger, update | 5 menit |
-| **Total** | | **sekitar 3 jam 38 menit** |
+| 21 Nov pagi | Menu lebih lebar + hamburger, update | 5 menit |
+| 21 Nov siang | Sesi 6: SEO, gambar og, update | 10 menit |
+| **Total** | | **sekitar 3 jam 48 menit** |
 
-Rentang kalender: 3 Nov 23:25 sampai 21 Nov 12:36 (sekitar 17,5 hari). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
+Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
 
 ## Change log
+
+### v1.3.0 - SEO
+- `sitemap.xml` otomatis (7 halaman x 2 bahasa, lengkap dengan hreflang) dan `robots.txt` (menutup /admin).
+- `Layout.astro`: alamat kanonis, tag pratinjau Open Graph dan Twitter, `og:locale` ID/EN.
+- Data bisnis lokal (AutoRental/TravelAgency: alamat, telepon, buka 24 jam, area layanan, tautan sosial) di beranda ID dan EN.
+- Gambar pratinjau `public/og-image.png` (1200x630) dari logo dan warna merek.
+- Tambah `SEO-GUIDE.md`: langkah Google Search Console, Google Business Profile, dan cara memeriksa hasil.
 
 ### v1.2.0 - Bahasa Inggris dan menu hamburger
 - Situs dua bahasa: Indonesia (alamat biasa) dan Inggris (`/en/`, `/en/fleet`, `/en/tours`, `/en/about`, `/en/contact`, `/en/faq`, `/en/terms`). Tombol ID | EN di menu, tag `hreflang` untuk Google.
