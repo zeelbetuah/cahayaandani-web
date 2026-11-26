@@ -3,7 +3,7 @@
 Website rental mobil & travel CV Berkah Cahaya Andani (Tanjungpinang, Bintan, Batam).
 Booking lewat WhatsApp. Dibangun dengan Astro (situs statis), diedit lewat Sveltia CMS, tayang di Cloudflare Pages.
 
-Versi saat ini: **v1.5.0**
+Versi saat ini: **v1.6.0**
 Situs online: https://cahayaandanibintantravel.com
 
 ## Status
@@ -22,7 +22,7 @@ Situs online: https://cahayaandanibintantravel.com
 | 7 | Domain cahayaandanibintantravel.com | Selesai |
 | 7a-7d | Tema baru (krem, kaca, Lora+Poppins), kartu foto beranda, halaman detail armada/tour, blog | Selesai |
 | 8a | Landing SEO lokal (4 halaman, CMS), footer 5 kolom | Selesai |
-| 8b | Panduan admin final + README final | Berikutnya |
+| 8b | Panduan admin final, SETUP, README final | Selesai |
 
 Dokumen lain: `PLAN.md` (rencana), `SETUP.md` (menjalankan lokal), `CLOUDFLARE.md` (hosting), `ADMIN-GUIDE.md` (pakai /admin), `SEO-GUIDE.md` (Google Search Console dan Business Profile).
 
@@ -78,7 +78,8 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 - Harga mobil, harga dan rute paket tour, FAQ, dan Syarat Sewa masih data contoh/draf umum. Lengkapi lewat /admin.
 - Foto mobil dan paket belum ada (placeholder).
 - Nama Brand diatur lewat /admin > Info Perusahaan (isi: Cahaya Andani Rent Car & Travel).
-- `public/admin/config.yml` harus memuat koleksi `paket-tour` (lihat `TEMPEL-config-paket-tour.txt` dari Sesi 4b).
+- Menu CMS tambahan (EN, SEO, Beranda, Blog, Landing) dipasang lewat skrip di `scripts/`, lihat `ADMIN-GUIDE.md` bagian 4.
+- Perpindahan halaman memakai `ClientRouter` (tanpa kedipan). Skrip halaman baru wajib memakai `astro:page-load`. Rinci di `claude/catatan-flicker.md` (di Project).
 - Ulasan Google: tempel ID widget Elfsight di /admin > Info Perusahaan > "ID Widget Google Review Elfsight". Kosong = tampil testimoni manual. Paket gratis Elfsight dibatasi 200 views per bulan dan berlabel Elfsight.
 - Domain: ubah `site` di `astro.config.mjs` dan `site_url` di `public/admin/config.yml` jika domain berganti.
 - Bahasa Inggris: alamat `/en/...`. Kolom "(EN)" di /admin diutamakan, lalu `src/i18n/en-draft.js`, lalu teks Indonesia. Kolom EN dipasang dengan `node scripts/tambah-kolom-en.mjs` (sekali). Lihat ADMIN-GUIDE.
@@ -101,6 +102,7 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | v1.3.0 | SEO: sitemap, robots, kanonis, og/Twitter, data bisnis lokal, SEO-GUIDE |
 | v1.4.0 | Tema baru, halaman detail armada/tour, blog (CMS + beranda), perbaikan flicker (ClientRouter) |
 | v1.5.0 | Landing SEO lokal (4 halaman ID/EN, CMS), footer 5 kolom, perbaikan logo header |
+| v1.6.0 | Dokumentasi final: ADMIN-GUIDE ditulis ulang, SETUP, PLAN, SEO-GUIDE, README |
 
 ## Jam kerja (perkiraan dari waktu pesan)
 
@@ -120,11 +122,18 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | 26 Nov | Sesi 7d blog, sinkron perbaikan flicker, perbaikan logo, update | sekitar 40 menit |
 | 26 Nov sore | Bantuan Git (ref rusak, tag), diskusi riwayat commit | sekitar 15 menit |
 | 26 Nov malam | Sesi 8a: landing SEO, footer 5 kolom, update | sekitar 45 menit |
-| **Total** | | **sekitar 7 jam 20 menit** |
+| 26 Nov malam | Sesi 8b: dokumentasi final, update | sekitar 20 menit |
+| **Total** | | **sekitar 7 jam 40 menit** |
 
 Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
 
 ## Change log
+
+### v1.6.0 - Dokumentasi final
+- `ADMIN-GUIDE.md` ditulis ulang: daftar isi, pengaturan awal, token, tabel skrip sekali jalan, pekerjaan sehari-hari (mobil, tour, EN, beranda, blog, landing, FAQ, kontak, ulasan Google), ukuran foto, daftar periksa, masalah umum.
+- `SETUP.md`: cara uji (`npm run build`, `preview`), Node 22, menu CMS lewat skrip, aturan `astro:page-load`.
+- `PLAN.md`: semua sesi selesai, daftar tunggu diperbarui. `SEO-GUIDE.md`: alamat blog dan landing untuk diajukan ke Google.
+- Tidak ada perubahan kode.
 
 ### v1.5.0 - Landing SEO dan footer
 - 4 halaman landing: Rental Mobil Tanjungpinang, Sewa Mobil Bandara Raja Haji Fisabilillah, Rental Mobil Batam, Paket Wisata Bintan (ID `/nama-file`, EN `/en/<slugEn>`). Data `src/content/landing/*.json`, template `Landing.astro`, pembaca `src/data/landing.js`.

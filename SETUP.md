@@ -12,6 +12,17 @@ npm run dev
 Buka alamat yang muncul (biasanya http://localhost:4321) di browser.
 Untuk berhenti: tekan Ctrl + C.
 
+## Menguji sebelum commit
+```
+npm run build      (membangun situs ke folder dist, harus selesai tanpa error)
+npm run preview    (membuka hasil build di komputer)
+```
+Node.js yang dipakai: versi 22 (`.node-version`).
+Jika muncul "Cannot find module", jalankan `npm install`.
+
+## Menambah menu CMS
+Menu Blog, Landing SEO, Tampilan Beranda, kolom EN dan kolom SEO dipasang lewat skrip di folder `scripts/`. Daftar dan caranya ada di `ADMIN-GUIDE.md` bagian 4.
+
 ## Mengubah isi situs
 - Sejak Sesi 4, data (mobil, kontak, FAQ, syarat, testimoni) ada di folder `src/content/` dan diedit lewat /admin. Lihat `ADMIN-GUIDE.md`.
 - Jangan menimpa isi `src/content/` dari komputer.
@@ -35,7 +46,8 @@ Lihat `CLOUDFLARE.md`.
 - Mengganti logo: timpa file di atas dengan nama sama (PNG transparan, lebar sekitar 700 px).
 - Ikon tampilan (telepon, jam, mobil, dan lain-lain): file SVG di `src/icons/` (Lucide, lisensi ISC; WhatsApp/Instagram/Facebook dari Simple Icons, CC0).
 - Menambah ikon: unduh SVG dari https://lucide.dev, simpan di `src/icons/nama.svg`, panggil dengan `<Icon name="nama" />`.
-- Warna tema ada di bagian atas `src/styles/global.css` (`--accent` merah logo, `--ink` hitam arang).
+- Warna dan ukuran tema ada di bagian atas `src/styles/global.css` (`--accent` merah, `--bg` krem, `--ink` hitam arang). Font Lora dan Poppins disimpan di `public/fonts`.
+- Perpindahan halaman memakai `ClientRouter`: skrip di halaman baru harus dipasang lewat `astro:page-load` (lihat `src/views/Home.astro` sebagai contoh).
 - `public/favicon.svg` lama sudah tidak dipakai dan boleh dihapus.
 
 ## Isi folder

@@ -22,7 +22,7 @@ Fungsi: memberi tahu Google bahwa situs ada, dan melihat kata kunci yang dipakai
    - Type: `TXT`, Name: `@`, Content: tempel baris dari Google. Simpan.
 5. Kembali ke Search Console, klik **Verify**. (Jika belum berhasil, tunggu 10 menit lalu coba lagi.)
 6. Menu **Sitemaps** > isi `sitemap.xml` > **Submit**. Status "Success" berarti berhasil.
-7. Menu **URL Inspection** > tempel `https://cahayaandanibintantravel.com/` > **Request indexing**. Ulangi untuk `/en/`, `/armada`, `/paket-tour`.
+7. Menu **URL Inspection** > tempel `https://cahayaandanibintantravel.com/` > **Request indexing**. Ulangi untuk `/en/`, `/armada`, `/paket-tour`, `/blog`, dan 4 halaman landing (`/rental-mobil-tanjungpinang`, `/sewa-mobil-bandara-raja-haji-fisabilillah`, `/rental-mobil-batam`, `/paket-wisata-bintan`). Halaman landing dan artikel baru juga diajukan dengan cara yang sama setiap kali tayang.
 
 Google butuh beberapa hari sampai beberapa minggu untuk menampilkan situs. Ini normal.
 

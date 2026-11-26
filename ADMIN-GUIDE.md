@@ -1,212 +1,203 @@
-# ADMIN-GUIDE.md - Panduan mengelola isi situs lewat /admin
+# ADMIN-GUIDE.md - Panduan mengelola situs lewat /admin
 
 Alamat panel: https://cahayaandanibintantravel.com/admin
 
-Lewat panel ini kamu bisa mengubah: mobil dan harga, foto, kontak, nomor WhatsApp, FAQ, syarat sewa, dan testimoni. Tanpa coding.
-Setiap kali kamu menekan **Publish**, perubahan tersimpan ke GitHub lalu Cloudflare memperbarui situs otomatis (sekitar 1 sampai 2 menit).
+Lewat panel ini kamu bisa mengubah mobil dan harga, paket tour, foto, blog, halaman landing SEO, FAQ, syarat sewa, testimoni, kontak, dan nomor WhatsApp. Tanpa coding.
+Setiap kali menekan **Publish**, perubahan tersimpan ke GitHub lalu Cloudflare memperbarui situs otomatis (sekitar 1 sampai 2 menit). Setelah itu muat ulang situs dengan Ctrl+F5.
+
+**Daftar isi**
+1. Pengaturan awal (sekali, pemilik repo)
+2. Mengundang pengelola kedua dan membuat token
+3. Masuk ke /admin
+4. Skrip sekali jalan (menu CMS tambahan)
+5. Pekerjaan sehari-hari
+6. Ukuran foto
+7. Daftar periksa setelah konten asli diisi
+8. Jika ada masalah
 
 ---
 
-## Bagian 1. Pengaturan awal (dilakukan SEKALI oleh pemilik repo)
+## 1. Pengaturan awal (sekali, pemilik repo)
 
-1. Buka GitHub, masuk ke repo `cahayaandani-web`.
-2. Unggah file baru dari Sesi 4 (lihat daftar di bawah), lalu **Commit changes**.
-3. Buka file `public/admin/config.yml` di GitHub, klik ikon pensil (Edit).
-4. Cari baris `repo: GANTI-USERNAME/cahayaandani-web`. Ganti `GANTI-USERNAME` dengan nama akun GitHub pemilik repo.
-   Contoh: alamat repo `https://github.com/budi/cahayaandani-web` maka tulis `repo: budi/cahayaandani-web`.
-5. Klik **Commit changes**. Tunggu Cloudflare selesai membangun ulang (1 sampai 2 menit).
+1. Buka GitHub, repo `cahayaandani-web`.
+2. Buka file `public/admin/config.yml`, klik ikon pensil.
+3. Cari `repo: GANTI-USERNAME/cahayaandani-web`. Ganti `GANTI-USERNAME` dengan nama akun GitHub pemilik repo. Contoh: alamat `https://github.com/budi/cahayaandani-web` ditulis `repo: budi/cahayaandani-web`.
+4. **Commit changes**. Tunggu Cloudflare selesai (1 sampai 2 menit).
 
-File yang diunggah di Sesi 4 (timpa jika sudah ada):
-- `public/admin/index.html`, `public/admin/config.yml`
-- folder `src/content/` (semua isinya)
-- `src/data/site.js`, `src/data/faq.js`, `src/data/fleet.js`
-- `src/pages/syarat-sewa.astro`
-- `ADMIN-GUIDE.md`, `PLAN.md`, `SETUP.md`
-
-PENTING: setelah CMS aktif, isi folder `src/content/` adalah data hidup yang kamu ubah lewat /admin. Jangan menimpanya lagi dari komputer. Saya juga tidak akan mengirim ulang file di folder itu.
+PENTING: isi folder `src/content/` adalah data hidup yang diubah lewat /admin. Jangan menimpanya dari komputer. File `public/admin/config.yml` memuat nama akun GitHub asli, jadi jangan ditimpa juga (perubahannya dilakukan lewat skrip di bagian 4).
 
 ---
 
-## Bagian 2. Mengundang pengelola kedua
+## 2. Mengundang pengelola kedua dan membuat token
 
-Dilakukan pemilik repo.
-1. Di GitHub, buka repo `cahayaandani-web`, lalu **Settings** > **Collaborators** > **Add people**.
-2. Masukkan username GitHub atau email pengelola kedua, klik **Add**.
+### 2A. Mengundang (dilakukan pemilik repo)
+1. GitHub > repo `cahayaandani-web` > **Settings** > **Collaborators** > **Add people**.
+2. Masukkan username atau email pengelola kedua, klik **Add**.
 3. Pengelola kedua membuka email dari GitHub dan klik **Accept invitation**.
 
-Pengelola kedua perlu akun GitHub gratis (github.com). Halaman masuk GitHub biasanya menyediakan tombol **Continue with Google**, jadi bisa memakai Gmail yang sama.
+Pengelola kedua perlu akun GitHub gratis (boleh masuk dengan Google).
+
+### 2B. Token pemilik repo (terbatas, lebih aman)
+1. GitHub: foto profil > **Settings** > **Developer settings** > **Personal access tokens** > **Fine-grained tokens** > **Generate new token**.
+2. Isi: **Token name** `cms-cahaya-andani`; **Expiration** 90 hari atau lebih; **Repository access** > **Only select repositories** > `cahayaandani-web`; **Permissions** > **Repository permissions** > **Contents** = **Read and write**.
+3. **Generate token**, lalu salin (hanya tampil sekali).
+
+### 2C. Token pengelola kedua (klasik)
+GitHub belum mengizinkan token fine-grained dipakai collaborator pada repo pribadi orang lain, jadi pakai token klasik:
+1. Foto profil > **Settings** > **Developer settings** > **Personal access tokens** > **Tokens (classic)** > **Generate new token (classic)**.
+2. **Note** `cms-cahaya-andani`; **Expiration** 90 hari atau lebih; centang scope **repo**.
+3. **Generate token**, lalu salin.
+
+Keamanan: jangan membagikan token, dan jangan menyimpannya di chat atau email. Token klasik berlaku untuk semua repo akun itu, jadi lebih baik pakai akun GitHub khusus pekerjaan ini. Alternatif jangka panjang: pindahkan repo ke GitHub Organization gratis.
+Token punya masa berlaku. Jika /admin menolak login suatu hari, buat token baru dengan langkah yang sama.
 
 ---
 
-## Bagian 3. Membuat token untuk login ke /admin
-
-Token adalah "kunci" yang ditempel sekali di /admin. Setiap pengelola membuat token sendiri. Jangan dibagikan ke orang lain.
-
-### 3A. Pemilik repo (token terbatas, lebih aman)
-
-1. GitHub: klik foto profil (kanan atas) > **Settings**.
-2. Gulir ke bawah, klik **Developer settings** > **Personal access tokens** > **Fine-grained tokens**.
-3. Klik **Generate new token**.
-4. Isi:
-   - **Token name:** `cms-cahaya-andani`
-   - **Expiration:** pilih 90 hari atau lebih (setelah habis, buat ulang token baru)
-   - **Repository access:** pilih **Only select repositories**, lalu pilih `cahayaandani-web`
-   - **Permissions** > **Repository permissions** > **Contents:** pilih **Read and write**
-5. Klik **Generate token**, lalu **salin token** yang muncul (hanya tampil sekali).
-
-### 3B. Pengelola kedua (collaborator)
-
-GitHub saat ini belum mengizinkan token "fine-grained" dipakai oleh collaborator pada repo milik akun pribadi lain. Karena itu pengelola kedua memakai token klasik:
-
-1. GitHub: foto profil > **Settings** > **Developer settings** > **Personal access tokens** > **Tokens (classic)**.
-2. Klik **Generate new token** > **Generate new token (classic)**.
-3. Isi:
-   - **Note:** `cms-cahaya-andani`
-   - **Expiration:** 90 hari atau lebih
-   - **Select scopes:** centang **repo**
-4. Klik **Generate token**, lalu **salin token** (hanya tampil sekali).
-
-Catatan keamanan: token klasik berlaku untuk semua repo yang bisa diakses akun itu. Pakai akun GitHub khusus untuk pekerjaan ini dan jangan menyimpan token di chat atau email.
-Alternatif yang lebih rapi untuk jangka panjang: pindahkan repo ke GitHub Organization gratis, sehingga semua pengelola bisa memakai token terbatas. Beri tahu saya jika ingin ini.
-
----
-
-## Bagian 4. Masuk dan mengedit
+## 3. Masuk ke /admin
 
 1. Buka `https://cahayaandanibintantravel.com/admin`.
-2. Pilih **Sign In with Token** (atau **Login dengan GitHub token**), tempel token, klik masuk. Browser mengingatnya, jadi tidak perlu mengulang di perangkat yang sama.
+2. Pilih **Sign In with Token**, tempel token, masuk. Browser mengingatnya di perangkat yang sama.
 3. Menu kiri:
-   - **Armada (Mobil):** tambah, ubah, atau hapus mobil, atur harga, unggah foto
-   - **Pengaturan & Halaman:** info perusahaan dan kontak, FAQ, syarat sewa, testimoni
-4. Ubah isian lalu klik **Save** / **Publish**. Tunggu 1 sampai 2 menit, lalu muat ulang situs.
+   - **Armada (Mobil)**
+   - **Paket Tour**
+   - **Blog (Artikel)**
+   - **Landing SEO (Halaman Kata Kunci)**
+   - **Pengaturan & Halaman** (Info Perusahaan dan Kontak, FAQ, Syarat Sewa, Testimoni, Tampilan Beranda)
+4. Ubah isian, klik **Publish**, tunggu 1 sampai 2 menit.
 
-### Menambah mobil baru
-1. **Armada (Mobil)** > **New Mobil**.
-2. Isi nama, kategori, kursi, transmisi, harga, dan unggah foto.
-3. Biarkan "Tandai sebagai Data Contoh" mati jika data sudah asli.
-4. **Tampil di Beranda** dinyalakan hanya untuk mobil unggulan (disarankan 3).
-5. Publish.
-
-### Mengganti label "Data contoh"
-Pada tiap mobil, matikan opsi **Tandai sebagai Data Contoh**. Label kuning di situs hilang.
-
-### Foto mobil
-Gunakan JPG, landscape (rasio 16:10), lebar sekitar 1200 px, ukuran di bawah 500 KB agar situs cepat.
-
-### Paket Tour
-Menu **Paket Tour** sama seperti Armada: tambah, ubah, hapus paket, atur harga dewasa/anak, rute (urut dari awal ke akhir), apa yang termasuk, dan foto.
-- Nyalakan **Tampil di Beranda** hanya untuk paket unggulan (disarankan 2 sampai 3).
-- Data awal (harga, rute) berasal dari referensi pihak lain dan ditandai "Data contoh". Sesuaikan dengan paket dan harga Cahaya Andani, lalu matikan tanda data contoh.
-
-### Mengganti nama / judul situs
-**Pengaturan & Halaman** > **Info Perusahaan & Kontak** > **Nama Brand**. Isi `Cahaya Andani Rent Car & Travel`. Nama ini tampil di header dan di judul tab browser semua halaman.
-
-### Memasang widget Google Review (Elfsight)
-Widget menampilkan ulasan Google asli di beranda. Paket gratis Elfsight dibatasi 200 views per bulan dan memuat label Elfsight. Jika kuota habis, kosongkan ID di langkah 6 dan situs kembali memakai testimoni manual.
-1. Buka https://elfsight.com/google-reviews-widget dan buat akun (paket Free).
-2. Klik **Create widget**, cari bisnis **Cahaya Andani** (nama di Google Maps), lalu pilih tampilan.
-3. Klik **Add to website** (atau **Install**), pilih **HTML**.
-4. Di kode yang muncul, cari tulisan seperti `elfsight-app-1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d`.
-5. Salin bagian setelah `elfsight-app-` (atau salin seluruhnya, keduanya diterima).
-6. Di /admin buka **Pengaturan & Halaman** > **Info Perusahaan & Kontak**, tempel di kolom **ID Widget Google Review Elfsight**, lalu Publish.
-7. Tunggu 1 sampai 2 menit, buka beranda, dan cek bagian "Ulasan Pelanggan".
-Tidak perlu menempel script apa pun. Situs sudah memuatnya otomatis.
-Kolom ini baru ada setelah kamu menempel perubahan dari `TEMPEL-config-ulasan-domain.txt` ke `config.yml`.
-
-### Bahasa Inggris (EN)
-Situs punya dua bahasa: Indonesia (alamat biasa) dan Inggris (alamat berawalan `/en/`, contoh `/en/fleet`). Tombol **ID | EN** ada di menu atas.
-
-**Cara kerja terjemahan data (armada, paket tour, FAQ, syarat, testimoni, kontak):**
-1. Jika kolom **(EN)** di /admin diisi, isi itu yang tampil di halaman Inggris.
-2. Jika kosong, situs memakai draf terjemahan bawaan (`src/i18n/en-draft.js`) bila teks Indonesianya masih sama persis.
-3. Jika tidak ada keduanya, halaman Inggris menampilkan teks Indonesia.
-
-Jadi **saat mengubah teks Indonesia**, isi juga kolom **(EN)** di bawahnya. Untuk daftar (fasilitas, rute, termasuk), isi dengan urutan yang sama seperti versi Indonesia.
-Untuk item baru (mobil/paket baru), isi kolom (EN) agar halaman Inggris tidak tampil Indonesia.
-
-Teks tetap situs (menu, tombol, judul bagian) ada di `src/i18n/ui.js`. Minta saya jika ingin mengubahnya.
-
-**Memasang kolom (EN) ke /admin (dilakukan SEKALI):**
-1. Buka terminal di folder proyek.
-2. Jalankan: `node scripts/tambah-kolom-en.mjs`
-3. Muncul tulisan "Selesai. 23 kolom EN ditambahkan". Jalankan lagi tidak berbahaya.
-4. Commit dan push seperti biasa. Setelah Cloudflare selesai, kolom "(EN)" muncul di /admin.
-Skrip hanya menambah baris di `public/admin/config.yml` dan tidak mengubah baris `repo:`. Untuk membatalkan: `git checkout public/admin/config.yml`.
-
-### Tampilan Beranda (foto hero, kartu, layanan)
-Foto di beranda diatur di **Pengaturan & Halaman** > **Tampilan Beranda (Foto)**. Semua boleh kosong: situs memakai latar gradasi dan ikon.
-- **Foto Latar Hero:** 3 sampai 5 foto landscape (sekitar 1920x1080, di bawah 500 KB). Berganti otomatis tiap 6 detik. Isi **Nama Lokasi** (dan versi EN) yang tampil kecil di pojok kanan atas.
-- **Foto Kartu "Mengapa Memilih":** 5 foto, urutannya sama dengan kartu 01 sampai 05.
-- **Foto Lingkaran "Layanan Utama":** 3 foto, urut: Sewa Mobil, Korporat, Paket Wisata.
-Menu ini baru ada setelah menjalankan `node scripts/tambah-beranda-cms.mjs` (sekali) dan push. Aman dijalankan ulang. Untuk membatalkan: `git checkout public/admin/config.yml`.
-
-### Halaman detail mobil dan paket tour
-Setiap mobil dan paket otomatis punya halaman sendiri, contoh `/armada/toyota-innova-reborn` dan `/en/tours/day-trip-bintan`. Alamatnya dibuat dari nama file data (`slug`). Jangan mengganti nama file data yang sudah tayang, karena alamat lama akan hilang.
-- Tombol **Lihat detail** di kartu dan judul kartu mengarah ke halaman ini.
-- Halaman detail memuat spesifikasi, fasilitas, harga, rute, apa yang termasuk, dan titik kumpul.
-- **Judul untuk Google** dan **Deskripsi untuk Google** (kolom opsional di tiap mobil dan paket): kosong berarti dibuat otomatis. Isi jika ingin kalimat sendiri, judul sekitar 60 karakter dan deskripsi sekitar 150 karakter.
-- Kolom ini dipasang dengan `node scripts/tambah-seo-cms.mjs` (sekali, aman diulang), lalu push.
-
-### Mengganti nomor WhatsApp booking
-**Pengaturan & Halaman** > **Info Perusahaan & Kontak** > **Nomor WhatsApp Booking**. Format `628xxxxxxxxx`, tanpa `+`, spasi, atau `0` di depan. Semua tombol WhatsApp di situs ikut berubah.
+Jika sebuah menu atau kolom belum muncul, jalankan skrip yang sesuai di bagian 4.
 
 ---
 
-## Jika ada masalah
+## 4. Skrip sekali jalan (menambah menu dan kolom di /admin)
+
+Skrip hanya menambah baris di `public/admin/config.yml`. Aman dijalankan berulang (jika sudah ada, tidak ada yang diubah). Tidak mengubah baris `repo:`.
+
+Cara: buka terminal di folder proyek, jalankan, lalu commit dan push.
+
+| Perintah | Menambah |
+|---|---|
+| `node scripts/tambah-kolom-en.mjs` | 23 kolom "(EN)" untuk terjemahan Inggris |
+| `node scripts/tambah-seo-cms.mjs` | Kolom Judul dan Deskripsi Google di mobil dan paket tour |
+| `node scripts/tambah-beranda-cms.mjs` | Menu Tampilan Beranda (foto) |
+| `node scripts/tambah-blog-cms.mjs` | Menu Blog (Artikel) |
+| `node scripts/tambah-landing-cms.mjs` | Menu Landing SEO |
+
+Cara memeriksa: setelah push dan Cloudflare selesai, muat ulang /admin. Menu atau kolom baru harus muncul.
+Cara membatalkan (sebelum commit): `git checkout public/admin/config.yml`.
+
+---
+
+## 5. Pekerjaan sehari-hari
+
+### 5.1 Mobil
+**Armada (Mobil)** > **New Mobil**: isi nama, kategori, kursi, transmisi, harga, fasilitas, dan unggah foto.
+- Matikan **Tandai sebagai Data Contoh** jika data sudah asli (label kuning di situs hilang).
+- Nyalakan **Tampil di Beranda** hanya untuk mobil unggulan (disarankan 3).
+- Setiap mobil otomatis punya halaman sendiri, contoh `/armada/toyota-innova-reborn`. Alamat dibuat dari nama file. Jangan mengganti nama file yang sudah tayang, karena alamat lama hilang.
+- **Judul untuk Google** (sekitar 60 huruf) dan **Deskripsi untuk Google** (sekitar 150 huruf) boleh dikosongkan, maka dibuat otomatis.
+
+### 5.2 Paket tour
+Menu **Paket Tour** sama seperti mobil: harga dewasa/anak, rute (urut dari awal), apa yang termasuk, titik kumpul, foto. Nyalakan **Tampil di Beranda** untuk 2 sampai 3 paket unggulan. Data awal masih contoh: sesuaikan dengan paket asli lalu matikan tanda data contoh.
+
+### 5.3 Bahasa Inggris (EN)
+Situs dua bahasa: Indonesia (alamat biasa) dan Inggris (`/en/...`). Tombol **ID | EN** ada di menu.
+Urutan terjemahan data: (1) kolom **(EN)** di /admin jika diisi, (2) draf bawaan `src/i18n/en-draft.js` bila teks Indonesia masih sama persis, (3) teks Indonesia.
+Jadi **saat mengubah teks Indonesia, isi juga kolom (EN)** di bawahnya. Untuk daftar (fasilitas, rute), isi dengan urutan yang sama. Untuk item baru, selalu isi kolom EN.
+Teks tetap situs (menu, tombol) ada di `src/i18n/ui.js`. Minta saya untuk mengubahnya.
+
+### 5.4 Tampilan Beranda (foto)
+**Pengaturan & Halaman** > **Tampilan Beranda (Foto)**. Semua boleh kosong (memakai gradasi dan ikon).
+- **Foto Latar Hero:** 3 sampai 5 foto, berganti tiap 6 detik. Isi nama lokasi (dan versi EN) yang tampil kecil di pojok.
+- **Foto Kartu "Mengapa Memilih":** 5 foto, urut seperti kartu 01 sampai 05.
+- **Foto Lingkaran "Layanan Utama":** 3 foto: Sewa Mobil, Korporat, Paket Wisata.
+
+### 5.5 Blog
+**Blog (Artikel)** > **Artikel Baru**. Artikel tampil di `/blog`, `/en/blog`, dan 4 yang terbaru di beranda.
+
+| Kolom | Keterangan |
+|---|---|
+| Judul, Ringkasan, Isi | Wajib (Indonesia) |
+| Versi English | Opsional. Kosong = memakai teks Indonesia |
+| Tanggal terbit | Tahun-bulan-tanggal. Terbaru tampil paling atas |
+| Foto sampul | Opsional, lanskap 16:9 |
+| Tampilkan di website | Hilangkan centang untuk draf |
+| Contoh/dummy | Hilangkan centang pada artikel asli |
+
+Isi memakai editor (judul bagian, daftar, tebal). Cukup 300 sampai 800 kata. Menghapus artikel contoh: buka artikel, **Delete entry**.
+
+### 5.6 Landing SEO (halaman kata kunci)
+Halaman yang menjawab pencarian seperti "rental mobil Tanjungpinang". Alamat: `/nama-file` (Indonesia) dan `/en/<alamat English>`. Tautannya otomatis ada di footer ("Layanan Populer") dan sitemap.
+Halaman awal (contoh): Rental Mobil Tanjungpinang, Sewa Mobil Bandara Raja Haji Fisabilillah, Rental Mobil Batam, Paket Wisata Bintan. Periksa isinya, lalu hilangkan centang "Contoh/dummy".
+
+Menambah halaman: **Landing SEO** > **Halaman Landing Baru**.
+
+| Kolom | Keterangan |
+|---|---|
+| Nama file (judul saat membuat) | Jadi alamat Indonesia. Kata kunci, huruf kecil, tanda hubung. Contoh `rental-mobil-lagoi` |
+| Alamat English | Contoh `car-rental-lagoi` (kosong = sama dengan nama file) |
+| Judul besar, Kalimat pembuka, Isi | Tulis alami, sebut kata kunci dan area, 300 sampai 600 kata |
+| Judul Google / Deskripsi Google | Maks. 60 huruf / 140 sampai 160 huruf |
+| Pertanyaan umum | 2 sampai 4 pertanyaan nyata (juga muncul di Google) |
+| Tampilkan armada / paket tour | Pilih sesuai topik |
+
+Satu halaman = satu kata kunci utama. Jangan menyalin isi antarhalaman. Jangan menulis harga atau klaim yang belum pasti. Setelah tayang, kirim alamatnya lewat Search Console > Inspeksi URL > Minta pengindeksan (lihat `SEO-GUIDE.md`).
+
+### 5.7 FAQ, Syarat Sewa, Testimoni
+**Pengaturan & Halaman** > pilih bagiannya, ubah, Publish. Teks FAQ dan Syarat masih umum: sesuaikan dengan kebijakan asli.
+
+### 5.8 Kontak dan nomor WhatsApp
+**Pengaturan & Halaman** > **Info Perusahaan & Kontak**.
+- **Nomor WhatsApp Booking:** format `628xxxxxxxxx` (tanpa `+`, spasi, atau `0` di depan). Semua tombol WhatsApp ikut berubah.
+- **Nama Brand:** `Cahaya Andani Rent Car & Travel`. Tampil di header dan judul tab semua halaman.
+
+### 5.9 Ulasan Google (Elfsight)
+Menampilkan ulasan Google asli di beranda. Paket gratis Elfsight dibatasi 200 views per bulan dan memuat label Elfsight. Jika kuota habis, kosongkan ID dan situs kembali memakai testimoni manual.
+1. https://elfsight.com/google-reviews-widget, buat akun (Free).
+2. **Create widget**, cari bisnis **Cahaya Andani**, pilih tampilan.
+3. **Add to website** > **HTML**. Cari teks seperti `elfsight-app-1a2b3c4d-...`.
+4. Salin bagian setelah `elfsight-app-` (atau seluruhnya, keduanya diterima).
+5. /admin > **Info Perusahaan & Kontak** > **ID Widget Google Review Elfsight**, tempel, Publish.
+Tidak perlu menempel script apa pun.
+
+---
+
+## 6. Ukuran foto
+
+| Untuk | Ukuran | Berat maksimal |
+|---|---|---|
+| Foto mobil dan paket tour | JPG lanskap 16:10, lebar sekitar 1200 px | 500 KB |
+| Foto latar hero | JPG lanskap 16:9, sekitar 1920x1080 | 500 KB |
+| Foto kartu dan lingkaran beranda | JPG lanskap, lebar sekitar 1000 px | 300 KB |
+| Sampul blog | JPG lanskap 16:9, lebar sekitar 1200 px | 300 KB |
+
+Kompres dulu (misalnya di squoosh.app). Foto besar membuat situs lambat. Isi nama file yang jelas (contoh `innova-reborn-putih.jpg`).
+
+---
+
+## 7. Daftar periksa setelah konten asli diisi
+
+- [ ] Semua skrip bagian 4 sudah dijalankan.
+- [ ] Nomor WhatsApp, telepon, dan alamat benar.
+- [ ] Harga mobil dan paket tour asli, tanda "Data contoh" sudah mati.
+- [ ] Foto mobil, paket tour, dan beranda sudah diunggah.
+- [ ] 3 artikel contoh diganti atau dihapus, dan 4 halaman landing sudah diperiksa.
+- [ ] FAQ dan Syarat Sewa sesuai kebijakan asli.
+- [ ] Kolom (EN) terisi untuk item baru.
+- [ ] Google Search Console dan Google Business Profile aktif (`SEO-GUIDE.md`).
+- [ ] Ulasan Google (Elfsight) terpasang atau testimoni manual sudah benar.
+
+---
+
+## 8. Jika ada masalah
 
 | Masalah | Solusi |
 |---|---|
-| "Failed to load config" atau gagal masuk | Pastikan `repo:` di `config.yml` sudah benar (Bagian 1 langkah 4). |
-| "Bad credentials" / token ditolak | Token salah, kedaluwarsa, atau izin kurang. Buat token baru (Bagian 3). |
-| "Not Found" setelah masuk | Akun belum menjadi collaborator, atau undangan belum diterima (Bagian 2). |
-| Perubahan belum tampil | Tunggu 2 menit lalu muat ulang (Ctrl+F5). Cek tab **Deployments** di Cloudflare. |
+| "Failed to load config" atau gagal masuk | Pastikan `repo:` di `config.yml` benar (bagian 1). |
+| "Bad credentials" atau token ditolak | Token salah atau kedaluwarsa. Buat token baru (bagian 2). |
+| "Not Found" setelah masuk | Akun belum collaborator atau undangan belum diterima (bagian 2A). |
+| Menu Blog, Landing, atau Beranda tidak muncul | Skrip bagian 4 belum dijalankan atau belum di-push. |
+| Perubahan belum tampil | Tunggu 2 menit, Ctrl+F5, cek tab **Deployments** di Cloudflare. |
 | Situs error setelah mengedit | Cloudflare menyimpan versi lama. Kirim tangkapan layar ke saya. |
-
----
-
-## Blog (Artikel)
-
-Menu **Blog (Artikel)** di /admin dipakai untuk menulis artikel tips dan wisata. Artikel tampil di halaman **/blog**, **/en/blog**, dan 4 artikel terbaru muncul di Beranda.
-
-**Menambah artikel:** Blog (Artikel) > **Artikel Baru** > isi kolom > **Publish**.
-
-| Kolom | Keterangan |
-|---|---|
-| Judul, Ringkasan, Isi artikel | Wajib (bahasa Indonesia) |
-| Versi English | Opsional. Jika kosong, artikel EN memakai teks Indonesia |
-| Tanggal terbit | Format tahun-bulan-tanggal. Artikel terbaru tampil paling atas |
-| Foto sampul | Opsional. Disarankan lanskap (16:9), ukuran di bawah 300 KB |
-| Tampilkan di website | Hilangkan centang untuk menyembunyikan (draf) |
-| Contoh/dummy | Hilangkan centang pada artikel asli |
-
-**Menulis isi artikel:** gunakan tombol di editor untuk judul bagian (H2), daftar, dan tebal. Cukup 300 sampai 800 kata.
-
-**Menghapus artikel contoh:** buka artikel > hapus (Delete entry), atau hilangkan centang "Tampilkan di website".
-
-**Sekali saja:** jalankan `node scripts/tambah-blog-cms.mjs` agar menu Blog muncul di /admin.
-
----
-
-## Landing SEO (halaman kata kunci)
-
-Menu **Landing SEO** berisi halaman yang menjawab pencarian Google seperti "rental mobil Tanjungpinang". Alamatnya: `/nama-file` (Indonesia) dan `/en/<alamat English>`. Tautannya otomatis muncul di footer ("Layanan Populer") dan sitemap.
-
-**Halaman awal (contoh/dummy):** Rental Mobil Tanjungpinang, Sewa Mobil Bandara Raja Haji Fisabilillah, Rental Mobil Batam, Paket Wisata Bintan. Periksa dan sesuaikan isinya, lalu hilangkan centang "Contoh/dummy".
-
-**Menambah halaman:** Landing SEO > **Halaman Landing Baru**.
-
-| Kolom | Keterangan |
-|---|---|
-| Nama file (judul saat membuat) | Menjadi alamat Indonesia. Pakai kata kunci, huruf kecil, tanda hubung. Contoh: `rental-mobil-lagoi` |
-| Alamat English | Contoh: `car-rental-lagoi` (kosong = sama dengan nama file) |
-| Judul besar, Kalimat pembuka, Isi | Tulis alami, sebut kata kunci dan area. 300 sampai 600 kata lebih baik |
-| Judul Google | Maks. 60 huruf, kata kunci di depan |
-| Deskripsi Google | 140 sampai 160 huruf, ajakan memesan |
-| Pertanyaan umum | 2 sampai 4 pertanyaan nyata dari pelanggan (muncul juga di Google) |
-| Tampilkan armada / paket tour | Pilih sesuai topik halaman |
-
-**Tips:** satu halaman = satu kata kunci utama. Jangan menyalin isi antarhalaman. Jangan menulis harga atau klaim yang belum pasti. Jika tidak ingin tampil, hilangkan centang "Tampilkan di website".
-
-**Sekali saja:** jalankan `node scripts/tambah-landing-cms.mjs` agar menu muncul di /admin.
-
-Setelah dipublikasikan, kirim alamat halaman baru lewat **Search Console > Inspeksi URL > Minta pengindeksan**.
+| `git push` ditolak | Jalankan `git pull --rebase origin main`, lalu push lagi (ada perubahan dari /admin). |
+| Git error `bad object ... .rsls` | File sisa Resilio Sync di folder `.git`. Hapus file `.rsls` di dalam `.git`, dan jangan sinkronkan `.git` lewat Resilio. |
