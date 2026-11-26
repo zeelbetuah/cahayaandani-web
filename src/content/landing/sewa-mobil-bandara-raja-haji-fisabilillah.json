@@ -1,0 +1,36 @@
+{
+  "slugEn": "airport-car-rental-tanjungpinang",
+  "area": "Bandara Raja Haji Fisabilillah, Tanjungpinang",
+  "title": "Sewa Mobil Bandara Raja Haji Fisabilillah",
+  "title_en": "Airport Car Rental, Raja Haji Fisabilillah",
+  "h1": "Sewa Mobil dan Antar Jemput Bandara Raja Haji Fisabilillah",
+  "h1_en": "Car Rental and Airport Transfer, Raja Haji Fisabilillah Airport",
+  "intro": "Mobil siap menjemput Anda di Bandara Raja Haji Fisabilillah, Tanjungpinang, kapan saja. Layanan 24 jam.",
+  "intro_en": "Your car is ready at Raja Haji Fisabilillah Airport, Tanjungpinang, any time of day. Open 24 hours.",
+  "seoTitle": "Sewa Mobil Bandara Raja Haji Fisabilillah Tanjungpinang",
+  "seoTitle_en": "Airport Car Rental Raja Haji Fisabilillah, Tanjungpinang",
+  "seoDescription": "Sewa mobil dan antar jemput Bandara Raja Haji Fisabilillah Tanjungpinang. Lepas kunci atau dengan driver, layanan 24 jam. Booking lewat WhatsApp.",
+  "seoDescription_en": "Car rental and airport transfer at Raja Haji Fisabilillah Airport, Tanjungpinang. Self-drive or with a driver, open 24 hours. Book via WhatsApp.",
+  "body": "Tiba di **Bandara Raja Haji Fisabilillah** dan butuh kendaraan? Kami menyiapkan mobil dengan atau tanpa driver langsung di bandara.\n\n## Yang kami layani\n\n- Penjemputan dan pengantaran bandara, termasuk jadwal penerbangan malam atau dini hari.\n- Sewa mobil lepas kunci langsung dari bandara.\n- Penjemputan tamu penting (VVIP) dan protokoler.\n- Lanjut ke Pelabuhan Sri Bintan Pura, Lagoi, atau tujuan lain di Pulau Bintan.\n\n## Tips\n\n- Kirim nomor penerbangan dan jam tiba saat memesan.\n- Beri tahu jumlah penumpang dan bagasi agar mobil sesuai.\n- Pesan lebih awal pada akhir pekan dan musim liburan.",
+  "body_en": "Arriving at **Raja Haji Fisabilillah Airport** and need a vehicle? We prepare cars with or without a driver right at the airport.\n\n## What we offer\n\n- Airport pickup and drop-off, including late-night and early-morning flights.\n- Self-drive rental straight from the airport.\n- VVIP and protocol guest pickup.\n- Onward trips to Sri Bintan Pura Terminal, Lagoi, or other destinations on Bintan Island.\n\n## Tips\n\n- Send your flight number and arrival time when booking.\n- Tell us the number of passengers and luggage so we can match the car.\n- Book early for weekends and holiday seasons.",
+  "faq": [
+    {
+      "q": "Bagaimana cara pesan penjemputan bandara?",
+      "q_en": "How do I book an airport pickup?",
+      "a": "Kirim pesan WhatsApp berisi tanggal, jam tiba, nomor penerbangan, dan jumlah penumpang.",
+      "a_en": "Send a WhatsApp message with the date, arrival time, flight number, and number of passengers."
+    },
+    {
+      "q": "Bisa dijemput larut malam?",
+      "q_en": "Can you pick me up late at night?",
+      "a": "Bisa. Layanan kami 24 jam.",
+      "a_en": "Yes. We operate 24 hours."
+    }
+  ],
+  "waMessage": "Halo Cahaya Andani Rent Car & Travel, saya ingin sewa mobil atau antar jemput di Bandara Raja Haji Fisabilillah.",
+  "waMessage_en": "Hello Cahaya Andani Rent Car & Travel, I would like a car rental or transfer at Raja Haji Fisabilillah Airport.",
+  "showFleet": true,
+  "showTours": false,
+  "published": true,
+  "dummy": true
+}

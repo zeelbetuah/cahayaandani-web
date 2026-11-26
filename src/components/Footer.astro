@@ -1,7 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../data/site.js';
-import { getLang, ui, href, trList } from '../i18n/index.js';
+import { landings, landingPath } from '../data/landing.js';
+import { getLang, ui, href, trList, tr } from '../i18n/index.js';
 
 const lang = getLang(Astro.url);
 const u = ui[lang];
@@ -18,6 +19,12 @@ const year = new Date().getFullYear();
         <a href={site.mapsUrl} target="_blank" rel="noopener" aria-label="Google Maps"><Icon name="map-pin" size="18px" /></a>
       </div>
     </div>
+    {landings.length > 0 && (
+      <div>
+        <h3>{u.landing.footerTitle}</h3>
+        <ul>{landings.map((l) => <li><a href={landingPath(lang, l)}>{tr(lang, l, 'title')}</a></li>)}</ul>
+      </div>
+    )}
     <div>
       <h3>{u.footer.links}</h3>
       <ul>{u.footerLinks.map((n) => <li><a href={href(lang, n.key, n.hash)}>{n.label}</a></li>)}</ul>
@@ -38,11 +45,11 @@ const year = new Date().getFullYear();
   <div class="container"><p class="copy">Copyright © {year} {site.legalName}. All Rights Reserved.</p></div>
 </footer>
 <style>
-  .footer { background: var(--ink-dark); color: var(--on-dark); padding: 64px 0 22px; font-size: .88rem; border-radius: 48px 48px 0 0; margin-top: 24px; }
-  .fgrid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 36px; }
-  .footer h3 { font-family: var(--font-body); color: #fff; margin-bottom: 14px; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+  .footer { background: var(--ink-dark); color: var(--on-dark); padding: 64px 0 22px; font-size: .9rem; line-height: 1.7; border-radius: 48px 48px 0 0; margin-top: 24px; }
+  .fgrid { display: grid; grid-template-columns: 1.5fr 1.15fr 1fr 1fr 1.15fr; gap: 40px 36px; }
+  .footer h3 { font-family: var(--font-body); color: #fff; margin-bottom: 22px; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
   .footer ul { list-style: none; }
-  .footer li { margin-bottom: 9px; }
+  .footer li { margin-bottom: 16px; line-height: 1.55; }
   .footer .icon { color: #ff6b70; }
   .footer a:hover { color: #fff; text-decoration: underline; }
   .flogo { height: 70px; width: auto; display: block; margin-bottom: 14px; }
@@ -52,6 +59,7 @@ const year = new Date().getFullYear();
   .social a:hover { background: var(--accent); text-decoration: none; }
   .social .icon { color: #fff; }
   .copy { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .76rem; color: var(--muted-on-dark); }
+  @media (max-width: 1100px) { .fgrid { grid-template-columns: 1fr 1fr 1fr; } .fgrid > div:first-child { grid-column: 1 / -1; } }
   @media (max-width: 860px) { .fgrid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .fgrid { grid-template-columns: 1fr; } .footer { border-radius: 32px 32px 0 0; } }
 </style>

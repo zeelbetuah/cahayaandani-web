@@ -184,3 +184,29 @@ Menu **Blog (Artikel)** di /admin dipakai untuk menulis artikel tips dan wisata.
 **Menghapus artikel contoh:** buka artikel > hapus (Delete entry), atau hilangkan centang "Tampilkan di website".
 
 **Sekali saja:** jalankan `node scripts/tambah-blog-cms.mjs` agar menu Blog muncul di /admin.
+
+---
+
+## Landing SEO (halaman kata kunci)
+
+Menu **Landing SEO** berisi halaman yang menjawab pencarian Google seperti "rental mobil Tanjungpinang". Alamatnya: `/nama-file` (Indonesia) dan `/en/<alamat English>`. Tautannya otomatis muncul di footer ("Layanan Populer") dan sitemap.
+
+**Halaman awal (contoh/dummy):** Rental Mobil Tanjungpinang, Sewa Mobil Bandara Raja Haji Fisabilillah, Rental Mobil Batam, Paket Wisata Bintan. Periksa dan sesuaikan isinya, lalu hilangkan centang "Contoh/dummy".
+
+**Menambah halaman:** Landing SEO > **Halaman Landing Baru**.
+
+| Kolom | Keterangan |
+|---|---|
+| Nama file (judul saat membuat) | Menjadi alamat Indonesia. Pakai kata kunci, huruf kecil, tanda hubung. Contoh: `rental-mobil-lagoi` |
+| Alamat English | Contoh: `car-rental-lagoi` (kosong = sama dengan nama file) |
+| Judul besar, Kalimat pembuka, Isi | Tulis alami, sebut kata kunci dan area. 300 sampai 600 kata lebih baik |
+| Judul Google | Maks. 60 huruf, kata kunci di depan |
+| Deskripsi Google | 140 sampai 160 huruf, ajakan memesan |
+| Pertanyaan umum | 2 sampai 4 pertanyaan nyata dari pelanggan (muncul juga di Google) |
+| Tampilkan armada / paket tour | Pilih sesuai topik halaman |
+
+**Tips:** satu halaman = satu kata kunci utama. Jangan menyalin isi antarhalaman. Jangan menulis harga atau klaim yang belum pasti. Jika tidak ingin tampil, hilangkan centang "Tampilkan di website".
+
+**Sekali saja:** jalankan `node scripts/tambah-landing-cms.mjs` agar menu muncul di /admin.
+
+Setelah dipublikasikan, kirim alamat halaman baru lewat **Search Console > Inspeksi URL > Minta pengindeksan**.

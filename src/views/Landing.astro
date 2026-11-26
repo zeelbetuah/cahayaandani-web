@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import CarCard from '../components/CarCard.astro';
+import TourCard from '../components/TourCard.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { landings, landingPath, renderLanding } from '../data/landing.js';
+import { fleet } from '../data/fleet.js';
+import { tours } from '../data/tours.js';
+import { site, waLink } from '../data/site.js';
+import { getLang, ui, href, tr } from '../i18n/index.js';
+
+const { page } = Astro.props;
+const lang = getLang(Astro.url);
+const t = ui[lang].landing;
+const h1 = tr(lang, page, 'h1');
+const intro = tr(lang, page, 'intro');
+const title = tr(lang, page, 'seoTitle') || h1;
+const description = tr(lang, page, 'seoDescription') || intro;
+const html = renderLanding(lang, page);
+const faqs = (page.faq ?? []).map((f) => ({ q: tr(lang, f, 'q'), a: tr(lang, f, 'a') })).filter((f) => f.q && f.a);
+const cars = fleet.filter((c) => c.featured).slice(0, 3);
+const pkgs = tours.filter((x) => x.featured).slice(0, 3);
+const others = landings.filter((l) => l.slug !== page.slug);
+const message = tr(lang, page, 'waMessage') || 'Halo Cahaya Andani Rent Car & Travel';
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const abs = (p) => new URL(p, origin).href;
+const crumbs = [{ label: t.home, href: href(lang, 'home') }, { label: tr(lang, page, 'title') || h1 }];
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: c.href ? abs(c.href) : abs(Astro.url.pathname) })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: h1,
+    description,
+    inLanguage: lang,
+    url: abs(Astro.url.pathname),
+    areaServed: { '@type': 'Place', name: page.area || 'Tanjungpinang' },
+    provider: { '@type': ['AutoRental', 'TravelAgency'], '@id': origin + '/#business', name: site.name, url: origin },
+  },
+  ...(faqs.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      }]
+    : []),
+];
+---
+<Layout title={title} description={description} image={page.cover || '/og-image.png'} schema={schema}>
+  <PageHead title={h1} subtitle={intro} eyebrow={t.eyebrow}>
+    <Breadcrumb slot="top" items={crumbs} />
+  </PageHead>
+
+  <section class="lbody">
+    <div class="container narrow">
+      <article class="prose card" set:html={html} />
+      <div class="cta card">
+        <h3>{t.ctaTitle}</h3>
+        <p class="muted">{t.ctaText}</p>
+        <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {t.ctaBtn}</a>
+      </div>
+    </div>
+  </section>
+
+  {page.showFleet !== false && cars.length > 0 && (
+    <section class="alt">
+      <div class="container">
+        <SectionHead eyebrow={t.fleetEyebrow} title={t.fleetTitle} />
+        <div class="grid grid-3">{cars.map((c) => <CarCard car={c} />)}</div>
+        <p class="more"><a class="btn btn-accent" href={href(lang, 'fleet')}>{t.allFleet} <Icon name="arrow-right" /></a></p>
+      </div>
+    </section>
+  )}
+
+  {page.showTours && pkgs.length > 0 && (
+    <section class="alt">
+      <div class="container">
+        <SectionHead eyebrow={t.toursEyebrow} title={t.toursTitle} />
+        <div class="grid grid-3">{pkgs.map((x) => <TourCard tour={x} />)}</div>
+        <p class="more"><a class="btn btn-accent" href={href(lang, 'tours')}>{t.allTours} <Icon name="arrow-right" /></a></p>
+      </div>
+    </section>
+  )}
+
+  {faqs.length > 0 && (
+    <section>
+      <div class="container narrow">
+        <SectionHead title={t.faqTitle} />
+        {faqs.map((f) => (
+          <details class="card"><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {others.length > 0 && (
+    <section class="alt">
+      <div class="container narrow">
+        <SectionHead title={t.more} />
+        <ul class="links">
+          {others.map((l) => <li><a href={landingPath(lang, l)}><Icon name="map-pin" /> {tr(lang, l, 'title')}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .narrow { max-width: 800px; }
+  .lbody { padding-top: 48px; }
+  .prose { padding: 32px 36px; }
+  .prose :global(h2) { font-size: 1.4rem; text-align: left; margin: 26px 0 10px; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(p) { margin: 0 0 14px; line-height: 1.75; }
+  .prose :global(ul), .prose :global(ol), .prose :global(li) { color: var(--text) !important; }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 16px; padding-left: 1.4rem; line-height: 1.75; }
+  .prose :global(li) { margin-bottom: 4px; }
+  .prose :global(a) { color: var(--accent); }
+  .cta { margin-top: 24px; text-align: center; display: grid; gap: 10px; justify-items: center; }
+  .cta h3 { margin: 0; }
+  .alt { background: var(--surface-alt); }
+  .more { text-align: center; margin-top: 36px; }
+  details { margin-bottom: 10px; padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  details p { margin-top: 10px; color: var(--muted); }
+  .links { list-style: none; display: grid; gap: 10px; }
+  .links a { display: flex; gap: 10px; align-items: center; padding: 14px 18px; background: #fff; border-radius: var(--radius-sm); border: 1px solid var(--border); font-weight: 600; color: var(--ink); }
+  .links a:hover { color: var(--accent); }
+  .links .icon { color: var(--accent); }
+  @media (max-width: 640px) { .prose { padding: 22px 20px; } }
+</style>

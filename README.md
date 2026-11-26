@@ -3,7 +3,7 @@
 Website rental mobil & travel CV Berkah Cahaya Andani (Tanjungpinang, Bintan, Batam).
 Booking lewat WhatsApp. Dibangun dengan Astro (situs statis), diedit lewat Sveltia CMS, tayang di Cloudflare Pages.
 
-Versi saat ini: **v1.4.0**
+Versi saat ini: **v1.5.0**
 Situs online: https://cahayaandanibintantravel.com
 
 ## Status
@@ -21,7 +21,8 @@ Situs online: https://cahayaandanibintantravel.com
 | 6 | SEO dasar (sitemap, robots, og, data bisnis lokal) | Selesai |
 | 7 | Domain cahayaandanibintantravel.com | Selesai |
 | 7a-7d | Tema baru (krem, kaca, Lora+Poppins), kartu foto beranda, halaman detail armada/tour, blog | Selesai |
-| 8 | Panduan admin final + README final | Berikutnya |
+| 8a | Landing SEO lokal (4 halaman, CMS), footer 5 kolom | Selesai |
+| 8b | Panduan admin final + README final | Berikutnya |
 
 Dokumen lain: `PLAN.md` (rencana), `SETUP.md` (menjalankan lokal), `CLOUDFLARE.md` (hosting), `ADMIN-GUIDE.md` (pakai /admin), `SEO-GUIDE.md` (Google Search Console dan Business Profile).
 
@@ -52,7 +53,8 @@ src/pages/sitemap.xml.js  peta situs ID+EN otomatis
 src/pages/           halaman Indonesia (index, armada, paket-tour, ...) dan en/ (fleet, tours, about, ...); hanya pembungkus tipis
 src/views/           isi tiap halaman (dipakai ID dan EN)
 src/i18n/            index.js (fungsi bahasa), ui.js (teks tetap ID/EN), en-draft.js (draf terjemahan data)
-scripts/             tambah-kolom-en.mjs, tambah-beranda-cms.mjs, tambah-seo-cms.mjs, tambah-blog-cms.mjs (jalankan sekali, menambah ke config CMS)
+scripts/             tambah-kolom-en.mjs, tambah-beranda-cms.mjs, tambah-seo-cms.mjs, tambah-blog-cms.mjs, tambah-landing-cms.mjs (jalankan sekali, menambah ke config CMS)
+src/content/landing/   satu file = satu halaman landing SEO (alamat = nama file)
 src/content/blog/      satu file = satu artikel (Markdown di dalam JSON)
 src/content/beranda.json  foto hero, kartu keunggulan, layanan
 src/components/      BlogCard, BlogHighlights, Header, Footer, WhatsAppButton, CarCard, TourCard, ReviewsWidget, Icon, PageHead
@@ -98,6 +100,7 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | v1.2.0 | Bahasa Inggris (/en/), tombol ID/EN, menu hamburger, kolom EN di CMS |
 | v1.3.0 | SEO: sitemap, robots, kanonis, og/Twitter, data bisnis lokal, SEO-GUIDE |
 | v1.4.0 | Tema baru, halaman detail armada/tour, blog (CMS + beranda), perbaikan flicker (ClientRouter) |
+| v1.5.0 | Landing SEO lokal (4 halaman ID/EN, CMS), footer 5 kolom, perbaikan logo header |
 
 ## Jam kerja (perkiraan dari waktu pesan)
 
@@ -115,11 +118,20 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | 21 Nov siang | Sesi 6: SEO, gambar og, update | 10 menit |
 | 22-25 Nov | Diskusi SEO, konsep desain, Sesi 7a-7c (tema, detail, perkiraan) | sekitar 1 jam 50 menit |
 | 26 Nov | Sesi 7d blog, sinkron perbaikan flicker, perbaikan logo, update | sekitar 40 menit |
-| **Total** | | **sekitar 6 jam 20 menit** |
+| 26 Nov sore | Bantuan Git (ref rusak, tag), diskusi riwayat commit | sekitar 15 menit |
+| 26 Nov malam | Sesi 8a: landing SEO, footer 5 kolom, update | sekitar 45 menit |
+| **Total** | | **sekitar 7 jam 20 menit** |
 
 Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
 
 ## Change log
+
+### v1.5.0 - Landing SEO dan footer
+- 4 halaman landing: Rental Mobil Tanjungpinang, Sewa Mobil Bandara Raja Haji Fisabilillah, Rental Mobil Batam, Paket Wisata Bintan (ID `/nama-file`, EN `/en/<slugEn>`). Data `src/content/landing/*.json`, template `Landing.astro`, pembaca `src/data/landing.js`.
+- Data terstruktur Service, FAQPage, BreadcrumbList; kanonis, hreflang, sitemap (44 URL).
+- Koleksi CMS "Landing SEO" lewat `scripts/tambah-landing-cms.mjs` (jalankan sekali). Isi halaman masih contoh (dummy).
+- Footer 5 kolom (kolom "Layanan Populer" baru), jarak antarbaris lebih lebar.
+- Header: logo tidak lagi terjepit; hamburger di bawah 1360px.
 
 ### v1.4.0 - Tema baru, halaman detail, blog
 - Tema: latar krem hangat, header kaca (transparan di atas banner, putih saat digulir), font Lora + Poppins (disimpan di `public/fonts`), tombol pil, kartu bulat. Hamburger di bawah 1360px.

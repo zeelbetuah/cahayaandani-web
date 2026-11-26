@@ -1,0 +1,30 @@
+{
+  "slugEn": "car-rental-batam",
+  "area": "Batam",
+  "title": "Rental Mobil Batam",
+  "title_en": "Car Rental in Batam",
+  "h1": "Rental Mobil Batam dengan Driver Profesional",
+  "h1_en": "Car Rental in Batam with a Professional Driver",
+  "intro": "Layanan sewa mobil untuk perjalanan di Batam, bisnis maupun wisata. Hubungi kami untuk jadwal dan harga.",
+  "intro_en": "Car rental for trips in Batam, for business or leisure. Contact us for schedules and prices.",
+  "seoTitle": "Rental Mobil Batam | Dengan Driver, Layanan 24 Jam",
+  "seoTitle_en": "Car Rental Batam | With Driver, Open 24 Hours",
+  "seoDescription": "Rental mobil Batam dengan driver profesional untuk bisnis dan wisata. Hubungi Cahaya Andani lewat WhatsApp untuk ketersediaan dan harga.",
+  "seoDescription_en": "Batam car rental with a professional driver for business and leisure. Contact Cahaya Andani on WhatsApp for availability and prices.",
+  "body": "Cahaya Andani Rent Car & Travel juga melayani kebutuhan perjalanan di **Batam**. Hubungi kami lebih dulu untuk memastikan ketersediaan armada pada tanggal Anda.\n\n## Cocok untuk\n\n- Perjalanan bisnis dan kunjungan perusahaan.\n- Tamu dari Singapura dan Malaysia yang membutuhkan transportasi darat.\n- Rombongan keluarga dan wisata.\n\n## Cara memesan\n\nKirim tanggal, lokasi penjemputan, jumlah penumpang, dan tujuan lewat WhatsApp. Kami balas dengan pilihan mobil dan harga.",
+  "body_en": "Cahaya Andani Rent Car & Travel also serves travel needs in **Batam**. Please contact us first to confirm fleet availability for your dates.\n\n## Suitable for\n\n- Business trips and company visits.\n- Guests from Singapore and Malaysia who need ground transport.\n- Family and leisure groups.\n\n## How to book\n\nSend your dates, pickup location, number of passengers, and destination on WhatsApp. We reply with car options and prices.",
+  "faq": [
+    {
+      "q": "Apakah mobil di Batam selalu tersedia?",
+      "q_en": "Are cars always available in Batam?",
+      "a": "Ketersediaan bergantung tanggal. Hubungi kami lebih awal agar jadwal Anda aman.",
+      "a_en": "Availability depends on the date. Contact us early to secure your schedule."
+    }
+  ],
+  "waMessage": "Halo Cahaya Andani Rent Car & Travel, saya ingin menyewa mobil di Batam.",
+  "waMessage_en": "Hello Cahaya Andani Rent Car & Travel, I would like to rent a car in Batam.",
+  "showFleet": true,
+  "showTours": false,
+  "published": true,
+  "dummy": true
+}

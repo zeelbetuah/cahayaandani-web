@@ -1,0 +1,9 @@
+---
+import { landings } from '../data/landing.js';
+import View from '../views/Landing.astro';
+export function getStaticPaths() {
+  return landings.map((x) => ({ params: { landing: x.slug }, props: { page: x } }));
+}
+const { page } = Astro.props;
+---
+<View page={page} />
