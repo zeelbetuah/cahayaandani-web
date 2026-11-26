@@ -1,10 +1,17 @@
-// Peta situs untuk Google: semua halaman ID dan EN lengkap dengan padanan bahasanya.
-import { routes } from '../i18n/index.js';
+// Peta situs untuk Google: semua halaman ID dan EN (termasuk halaman detail), lengkap dengan padanan bahasanya.
+import { routes, detailPath } from '../i18n/index.js';
+import { fleet } from '../data/fleet.js';
+import { tours } from '../data/tours.js';
 
 export function GET({ site }) {
   const origin = (site ?? new URL('https://cahayaandanibintantravel.com')).origin;
   const abs = (p) => origin + p;
-  const urls = Object.values(routes).flatMap((r) =>
+  const pairs = [
+    ...Object.values(routes),
+    ...fleet.map((c) => ({ id: detailPath('id', 'fleet', c.slug), en: detailPath('en', 'fleet', c.slug) })),
+    ...tours.map((t) => ({ id: detailPath('id', 'tours', t.slug), en: detailPath('en', 'tours', t.slug) })),
+  ];
+  const urls = pairs.flatMap((r) =>
     ['id', 'en'].map(
       (lang) =>
         `  <url>\n    <loc>${abs(r[lang])}</loc>\n` +

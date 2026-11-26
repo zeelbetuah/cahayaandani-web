@@ -1,0 +1,166 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import TourCard from '../components/TourCard.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { tours } from '../data/tours.js';
+import { formatRupiah } from '../data/fleet.js';
+import { site, waLink } from '../data/site.js';
+import { getLang, ui, href, tr, trList, trText } from '../i18n/index.js';
+
+const { tour } = Astro.props;
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const d = u.detail;
+const name = tr(lang, tour, 'name');
+const summary = tr(lang, tour, 'summary');
+const itinerary = trList(lang, tour, 'itinerary');
+const includes = trList(lang, tour, 'includes');
+const excludes = trList(lang, tour, 'excludes');
+const others = tours.filter((t) => t.slug !== tour.slug).slice(0, 3);
+
+const title = tr(lang, tour, 'seoTitle') || d.tourTitle(name);
+const description = tr(lang, tour, 'seoDescription') || d.tourDesc(name, summary, tour.priceAdult ? formatRupiah(tour.priceAdult) : '');
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const abs = (p) => new URL(p, origin).href;
+const crumbs = [
+  { label: d.home, href: href(lang, 'home') },
+  { label: d.tours, href: href(lang, 'tours') },
+  { label: name },
+];
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: c.href ? abs(c.href) : abs(Astro.url.pathname) })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    name,
+    description,
+    ...(tour.image ? { image: abs(tour.image) } : {}),
+    provider: { '@type': 'TravelAgency', name: site.name, url: origin },
+    ...(itinerary.length ? { itinerary: { '@type': 'ItemList', itemListElement: itinerary.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s })) } } : {}),
+    ...(tour.priceAdult ? { offers: { '@type': 'Offer', price: tour.priceAdult, priceCurrency: 'IDR', availability: 'https://schema.org/InStock' } } : {}),
+  },
+];
+const message = u.tour.msg(name);
+---
+<Layout title={title} description={description} image={tour.image || '/og-image.png'} schema={schema}>
+  <PageHead title={name} subtitle={summary} eyebrow={trText(lang, tour.type)}>
+    <Breadcrumb slot="top" items={crumbs} />
+  </PageHead>
+
+  <section class="dbody">
+    <div class="container dgrid">
+      <div class="main">
+        <div class="photo">
+          {tour.image
+            ? <img src={tour.image} alt={name} fetchpriority="high" />
+            : <div class="placeholder" role="img" aria-label={u.common.photoNA(name)}><Icon name="tree-palm" size="5rem" /></div>}
+          {tour.dummy && <span class="badge-dummy">{u.common.sample}</span>}
+        </div>
+
+        <div class="card block">
+          <h2>{d.overview}</h2>
+          <dl class="specs">
+            <div><dt>{d.type}</dt><dd>{trText(lang, tour.type)}</dd></div>
+            <div><dt>{d.duration}</dt><dd>{tr(lang, tour, 'duration')}</dd></div>
+            {tour.minPax && <div><dt>{d.group}</dt><dd>{u.tour.minPax(tour.minPax)}</dd></div>}
+          </dl>
+          <p class="muted sum">{summary}</p>
+        </div>
+
+        {itinerary.length > 0 && (
+          <div class="card block">
+            <h2>{d.route}</h2>
+            <ol class="timeline">{itinerary.map((s) => <li>{s}</li>)}</ol>
+          </div>
+        )}
+
+        {(includes.length > 0 || excludes.length > 0) && (
+          <div class="card block two">
+            {includes.length > 0 && (
+              <div>
+                <h2>{d.included}</h2>
+                <ul class="list yes">{includes.map((i) => <li><Icon name="check" /> {i}</li>)}</ul>
+              </div>
+            )}
+            {excludes.length > 0 && (
+              <div>
+                <h2>{d.excluded}</h2>
+                <ul class="list no">{excludes.map((i) => <li><Icon name="x" /> {i}</li>)}</ul>
+              </div>
+            )}
+          </div>
+        )}
+
+        {tour.meetingPoint && (
+          <div class="card block">
+            <h2>{d.meeting}</h2>
+            <p class="muted"><Icon name="map-pin" /> {tr(lang, tour, 'meetingPoint')}</p>
+          </div>
+        )}
+      </div>
+
+      <aside class="side">
+        <div class="card price">
+          <h2>{d.pricing}</h2>
+          {tour.priceAdult && <p class="row"><span>{d.adult}</span><strong>{formatRupiah(tour.priceAdult)}<small>{d.perPerson}</small></strong></p>}
+          {tour.priceChild && <p class="row"><span>{d.child}</span><strong>{formatRupiah(tour.priceChild)}<small>{d.perPerson}</small></strong></p>}
+          {tour.priceNote && <p class="muted note">{tr(lang, tour, 'priceNote')}</p>}
+          <p class="muted note">{d.priceNote}</p>
+          <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {d.book}</a>
+          <a class="btn btn-ghost" href={href(lang, 'terms')}>{d.terms}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {others.length > 0 && (
+    <section class="alt">
+      <div class="container">
+        <SectionHead eyebrow={d.tours} title={d.otherTours} />
+        <div class="grid grid-3">{others.map((t) => <TourCard tour={t} />)}</div>
+        <p class="more"><a class="btn btn-accent" href={href(lang, 'tours')}>{d.allTours} <Icon name="arrow-right" /></a></p>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .dbody { padding-top: 48px; }
+  .dgrid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+  .main { display: grid; gap: 24px; }
+  .photo { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #ececf0; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--accent); background: linear-gradient(135deg, #f6e6e3, #e8c9c4); }
+  .badge-dummy { position: absolute; top: 16px; right: 16px; background: var(--warn); color: var(--ink-dark); font-size: .72rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+  .block h2 { font-size: 1.2rem; text-align: left; margin-bottom: 14px; }
+  .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px 24px; margin-bottom: 14px; }
+  .specs dt { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .specs dd { font-weight: 600; color: var(--ink); }
+  .timeline { list-style: none; padding: 0 !important; counter-reset: s; display: grid; gap: 0; color: var(--text) !important; }
+  .timeline li { position: relative; counter-increment: s; padding: 0 0 18px 46px; }
+  .timeline li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 600; font-size: .85rem; display: flex; align-items: center; justify-content: center; }
+  .timeline li:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 34px; bottom: 2px; border-left: 2px dashed rgba(179, 25, 30, .35); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .list { list-style: none; padding: 0 !important; display: grid; gap: 8px; color: var(--text) !important; }
+  .yes .icon { color: var(--green); }
+  .no .icon { color: var(--accent); }
+  .side { position: sticky; top: calc(var(--header-h) + 16px); }
+  .price { display: grid; gap: 12px; }
+  .price h2 { font-size: 1.2rem; text-align: left; margin: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+  .row strong { color: var(--accent); font-size: 1.1rem; white-space: nowrap; }
+  .row small { color: var(--muted); font-weight: 400; font-size: .78rem; }
+  .note { font-size: .8rem; }
+  .btn-ghost { border-color: var(--border); color: var(--ink); background: #fff; }
+  .alt { background: var(--surface-alt); }
+  .more { text-align: center; margin-top: 36px; }
+  @media (max-width: 900px) { .dgrid { grid-template-columns: 1fr; } .side { position: static; } }
+</style>

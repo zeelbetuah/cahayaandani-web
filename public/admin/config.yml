@@ -54,6 +54,10 @@ collections:
       - { label: Foto Mobil, name: image, widget: image, required: false }
       - { label: Tampil di Beranda, name: featured, widget: boolean, default: false }
       - { label: Tandai sebagai Data Contoh (label kuning), name: dummy, widget: boolean, default: false }
+      - { label: "Judul untuk Google (opsional, kosongkan agar otomatis)", name: seoTitle, widget: string, required: false }
+      - { label: "Judul untuk Google (EN)", name: seoTitle_en, widget: string, required: false }
+      - { label: "Deskripsi untuk Google (opsional, sekitar 150 karakter)", name: seoDescription, widget: text, required: false }
+      - { label: "Deskripsi untuk Google (EN)", name: seoDescription_en, widget: text, required: false }
       - { label: Urutan (angka kecil tampil lebih dulu), name: order, widget: number, value_type: int, default: 100 }
 
 # ---------------------------------------------------------------
@@ -97,6 +101,10 @@ collections:
       - { label: Foto Paket, name: image, widget: image, required: false }
       - { label: Tampil di Beranda, name: featured, widget: boolean, default: false }
       - { label: Tandai sebagai Data Contoh (label kuning), name: dummy, widget: boolean, default: false }
+      - { label: "Judul untuk Google (opsional, kosongkan agar otomatis)", name: seoTitle, widget: string, required: false }
+      - { label: "Judul untuk Google (EN)", name: seoTitle_en, widget: string, required: false }
+      - { label: "Deskripsi untuk Google (opsional, sekitar 150 karakter)", name: seoDescription, widget: text, required: false }
+      - { label: "Deskripsi untuk Google (EN)", name: seoDescription_en, widget: text, required: false }
       - { label: Urutan (angka kecil tampil lebih dulu), name: order, widget: number, value_type: int, default: 100 }
 
   # ---------------------------------------------------------------
@@ -182,3 +190,27 @@ collections:
               - { label: "Isi Testimoni (EN)", name: text_en, widget: text, required: false }
               - { label: Dari (contoh Wisatawan dari Singapura), name: by, widget: string }
               - { label: "Dari (EN)", name: by_en, widget: string, required: false }
+
+      - name: beranda
+        label: Tampilan Beranda (Foto)
+        file: src/content/beranda.json
+        format: json
+        fields:
+          - label: "Foto Latar Hero (berganti otomatis, disarankan 3 sampai 5 foto landscape 1920x1080)"
+            name: heroSlides
+            widget: list
+            required: false
+            fields:
+              - { label: Foto, name: image, widget: image }
+              - { label: "Nama Lokasi (tampil kecil di pojok kanan atas hero)", name: label, widget: string, required: false }
+              - { label: "Nama Lokasi (EN)", name: label_en, widget: string, required: false }
+          - label: 'Foto Kartu "Mengapa Memilih" (5 foto, urut sesuai kartu 1 sampai 5)'
+            name: whyPhotos
+            widget: list
+            required: false
+            field: { label: Foto, name: image, widget: image }
+          - label: 'Foto Lingkaran "Layanan Utama" (3 foto, urut: Sewa Mobil, Korporat, Paket Wisata)'
+            name: servicePhotos
+            widget: list
+            required: false
+            field: { label: Foto, name: image, widget: image }

@@ -140,6 +140,13 @@ Foto di beranda diatur di **Pengaturan & Halaman** > **Tampilan Beranda (Foto)**
 - **Foto Lingkaran "Layanan Utama":** 3 foto, urut: Sewa Mobil, Korporat, Paket Wisata.
 Menu ini baru ada setelah menjalankan `node scripts/tambah-beranda-cms.mjs` (sekali) dan push. Aman dijalankan ulang. Untuk membatalkan: `git checkout public/admin/config.yml`.
 
+### Halaman detail mobil dan paket tour
+Setiap mobil dan paket otomatis punya halaman sendiri, contoh `/armada/toyota-innova-reborn` dan `/en/tours/day-trip-bintan`. Alamatnya dibuat dari nama file data (`slug`). Jangan mengganti nama file data yang sudah tayang, karena alamat lama akan hilang.
+- Tombol **Lihat detail** di kartu dan judul kartu mengarah ke halaman ini.
+- Halaman detail memuat spesifikasi, fasilitas, harga, rute, apa yang termasuk, dan titik kumpul.
+- **Judul untuk Google** dan **Deskripsi untuk Google** (kolom opsional di tiap mobil dan paket): kosong berarti dibuat otomatis. Isi jika ingin kalimat sendiri, judul sekitar 60 karakter dan deskripsi sekitar 150 karakter.
+- Kolom ini dipasang dengan `node scripts/tambah-seo-cms.mjs` (sekali, aman diulang), lalu push.
+
 ### Mengganti nomor WhatsApp booking
 **Pengaturan & Halaman** > **Info Perusahaan & Kontak** > **Nomor WhatsApp Booking**. Format `628xxxxxxxxx`, tanpa `+`, spasi, atau `0` di depan. Semua tombol WhatsApp di situs ikut berubah.
 

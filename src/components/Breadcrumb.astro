@@ -1,0 +1,20 @@
+---
+// Jejak halaman: Beranda > Armada > Nama mobil
+const { items } = Astro.props; // [{ label, href? }]
+---
+<nav class="crumb" aria-label="Breadcrumb">
+  <ol>
+    {items.map((it, i) => (
+      <li>
+        {it.href && i < items.length - 1 ? <a href={it.href}>{it.label}</a> : <span aria-current="page">{it.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .crumb { margin-bottom: 18px; font-size: .8rem; }
+  .crumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; color: var(--muted-on-dark); }
+  .crumb li:not(:last-child)::after { content: '›'; margin-left: 6px; color: var(--muted-on-dark); }
+  .crumb a:hover { color: #fff; text-decoration: underline; }
+  .crumb [aria-current] { color: #fff; font-weight: 500; }
+</style>

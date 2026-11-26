@@ -35,23 +35,30 @@ const usedTypes = tourTypes.filter((x) => tours.some((y) => y.type === x));
   </section>
 
   <script>
-    const chips = document.querySelectorAll('.chip');
-    const cards = document.querySelectorAll('.tour');
-    const empty = document.getElementById('empty');
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chips.forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        const f = chip.dataset.filter;
-        let shown = 0;
-        cards.forEach((card) => {
-          const ok = f === 'all' || card.dataset.type === f;
-          card.hidden = !ok;
-          if (ok) shown++;
+    const initTourFilter = () => {
+      const grid = document.getElementById('tour-grid');
+      if (!grid || grid.dataset.bound) return;
+      grid.dataset.bound = '1';
+      const chips = document.querySelectorAll('.filters .chip');
+      const cards = grid.querySelectorAll('.tour');
+      const empty = document.getElementById('empty');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          const f = chip.dataset.filter;
+          let shown = 0;
+          cards.forEach((card) => {
+            const ok = f === 'all' || card.dataset.type === f;
+            card.hidden = !ok;
+            if (ok) shown++;
+          });
+          if (empty) empty.hidden = shown > 0;
         });
-        empty.hidden = shown > 0;
       });
-    });
+    };
+    document.addEventListener('astro:page-load', initTourFilter);
+    initTourFilter();
   </script>
 </Layout>
 

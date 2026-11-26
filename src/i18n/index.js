@@ -28,15 +28,36 @@ export const href = (lang, key, hash = '') => routes[key][lang] + hash;
 
 const norm = (p) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
 
-// Halaman padanan di bahasa lain, atau null jika tidak dikenal.
-export const pageKey = (url) => {
+// Halaman detail: /armada/nama-mobil dan /paket-tour/nama-paket (EN: /en/fleet/..., /en/tours/...)
+export const detailRoutes = {
+  fleet: { id: '/armada/', en: '/en/fleet/' },
+  tours: { id: '/paket-tour/', en: '/en/tours/' },
+};
+export const detailPath = (lang, key, slug) => detailRoutes[key][lang] + slug;
+
+const detailMatch = (url) => {
   const p = norm(url.pathname);
-  return Object.keys(routes).find((k) => norm(routes[k].id) === p || norm(routes[k].en) === p) ?? null;
+  for (const [key, r] of Object.entries(detailRoutes)) {
+    for (const lang of ['id', 'en']) {
+      if (p.startsWith(r[lang]) && p.length > r[lang].length) return { key, slug: p.slice(r[lang].length) };
+    }
+  }
+  return null;
 };
 
+// Kunci halaman. Halaman detail mengikuti induknya (fleet atau tours), agar menu tetap menyala.
+export const pageKey = (url) => {
+  const p = norm(url.pathname);
+  return Object.keys(routes).find((k) => norm(routes[k].id) === p || norm(routes[k].en) === p) ?? detailMatch(url)?.key ?? null;
+};
+
+// Alamat halaman yang sama di kedua bahasa, atau null jika tidak dikenal.
 export const altPaths = (url) => {
-  const key = pageKey(url);
-  return key ? routes[key] : null;
+  const p = norm(url.pathname);
+  const key = Object.keys(routes).find((k) => norm(routes[k].id) === p || norm(routes[k].en) === p);
+  if (key) return routes[key];
+  const d = detailMatch(url);
+  return d ? { id: detailPath('id', d.key, d.slug), en: detailPath('en', d.key, d.slug) } : null;
 };
 
 const clean = (v) => (typeof v === 'string' && v.trim() ? v : null);

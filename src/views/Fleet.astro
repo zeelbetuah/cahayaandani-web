@@ -34,23 +34,30 @@ const c = ui[lang].common;
   </section>
 
   <script>
-    const chips = document.querySelectorAll('.chip');
-    const cars = document.querySelectorAll('.car');
-    const empty = document.getElementById('empty');
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        chips.forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        const f = chip.dataset.filter;
-        let shown = 0;
-        cars.forEach((car) => {
-          const ok = f === 'all' || car.dataset.category === f;
-          car.hidden = !ok;
-          if (ok) shown++;
+    const initFleetFilter = () => {
+      const grid = document.getElementById('fleet-grid');
+      if (!grid || grid.dataset.bound) return;
+      grid.dataset.bound = '1';
+      const chips = document.querySelectorAll('.filters .chip');
+      const cars = grid.querySelectorAll('.car');
+      const empty = document.getElementById('empty');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          const f = chip.dataset.filter;
+          let shown = 0;
+          cars.forEach((car) => {
+            const ok = f === 'all' || car.dataset.category === f;
+            car.hidden = !ok;
+            if (ok) shown++;
+          });
+          if (empty) empty.hidden = shown > 0;
         });
-        empty.hidden = shown > 0;
       });
-    });
+    };
+    document.addEventListener('astro:page-load', initFleetFilter);
+    initFleetFilter();
   </script>
 </Layout>
 

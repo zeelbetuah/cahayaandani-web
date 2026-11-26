@@ -1,0 +1,9 @@
+---
+import { tours } from '../../data/tours.js';
+import View from '../../views/TourDetail.astro';
+export function getStaticPaths() {
+  return tours.map((x) => ({ params: { slug: x.slug }, props: { tour: x } }));
+}
+const { tour } = Astro.props;
+---
+<View tour={tour} />

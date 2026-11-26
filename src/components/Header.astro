@@ -12,14 +12,14 @@ const current = pageKey(Astro.url);
 // Menu aktif: halaman yang sedang dibuka (menu berisi #anchor tidak pernah aktif)
 const isActive = (n) => !n.hash && n.key === current;
 ---
-<div class="topbar">
+<div class="topbar" transition:name="site-topbar" transition:animate="none">
   <div class="container topbar-in">
     <span><Icon name="phone" /> {site.phones.join(' | ')}</span>
     <span><Icon name="clock" /> {tr(lang, site, 'hours')}</span>
     <span><Icon name="map-pin" /> {trList(lang, site, 'areas').join(' | ')}</span>
   </div>
 </div>
-<header class="header" id="site-header">
+<header class="header" id="site-header" transition:name="site-header" transition:animate="none">
   <div class="container wide header-in">
     <a href={href(lang, 'home')} class="brand" aria-label={site.name}>
       <img class="logo-light" src="/logo-white.png" alt={site.name} width="158" height="56" />
@@ -46,19 +46,33 @@ const isActive = (n) => !n.hash && n.key === current;
   </div>
 </header>
 <script>
-  const header = document.getElementById('site-header');
-  const burger = header.querySelector('.burger');
+  const getHeader = () => document.getElementById('site-header');
+  const syncScroll = () => getHeader()?.classList.toggle('scrolled', window.scrollY > 24);
   const setOpen = (open) => {
+    const header = getHeader();
+    if (!header) return;
     header.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', String(open));
+    header.querySelector('.burger')?.setAttribute('aria-expanded', String(open));
   };
-  burger.addEventListener('click', () => setOpen(!header.classList.contains('open')));
-  header.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+  window.addEventListener('scroll', syncScroll, { passive: true });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-  // Header transparan di atas banner, menjadi gelap saat halaman digulir
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('astro:after-swap', () => {
+    setOpen(false);
+    syncScroll();
+  });
+
+  const bindHeader = () => {
+    const header = getHeader();
+    if (!header || header.dataset.bound) return;
+    header.dataset.bound = '1';
+    header.querySelector('.burger')?.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+    header.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    syncScroll();
+  };
+
+  document.addEventListener('astro:page-load', bindHeader);
+  bindHeader();
 </script>
 <style>
   .topbar { background: var(--ink-dark); color: var(--on-dark); font-size: .78rem; padding: 6px 0; }

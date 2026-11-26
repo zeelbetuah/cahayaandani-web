@@ -1,0 +1,9 @@
+---
+import { fleet } from '../../data/fleet.js';
+import View from '../../views/CarDetail.astro';
+export function getStaticPaths() {
+  return fleet.map((x) => ({ params: { slug: x.slug }, props: { car: x } }));
+}
+const { car } = Astro.props;
+---
+<View car={car} />

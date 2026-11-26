@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import CarCard from '../components/CarCard.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { fleet, formatRupiah } from '../data/fleet.js';
+import { site, waLink } from '../data/site.js';
+import { getLang, ui, href, tr, trList, trText } from '../i18n/index.js';
+
+const { car } = Astro.props;
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const d = u.detail;
+const name = tr(lang, car, 'name');
+const suitable = tr(lang, car, 'suitable');
+const features = trList(lang, car, 'features');
+const lowest = Math.min(...[car.priceSelf, car.priceDriver].filter(Boolean));
+const lowestText = Number.isFinite(lowest) ? formatRupiah(lowest) : '';
+const others = fleet.filter((c) => c.slug !== car.slug).slice(0, 3);
+
+const title = tr(lang, car, 'seoTitle') || d.carTitle(name);
+const description = tr(lang, car, 'seoDescription') || d.carDesc(name, suitable, lowestText);
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const abs = (p) => new URL(p, origin).href;
+const crumbs = [
+  { label: d.home, href: href(lang, 'home') },
+  { label: d.fleet, href: href(lang, 'fleet') },
+  { label: name },
+];
+const offers = [
+  car.priceSelf && { '@type': 'Offer', name: lang === 'en' ? 'Self-drive per day' : 'Lepas kunci per hari', price: car.priceSelf, priceCurrency: 'IDR', availability: 'https://schema.org/InStock' },
+  car.priceDriver && { '@type': 'Offer', name: lang === 'en' ? 'With driver per day' : 'Dengan driver per hari', price: car.priceDriver, priceCurrency: 'IDR', availability: 'https://schema.org/InStock' },
+].filter(Boolean);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: c.href ? abs(c.href) : abs(Astro.url.pathname) })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name,
+    description,
+    category: trText('en', car.category),
+    ...(car.image ? { image: abs(car.image) } : {}),
+    brand: { '@type': 'Brand', name: site.name },
+    ...(offers.length ? { offers } : {}),
+  },
+];
+const message = u.car.msg(name);
+---
+<Layout title={title} description={description} image={car.image || '/og-image.png'} schema={schema}>
+  <PageHead title={name} subtitle={suitable} eyebrow={trText(lang, car.category)}>
+    <Breadcrumb slot="top" items={crumbs} />
+  </PageHead>
+
+  <section class="dbody">
+    <div class="container dgrid">
+      <div class="main">
+        <div class="photo">
+          {car.image
+            ? <img src={car.image} alt={name} fetchpriority="high" />
+            : <div class="placeholder" role="img" aria-label={u.common.photoNA(name)}><Icon name="car" size="5rem" /></div>}
+          {car.dummy && <span class="badge-dummy">{u.common.sample}</span>}
+        </div>
+
+        <div class="card block">
+          <h2>{d.specs}</h2>
+          <dl class="specs">
+            <div><dt>{d.category}</dt><dd>{trText(lang, car.category)}</dd></div>
+            <div><dt>{d.capacity}</dt><dd>{car.seats} {d.seatUnit}</dd></div>
+            <div><dt>{d.transmission}</dt><dd>{trText(lang, car.transmission)}</dd></div>
+            <div><dt>{d.suitable}</dt><dd>{suitable}</dd></div>
+          </dl>
+        </div>
+
+        {features.length > 0 && (
+          <div class="card block">
+            <h2>{d.features}</h2>
+            <ul class="feat">{features.map((f) => <li><Icon name="check" /> {f}</li>)}</ul>
+          </div>
+        )}
+      </div>
+
+      <aside class="side">
+        <div class="card price">
+          <h2>{d.pricing}</h2>
+          {car.priceSelf && <p class="row"><span>{u.car.self}</span><strong>{formatRupiah(car.priceSelf)}<small>{u.common.perDay}</small></strong></p>}
+          {car.priceDriver && <p class="row"><span>{u.car.driver}</span><strong>{formatRupiah(car.priceDriver)}<small>{u.common.perDay}</small></strong></p>}
+          {car.priceNote && <p class="muted note">{tr(lang, car, 'priceNote')}</p>}
+          <p class="muted note">{d.priceNote}</p>
+          <a class="btn btn-wa" href={waLink(message)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {d.book}</a>
+          <a class="btn btn-ghost" href={href(lang, 'terms')}>{d.terms}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {others.length > 0 && (
+    <section class="alt">
+      <div class="container">
+        <SectionHead eyebrow={d.fleet} title={d.otherCars} />
+        <div class="grid grid-3">{others.map((c) => <CarCard car={c} />)}</div>
+        <p class="more"><a class="btn btn-accent" href={href(lang, 'fleet')}>{d.allFleet} <Icon name="arrow-right" /></a></p>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .dbody { padding-top: 48px; }
+  .dgrid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+  .main { display: grid; gap: 24px; }
+  .photo { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #ececf0; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--accent); background: linear-gradient(135deg, #f1e7d8, #e4d3bc); }
+  .badge-dummy { position: absolute; top: 16px; right: 16px; background: var(--warn); color: var(--ink-dark); font-size: .72rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+  .block h2 { font-size: 1.2rem; text-align: left; margin-bottom: 14px; }
+  .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; }
+  .specs dt { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .specs dd { font-weight: 600; color: var(--ink); }
+  .feat { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 20px; color: var(--text) !important; }
+  .feat .icon { color: var(--green); }
+  .side { position: sticky; top: calc(var(--header-h) + 16px); }
+  .price { display: grid; gap: 12px; }
+  .price h2 { font-size: 1.2rem; text-align: left; margin: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+  .row strong { color: var(--accent); font-size: 1.1rem; white-space: nowrap; }
+  .row small { color: var(--muted); font-weight: 400; font-size: .78rem; }
+  .note { font-size: .8rem; }
+  .btn-ghost { border-color: var(--border); color: var(--ink); background: #fff; }
+  .alt { background: var(--surface-alt); }
+  .more { text-align: center; margin-top: 36px; }
+  @media (max-width: 900px) { .dgrid { grid-template-columns: 1fr; } .side { position: static; } }
+</style>

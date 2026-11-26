@@ -146,7 +146,6 @@ Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu ker
 - Ganti semua emoji dengan ikon Lucide (komponen `Icon.astro`, folder `src/icons/`); ikon merek dari Simple Icons.
 - Perbaiki form booking beranda (kolom pilihan saling menempel).
 
-
 ### Sesi 4 - CMS
 - Tambah panel /admin (Sveltia CMS, versi 0.258.1 dikunci), login memakai token GitHub.
 - Pindah data armada, kontak, FAQ, syarat, testimoni ke `src/content/*.json`.
@@ -165,3 +164,14 @@ Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu ker
 ### Sesi 1 - Kerangka
 - Kerangka Astro, beranda, header, footer, tombol WA melayang, form booking ke WhatsApp.
 - Astro dinaikkan ke versi 7 (0 celah keamanan pada `npm audit`).
+
+---
+# Catatan Perubahan Antigravity
+| Nama File | Deskripsi Perubahan / Perbaikan |
+| --- | --- |
+| src/layouts/Layout.astro | Mengaktifkan `<ClientRouter />` dari `astro:transitions` agar perpindahan halaman lewat menu tidak melakukan full-page reload (menghilangkan kedipan putih), serta menambahkan `transition:animate="none"` pada `<html>` untuk mencegah efek bayangan (ghosting) antar halaman. |
+| src/components/Header.astro | Menambahkan `transition:name` dan `transition:animate="none"` pada `.topbar` dan `#site-header` agar header tetap stabil saat berpindah halaman; memperbarui skrip agar listener `scroll` dan `Escape` tidak terduplikasi serta status menu mobile dan `.scrolled` disinkronkan pada `astro:after-swap` dan `astro:page-load`. |
+| src/views/Home.astro | Menggabungkan inisialisasi form booking WhatsApp (lewat `data-wa` dan `data-msg`) dan slider hero ke dalam event `astro:page-load`, serta membersihkan `heroTimer` (`clearInterval`) pada `astro:before-swap` agar tetap berjalan normal saat kembali ke Beranda. |
+| src/views/Fleet.astro | Membungkus inisialisasi filter kategori armada (`.filters .chip`) dalam `astro:page-load` dengan penjagaan `dataset.bound` agar tombol filter tetap aktif setelah navigasi klien. |
+| src/views/Tours.astro | Membungkus inisialisasi filter jenis paket tour (`.filters .chip`) dalam `astro:page-load` dengan penjagaan `dataset.bound` agar tombol filter tetap aktif setelah navigasi klien. |
+| src/styles/global.css | Menambahkan `scrollbar-gutter: stable;` pada `html` untuk mencegah pergeseran lebar halaman akibat scrollbar, serta `[hidden] { display: none !important; }` agar kartu `.car` dan `.tour` (`display: flex`) benar-benar tersembunyi saat difilter. |

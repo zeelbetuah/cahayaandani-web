@@ -47,7 +47,7 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
         <a class="btn btn-outline" href="#armada">{h.ctaFleet}</a>
       </div>
 
-      <form id="booking" class="booking">
+      <form id="booking" class="booking" data-wa={site.whatsapp} data-msg={JSON.stringify(h.bookMsg)}>
         <label>{h.fPickup}
           <select name="lokasi">{u.pickupLocations.map((l) => <option>{l}</option>)}</select>
         </label>
@@ -154,41 +154,58 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
     </div>
   </section>
 
-  <script define:vars={{ wa: site.whatsapp, m: h.bookMsg }}>
-    document.getElementById('booking').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const f = new FormData(e.target);
-      const msg =
-        m.hello + '\n' +
-        m.pickup + f.get('lokasi') + '\n' +
-        m.service + f.get('layanan') + '\n' +
-        m.date + f.get('mulai') + m.to + f.get('selesai') + '\n' +
-        m.ask;
-      window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank');
-    });
-  </script>
-
   <script>
-    // Latar hero berganti otomatis (berhenti jika pengunjung memilih "kurangi gerakan")
-    const slides = document.querySelectorAll('.slide');
-    const dots = document.querySelectorAll('.dot');
-    const label = document.getElementById('pager-label');
-    if (slides.length > 1) {
-      let cur = 0, timer;
-      const show = (n) => {
-        cur = (n + slides.length) % slides.length;
-        slides.forEach((s, i) => s.classList.toggle('on', i === cur));
-        dots.forEach((d, i) => d.classList.toggle('on', i === cur));
-        if (label) label.textContent = dots[cur]?.dataset.label ?? '';
-      };
-      const start = () => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        clearInterval(timer);
-        timer = setInterval(() => show(cur + 1), 6000);
-      };
-      dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.i)); start(); }));
-      start();
-    }
+    let heroTimer;
+
+    const initHome = () => {
+      const booking = document.getElementById('booking');
+      if (booking && !booking.dataset.bound) {
+        booking.dataset.bound = '1';
+        booking.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const f = new FormData(booking);
+          const wa = booking.dataset.wa;
+          const m = JSON.parse(booking.dataset.msg || '{}');
+          const msg =
+            m.hello + '\n' +
+            m.pickup + f.get('lokasi') + '\n' +
+            m.service + f.get('layanan') + '\n' +
+            m.date + f.get('mulai') + m.to + f.get('selesai') + '\n' +
+            m.ask;
+          window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank');
+        });
+      }
+
+      // Latar hero berganti otomatis (berhenti jika pengunjung memilih "kurangi gerakan")
+      clearInterval(heroTimer);
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.dot');
+      const label = document.getElementById('pager-label');
+      if (slides.length > 1) {
+        let cur = 0;
+        const show = (n) => {
+          cur = (n + slides.length) % slides.length;
+          slides.forEach((s, i) => s.classList.toggle('on', i === cur));
+          dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+          if (label) label.textContent = dots[cur]?.dataset.label ?? '';
+        };
+        const start = () => {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          clearInterval(heroTimer);
+          heroTimer = setInterval(() => show(cur + 1), 6000);
+        };
+        dots.forEach((d) => {
+          if (d.dataset.bound) return;
+          d.dataset.bound = '1';
+          d.addEventListener('click', () => { show(Number(d.dataset.i)); start(); });
+        });
+        start();
+      }
+    };
+
+    document.addEventListener('astro:before-swap', () => clearInterval(heroTimer));
+    document.addEventListener('astro:page-load', initHome);
+    initHome();
   </script>
 </Layout>
 

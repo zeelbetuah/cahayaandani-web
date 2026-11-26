@@ -9,9 +9,11 @@ const label = eyebrow || ui[lang].eyebrows?.[key] || '';
 ---
 <section class="page-head on-dark">
   <div class="container">
+    <slot name="top" />
     {label && <span class="eyebrow">{label}</span>}
     <h1>{title}</h1>
     {subtitle && <p>{subtitle}</p>}
+    <slot />
   </div>
 </section>
 <style>
