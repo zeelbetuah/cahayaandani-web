@@ -3,7 +3,7 @@
 Website rental mobil & travel CV Berkah Cahaya Andani (Tanjungpinang, Bintan, Batam).
 Booking lewat WhatsApp. Dibangun dengan Astro (situs statis), diedit lewat Sveltia CMS, tayang di Cloudflare Pages.
 
-Versi saat ini: **v1.3.0**
+Versi saat ini: **v1.4.0**
 Situs online: https://cahayaandanibintantravel.com
 
 ## Status
@@ -20,6 +20,7 @@ Situs online: https://cahayaandanibintantravel.com
 | 5 | Bahasa Inggris (ID/EN), menu hamburger | Selesai |
 | 6 | SEO dasar (sitemap, robots, og, data bisnis lokal) | Selesai |
 | 7 | Domain cahayaandanibintantravel.com | Selesai |
+| 7a-7d | Tema baru (krem, kaca, Lora+Poppins), kartu foto beranda, halaman detail armada/tour, blog | Selesai |
 | 8 | Panduan admin final + README final | Berikutnya |
 
 Dokumen lain: `PLAN.md` (rencana), `SETUP.md` (menjalankan lokal), `CLOUDFLARE.md` (hosting), `ADMIN-GUIDE.md` (pakai /admin), `SEO-GUIDE.md` (Google Search Console dan Business Profile).
@@ -51,8 +52,10 @@ src/pages/sitemap.xml.js  peta situs ID+EN otomatis
 src/pages/           halaman Indonesia (index, armada, paket-tour, ...) dan en/ (fleet, tours, about, ...); hanya pembungkus tipis
 src/views/           isi tiap halaman (dipakai ID dan EN)
 src/i18n/            index.js (fungsi bahasa), ui.js (teks tetap ID/EN), en-draft.js (draf terjemahan data)
-scripts/             tambah-kolom-en.mjs (menambah kolom EN ke config CMS)
-src/components/      Header, Footer, WhatsAppButton, CarCard, TourCard, ReviewsWidget, Icon, PageHead
+scripts/             tambah-kolom-en.mjs, tambah-beranda-cms.mjs, tambah-seo-cms.mjs, tambah-blog-cms.mjs (jalankan sekali, menambah ke config CMS)
+src/content/blog/      satu file = satu artikel (Markdown di dalam JSON)
+src/content/beranda.json  foto hero, kartu keunggulan, layanan
+src/components/      BlogCard, BlogHighlights, Header, Footer, WhatsAppButton, CarCard, TourCard, ReviewsWidget, Icon, PageHead
 src/layouts/Layout.astro
 src/styles/global.css
 ```
@@ -94,6 +97,7 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | v1.1.0 | Widget Google Review Elfsight, domain cahayaandanibintantravel.com |
 | v1.2.0 | Bahasa Inggris (/en/), tombol ID/EN, menu hamburger, kolom EN di CMS |
 | v1.3.0 | SEO: sitemap, robots, kanonis, og/Twitter, data bisnis lokal, SEO-GUIDE |
+| v1.4.0 | Tema baru, halaman detail armada/tour, blog (CMS + beranda), perbaikan flicker (ClientRouter) |
 
 ## Jam kerja (perkiraan dari waktu pesan)
 
@@ -109,11 +113,23 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | 20 Nov siang | Sesi 5: bahasa Inggris, kolom EN CMS | 10 menit |
 | 21 Nov pagi | Menu lebih lebar + hamburger, update | 5 menit |
 | 21 Nov siang | Sesi 6: SEO, gambar og, update | 10 menit |
-| **Total** | | **sekitar 3 jam 48 menit** |
+| 22-25 Nov | Diskusi SEO, konsep desain, Sesi 7a-7c (tema, detail, perkiraan) | sekitar 1 jam 50 menit |
+| 26 Nov | Sesi 7d blog, sinkron perbaikan flicker, perbaikan logo, update | sekitar 40 menit |
+| **Total** | | **sekitar 6 jam 20 menit** |
 
 Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
 
 ## Change log
+
+### v1.4.0 - Tema baru, halaman detail, blog
+- Tema: latar krem hangat, header kaca (transparan di atas banner, putih saat digulir), font Lora + Poppins (disimpan di `public/fonts`), tombol pil, kartu bulat. Hamburger di bawah 1360px.
+- Beranda: slider hero (foto dari `beranda.json`), kartu keunggulan bernomor, layanan 3 lingkaran, bagian blog (bento) bila ada artikel.
+- Halaman detail: `/armada/<nama>`, `/paket-tour/<nama>` (EN: `/en/fleet/...`, `/en/tours/...`) dengan data terstruktur Product/TouristTrip dan BreadcrumbList. Kolom SEO judul/deskripsi di CMS (`tambah-seo-cms.mjs`).
+- Blog: `/blog`, `/blog/<judul>`, EN `/en/blog`; isi Markdown (paket `marked`); koleksi CMS lewat `tambah-blog-cms.mjs`; data BlogPosting; masuk sitemap (28 URL lebih banyak). 3 artikel contoh (dummy).
+- Perbaikan flicker (oleh pemilik): `ClientRouter`, header stabil, skrip memakai `astro:page-load`, `scrollbar-gutter`, `[hidden]`. Rinci di `claude/catatan-flicker.md`.
+- Perbaikan logo terjepit: logo tidak menyusut, kolom header minimal selebar isi.
+- Astro dinaikkan ke 7.4.13 (`npm audit` 0 celah).
+- Skrip sekali jalan: `tambah-beranda-cms.mjs`, `tambah-seo-cms.mjs`, `tambah-blog-cms.mjs`.
 
 ### v1.3.0 - SEO
 - `sitemap.xml` otomatis (7 halaman x 2 bahasa, lengkap dengan hreflang) dan `robots.txt` (menutup /admin).
@@ -146,6 +162,7 @@ Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu ker
 - Ganti semua emoji dengan ikon Lucide (komponen `Icon.astro`, folder `src/icons/`); ikon merek dari Simple Icons.
 - Perbaiki form booking beranda (kolom pilihan saling menempel).
 
+
 ### Sesi 4 - CMS
 - Tambah panel /admin (Sveltia CMS, versi 0.258.1 dikunci), login memakai token GitHub.
 - Pindah data armada, kontak, FAQ, syarat, testimoni ke `src/content/*.json`.
@@ -164,14 +181,3 @@ Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu ker
 ### Sesi 1 - Kerangka
 - Kerangka Astro, beranda, header, footer, tombol WA melayang, form booking ke WhatsApp.
 - Astro dinaikkan ke versi 7 (0 celah keamanan pada `npm audit`).
-
----
-# Catatan Perubahan Antigravity
-| Nama File | Deskripsi Perubahan / Perbaikan |
-| --- | --- |
-| src/layouts/Layout.astro | Mengaktifkan `<ClientRouter />` dari `astro:transitions` agar perpindahan halaman lewat menu tidak melakukan full-page reload (menghilangkan kedipan putih), serta menambahkan `transition:animate="none"` pada `<html>` untuk mencegah efek bayangan (ghosting) antar halaman. |
-| src/components/Header.astro | Menambahkan `transition:name` dan `transition:animate="none"` pada `.topbar` dan `#site-header` agar header tetap stabil saat berpindah halaman; memperbarui skrip agar listener `scroll` dan `Escape` tidak terduplikasi serta status menu mobile dan `.scrolled` disinkronkan pada `astro:after-swap` dan `astro:page-load`. |
-| src/views/Home.astro | Menggabungkan inisialisasi form booking WhatsApp (lewat `data-wa` dan `data-msg`) dan slider hero ke dalam event `astro:page-load`, serta membersihkan `heroTimer` (`clearInterval`) pada `astro:before-swap` agar tetap berjalan normal saat kembali ke Beranda. |
-| src/views/Fleet.astro | Membungkus inisialisasi filter kategori armada (`.filters .chip`) dalam `astro:page-load` dengan penjagaan `dataset.bound` agar tombol filter tetap aktif setelah navigasi klien. |
-| src/views/Tours.astro | Membungkus inisialisasi filter jenis paket tour (`.filters .chip`) dalam `astro:page-load` dengan penjagaan `dataset.bound` agar tombol filter tetap aktif setelah navigasi klien. |
-| src/styles/global.css | Menambahkan `scrollbar-gutter: stable;` pada `html` untuk mencegah pergeseran lebar halaman akibat scrollbar, serta `[hidden] { display: none !important; }` agar kartu `.car` dan `.tour` (`display: flex`) benar-benar tersembunyi saat difilter. |

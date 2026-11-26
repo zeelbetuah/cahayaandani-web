@@ -22,6 +22,7 @@ export const routes = {
   contact: { id: '/kontak', en: '/en/contact' },
   faq: { id: '/faq', en: '/en/faq' },
   terms: { id: '/syarat-sewa', en: '/en/terms' },
+  blog: { id: '/blog', en: '/en/blog' },
 };
 
 export const href = (lang, key, hash = '') => routes[key][lang] + hash;
@@ -32,6 +33,7 @@ const norm = (p) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
 export const detailRoutes = {
   fleet: { id: '/armada/', en: '/en/fleet/' },
   tours: { id: '/paket-tour/', en: '/en/tours/' },
+  blog: { id: '/blog/', en: '/en/blog/' },
 };
 export const detailPath = (lang, key, slug) => detailRoutes[key][lang] + slug;
 

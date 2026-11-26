@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { posts } from '../data/blog.js';
+import { getLang, ui } from '../i18n/index.js';
+
+const lang = getLang(Astro.url);
+const b = ui[lang].blog;
+---
+<Layout title={b.title} description={b.description}>
+  <PageHead title={b.h1} subtitle={b.sub} eyebrow={ui[lang].eyebrows.blog} />
+  <section>
+    <div class="container">
+      {posts.length > 0
+        ? <div class="grid grid-3">{posts.map((p) => <BlogCard post={p} />)}</div>
+        : <p class="muted empty">{b.empty}</p>}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .empty { text-align: center; }
+</style>

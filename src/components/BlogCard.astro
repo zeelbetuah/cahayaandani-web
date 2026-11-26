@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import { formatDate, readMinutes } from '../data/blog.js';
+import { getLang, ui, href, tr, detailPath } from '../i18n/index.js';
+
+const { post } = Astro.props;
+const lang = getLang(Astro.url);
+const b = ui[lang].blog;
+const url = detailPath(lang, 'blog', post.slug);
+const title = tr(lang, post, 'title');
+---
+<article class="card bcard">
+  <a class="cover" href={url} tabindex="-1" aria-hidden="true">
+    {post.cover
+      ? <img src={post.cover} alt="" loading="lazy" />
+      : <div class="ph"><Icon name="map-pin" size="3rem" /></div>}
+  </a>
+  <div class="body">
+    <p class="meta">{tr(lang, post, 'category')} · {formatDate(lang, post.date)}</p>
+    <h3><a href={url}>{title}</a></h3>
+    <p class="ex">{tr(lang, post, 'excerpt')}</p>
+    <a class="more" href={url}>{b.read} <Icon name="arrow-right" /></a>
+  </div>
+</article>
+
+<style>
+  .bcard { padding: 0; overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+  .cover { display: block; aspect-ratio: 16 / 10; background: #ececf0; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--accent); background: linear-gradient(135deg, #f1e7d8, #e4d3bc); }
+  .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .meta { font-size: .76rem; letter-spacing: .04em; color: var(--muted); }
+  h3 { font-size: 1.15rem; line-height: 1.35; margin: 0; text-align: left; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  h3 a:hover { color: var(--accent); }
+  .ex { color: var(--muted); font-size: .92rem; }
+  .more { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: .88rem; color: var(--accent); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+</style>

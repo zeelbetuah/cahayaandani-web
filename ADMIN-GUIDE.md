@@ -161,3 +161,26 @@ Setiap mobil dan paket otomatis punya halaman sendiri, contoh `/armada/toyota-in
 | "Not Found" setelah masuk | Akun belum menjadi collaborator, atau undangan belum diterima (Bagian 2). |
 | Perubahan belum tampil | Tunggu 2 menit lalu muat ulang (Ctrl+F5). Cek tab **Deployments** di Cloudflare. |
 | Situs error setelah mengedit | Cloudflare menyimpan versi lama. Kirim tangkapan layar ke saya. |
+
+---
+
+## Blog (Artikel)
+
+Menu **Blog (Artikel)** di /admin dipakai untuk menulis artikel tips dan wisata. Artikel tampil di halaman **/blog**, **/en/blog**, dan 4 artikel terbaru muncul di Beranda.
+
+**Menambah artikel:** Blog (Artikel) > **Artikel Baru** > isi kolom > **Publish**.
+
+| Kolom | Keterangan |
+|---|---|
+| Judul, Ringkasan, Isi artikel | Wajib (bahasa Indonesia) |
+| Versi English | Opsional. Jika kosong, artikel EN memakai teks Indonesia |
+| Tanggal terbit | Format tahun-bulan-tanggal. Artikel terbaru tampil paling atas |
+| Foto sampul | Opsional. Disarankan lanskap (16:9), ukuran di bawah 300 KB |
+| Tampilkan di website | Hilangkan centang untuk menyembunyikan (draf) |
+| Contoh/dummy | Hilangkan centang pada artikel asli |
+
+**Menulis isi artikel:** gunakan tombol di editor untuk judul bagian (H2), daftar, dan tebal. Cukup 300 sampai 800 kata.
+
+**Menghapus artikel contoh:** buka artikel > hapus (Delete entry), atau hilangkan centang "Tampilkan di website".
+
+**Sekali saja:** jalankan `node scripts/tambah-blog-cms.mjs` agar menu Blog muncul di /admin.

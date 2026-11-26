@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import BlogCard from '../components/BlogCard.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { posts, renderBody, formatDate, readMinutes } from '../data/blog.js';
+import { site, waLink, waMsg } from '../data/site.js';
+import { getLang, ui, href, tr, detailPath } from '../i18n/index.js';
+
+const { post } = Astro.props;
+const lang = getLang(Astro.url);
+const b = ui[lang].blog;
+const title = tr(lang, post, 'title');
+const excerpt = tr(lang, post, 'excerpt');
+const html = renderBody(lang, post);
+const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const abs = (p) => new URL(p, origin).href;
+const crumbs = [
+  { label: b.home, href: href(lang, 'home') },
+  { label: b.blog, href: href(lang, 'blog') },
+  { label: title },
+];
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: c.href ? abs(c.href) : abs(Astro.url.pathname) })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description: excerpt,
+    datePublished: String(post.date).slice(0, 10),
+    inLanguage: lang,
+    mainEntityOfPage: abs(Astro.url.pathname),
+    ...(post.cover ? { image: abs(post.cover) } : {}),
+    author: { '@type': 'Organization', name: site.name },
+    publisher: { '@type': 'Organization', name: site.name },
+  },
+];
+const shareUrl = `https://wa.me/?text=${encodeURIComponent(title + '\n' + abs(Astro.url.pathname))}`;
+---
+<Layout title={`${title} | ${site.name}`} description={excerpt} image={post.cover || '/og-image.png'} schema={schema}>
+  <PageHead title={title} subtitle={`${tr(lang, post, 'category')} · ${formatDate(lang, post.date)} · ${b.readTime(readMinutes(lang, post))}`} eyebrow={ui[lang].eyebrows.blog}>
+    <Breadcrumb slot="top" items={crumbs} />
+  </PageHead>
+
+  <section class="pbody">
+    <div class="container narrow">
+      {post.cover && <img class="pcover" src={post.cover} alt={title} fetchpriority="high" />}
+      <article class="prose card" set:html={html} />
+      <div class="card cta">
+        <h3>{b.cta}</h3>
+        <p class="muted">{b.ctaText}</p>
+        <div class="row">
+          <a class="btn btn-wa" href={waLink(waMsg(lang))} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+          <a class="btn btn-ghost" href={shareUrl} target="_blank" rel="noopener">{b.share}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {others.length > 0 && (
+    <section class="alt">
+      <div class="container">
+        <SectionHead eyebrow={b.blog} title={b.more} />
+        <div class="grid grid-3">{others.map((p) => <BlogCard post={p} />)}</div>
+        <p class="more"><a class="btn btn-accent" href={href(lang, 'blog')}>{b.all} <Icon name="arrow-right" /></a></p>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .narrow { max-width: 800px; }
+  .pbody { padding-top: 48px; }
+  .pcover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 24px; display: block; }
+  .prose { padding: 32px 36px; }
+  .prose :global(h2) { font-size: 1.4rem; text-align: left; margin: 28px 0 10px; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(p) { margin: 0 0 14px; line-height: 1.75; }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 16px; padding-left: 1.4rem; line-height: 1.75; }
+  .prose :global(ul), .prose :global(ol), .prose :global(li) { color: var(--text) !important; }
+  .prose :global(li) { margin-bottom: 4px; }
+  .prose :global(a) { color: var(--accent); }
+  .prose :global(img) { max-width: 100%; border-radius: var(--radius-sm); }
+  .cta { margin-top: 24px; text-align: center; display: grid; gap: 10px; }
+  .cta h3 { margin: 0; }
+  .cta .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn-ghost { border-color: var(--border); color: var(--ink); background: #fff; }
+  .alt { background: var(--surface-alt); }
+  .more { text-align: center; margin-top: 36px; }
+  @media (max-width: 640px) { .prose { padding: 22px 20px; } }
+</style>

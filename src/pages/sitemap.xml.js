@@ -2,6 +2,7 @@
 import { routes, detailPath } from '../i18n/index.js';
 import { fleet } from '../data/fleet.js';
 import { tours } from '../data/tours.js';
+import { posts } from '../data/blog.js';
 
 export function GET({ site }) {
   const origin = (site ?? new URL('https://cahayaandanibintantravel.com')).origin;
@@ -10,6 +11,7 @@ export function GET({ site }) {
     ...Object.values(routes),
     ...fleet.map((c) => ({ id: detailPath('id', 'fleet', c.slug), en: detailPath('en', 'fleet', c.slug) })),
     ...tours.map((t) => ({ id: detailPath('id', 'tours', t.slug), en: detailPath('en', 'tours', t.slug) })),
+    ...posts.map((x) => ({ id: detailPath('id', 'blog', x.slug), en: detailPath('en', 'blog', x.slug) })),
   ];
   const urls = pairs.flatMap((r) =>
     ['id', 'en'].map(

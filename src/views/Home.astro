@@ -5,6 +5,7 @@ import TourCard from '../components/TourCard.astro';
 import Icon from '../components/Icon.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ReviewsWidget from '../components/ReviewsWidget.astro';
+import BlogHighlights from '../components/BlogHighlights.astro';
 import { site, waLink, waMsg } from '../data/site.js';
 import { fleet } from '../data/fleet.js';
 import { tours } from '../data/tours.js';
@@ -130,6 +131,8 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
   </section>
 
   <ReviewsWidget />
+
+  <BlogHighlights />
 
   <section id="tentang" class="alt">
     <div class="container narrow">
