@@ -82,6 +82,8 @@ Cara: buka terminal di folder proyek, jalankan, lalu commit dan push.
 | `node scripts/tambah-beranda-cms.mjs` | Menu Tampilan Beranda (foto) |
 | `node scripts/tambah-blog-cms.mjs` | Menu Blog (Artikel) |
 | `node scripts/tambah-landing-cms.mjs` | Menu Landing SEO |
+| `node scripts/tambah-latar-cms.mjs` | Kolom Foto Latar Diam di Tampilan Beranda (jalankan setelah `tambah-beranda-cms.mjs`) |
+| `node scripts/tambah-sembunyi-cms.mjs` | Sakelar "Tampilkan di website" di Armada dan Paket Tour |
 
 Cara memeriksa: setelah push dan Cloudflare selesai, muat ulang /admin. Menu atau kolom baru harus muncul.
 Cara membatalkan (sebelum commit): `git checkout public/admin/config.yml`.
@@ -97,8 +99,10 @@ Cara membatalkan (sebelum commit): `git checkout public/admin/config.yml`.
 - Setiap mobil otomatis punya halaman sendiri, contoh `/armada/toyota-innova-reborn`. Alamat dibuat dari nama file. Jangan mengganti nama file yang sudah tayang, karena alamat lama hilang.
 - **Judul untuk Google** (sekitar 60 huruf) dan **Deskripsi untuk Google** (sekitar 150 huruf) boleh dikosongkan, maka dibuat otomatis.
 
+**Menyembunyikan mobil yang belum tersedia:** buka mobil, matikan **Tampilkan di website**, Publish. Mobil hilang dari daftar armada, beranda, halaman detail, dan sitemap, tetapi datanya tetap tersimpan. Nyalakan lagi saat sudah tersedia. (Sakelar ini perlu skrip `tambah-sembunyi-cms.mjs`, bagian 4.)
+
 ### 5.2 Paket tour
-Menu **Paket Tour** sama seperti mobil: harga dewasa/anak, rute (urut dari awal), apa yang termasuk, titik kumpul, foto. Nyalakan **Tampil di Beranda** untuk 2 sampai 3 paket unggulan. Data awal masih contoh: sesuaikan dengan paket asli lalu matikan tanda data contoh.
+Menu **Paket Tour** sama seperti mobil: harga dewasa/anak, rute (urut dari awal), apa yang termasuk, titik kumpul, foto. Nyalakan **Tampil di Beranda** untuk 2 sampai 3 paket unggulan. Paket yang belum tersedia disembunyikan dengan mematikan **Tampilkan di website**. Data awal masih contoh: sesuaikan dengan paket asli lalu matikan tanda data contoh.
 
 ### 5.3 Bahasa Inggris (EN)
 Situs dua bahasa: Indonesia (alamat biasa) dan Inggris (`/en/...`). Tombol **ID | EN** ada di menu.
@@ -109,6 +113,7 @@ Teks tetap situs (menu, tombol) ada di `src/i18n/ui.js`. Minta saya untuk mengub
 ### 5.4 Tampilan Beranda (foto)
 **Pengaturan & Halaman** > **Tampilan Beranda (Foto)**. Semua boleh kosong (memakai gradasi dan ikon).
 - **Foto Latar Hero:** 3 sampai 5 foto, berganti tiap 6 detik. Isi nama lokasi (dan versi EN) yang tampil kecil di pojok.
+- **Foto Latar Diam:** 1 foto lanskap (sekitar 1920x1080, di bawah 600 KB). Foto tidak ikut bergulir dan hanya terlihat di belakang **Layanan Utama**, **Paket Tour Populer**, dan **Tentang Kami**, dengan lapisan gelap dan teks putih. Pilih foto yang tidak terlalu ramai. Kosong = ketiga bagian tampil krem seperti biasa.
 - **Foto Kartu "Mengapa Memilih":** 5 foto, urut seperti kartu 01 sampai 05.
 - **Foto Lingkaran "Layanan Utama":** 3 foto: Sewa Mobil, Korporat, Paket Wisata.
 

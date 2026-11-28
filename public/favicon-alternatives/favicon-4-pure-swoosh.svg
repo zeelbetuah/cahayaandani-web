@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b1b1f"/>
+      <stop offset="100%" stop-color="#0e0e11"/>
+    </linearGradient>
+    <linearGradient id="red4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b3191e"/>
+      <stop offset="55%" stop-color="#ef3339"/>
+      <stop offset="100%" stop-color="#b3191e"/>
+    </linearGradient>
+    <linearGradient id="glass4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#d5d8de"/>
+      <stop offset="100%" stop-color="#9ca0a8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="96" cy="96" r="91" fill="url(#bg4)"/>
+  <circle cx="96" cy="96" r="88" fill="none" stroke="#b3191e" stroke-width="5"/>
+  
+  <g transform="translate(12.08, 63.37) scale(0.23942)">
+    <path d="M 168 68 C 228 45 275 33 316 33 C 368 33 418 46 456 66 C 410 66 355 61 285 61 C 235 61 195 65 168 68 Z" fill="url(#glass4)" />
+    <path d="M 8 87 C 110 70 215 6 315 6 C 387 6 432 30 467 65 C 430 43 375 28 315 28 C 225 28 120 79 8 87 Z" fill="url(#red4)" />
+    <path d="M 8 87 C 85 102 175 81 275 72 C 335 66 376 74 405 92 C 362 82 315 81 260 88 C 168 98 85 117 8 87 Z" fill="#ffffff" />
+    <path d="M 380 68 C 485 66 595 72 648 92 C 674 101 686 112 695 123 C 682 124 665 122 654 117 C 638 102 620 88 586 82 C 534 74 454 72 380 72 Z" fill="url(#red4)" />
+  </g>
+  <path d="M 32 118 Q 96 104 160 118" fill="none" stroke="#b3191e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 54 134 Q 96 125 138 134" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="4" stroke-linecap="round"/>
+</svg>

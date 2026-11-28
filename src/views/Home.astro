@@ -9,7 +9,7 @@ import BlogHighlights from '../components/BlogHighlights.astro';
 import { site, waLink, waMsg } from '../data/site.js';
 import { fleet } from '../data/fleet.js';
 import { tours } from '../data/tours.js';
-import { heroSlides, whyPhotos, servicePhotos } from '../data/beranda.js';
+import { heroSlides, whyPhotos, servicePhotos, backdropPhoto } from '../data/beranda.js';
 import { getLang, ui, href, trList, tr } from '../i18n/index.js';
 
 const lang = getLang(Astro.url);
@@ -18,6 +18,7 @@ const h = u.home;
 const e = h.eyebrows;
 const featured = fleet.filter((c) => c.featured);
 const featuredTours = tours.filter((t) => t.featured);
+const fx = backdropPhoto ? 'fx on-dark' : '';
 const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'label') || '' }));
 ---
 <Layout title={h.title} description={h.description}>
@@ -85,7 +86,8 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
     </div>
   </section>
 
-  <section id="layanan" class="alt">
+  <section id="layanan" class:list={['alt', fx]}>
+    {backdropPhoto && <div class="fxbg" aria-hidden="true"><img src={backdropPhoto} alt="" loading="lazy" /></div>}
     <div class="container">
       <SectionHead eyebrow={e.services} title={h.services} />
       <div class="steps">
@@ -120,7 +122,8 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
     </div>
   </section>
 
-  <section id="paket-tour" class="alt">
+  <section id="paket-tour" class:list={['alt', fx]}>
+    {backdropPhoto && <div class="fxbg" aria-hidden="true"><img src={backdropPhoto} alt="" loading="lazy" /></div>}
     <div class="container">
       <SectionHead eyebrow={e.tours} title={h.tours} />
       <div class="grid grid-3">
@@ -134,7 +137,8 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
 
   <BlogHighlights />
 
-  <section id="tentang" class="alt">
+  <section id="tentang" class:list={['alt', fx]}>
+    {backdropPhoto && <div class="fxbg" aria-hidden="true"><img src={backdropPhoto} alt="" loading="lazy" /></div>}
     <div class="container narrow">
       <SectionHead eyebrow={e.about} title={h.about} />
       <p>{h.aboutP(site.legalName)}</p>
@@ -232,6 +236,18 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
   .dots { display: inline-flex; gap: 6px; }
   .dot { width: 8px; height: 8px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .45); cursor: pointer; transition: width .25s, background .25s; padding: 0; }
   .dot.on { width: 22px; background: #fff; }
+
+  /* ---------- Foto latar diam (Layanan Utama, Paket Tour, Tentang Kami) ---------- */
+  .fx { position: relative; clip-path: inset(0); background: var(--ink-dark); color: var(--on-dark); }
+  .alt.fx { background: var(--ink-dark); }
+  .fxbg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .fxbg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fxbg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17, 17, 20, .74), rgba(43, 19, 22, .7)); }
+  .fx > .container { position: relative; z-index: 1; }
+  .fx :global(h2), .fx .step h3, .fx .narrow strong { color: #fff; }
+  .fx .step .icon-list, .fx .narrow p { color: var(--on-dark); }
+  .fx .circle .n { border-color: var(--ink-dark); }
+  .fx .step:not(:last-child)::after { border-top-color: rgba(255, 143, 148, .6); }
 
   /* ---------- Bagian umum ---------- */
   .alt { background: var(--surface-alt); }

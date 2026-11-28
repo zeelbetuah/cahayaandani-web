@@ -12,6 +12,7 @@ export const fleet = Object.entries(files)
     slug: path.split('/').pop().replace('.json', ''),
     ...(mod.default ?? mod),
   }))
+  .filter((x) => x.published !== false)
   .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 
 export const formatRupiah = (n) => 'Rp' + Number(n).toLocaleString('id-ID');

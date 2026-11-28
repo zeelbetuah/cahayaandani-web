@@ -54,6 +54,7 @@ collections:
       - { label: Foto Mobil, name: image, widget: image, required: false }
       - { label: Tampil di Beranda, name: featured, widget: boolean, default: false }
       - { label: Tandai sebagai Data Contoh (label kuning), name: dummy, widget: boolean, default: false }
+      - { label: "Tampilkan di website (matikan untuk menyembunyikan)", name: published, widget: boolean, default: true, required: false }
       - { label: "Judul untuk Google (opsional, kosongkan agar otomatis)", name: seoTitle, widget: string, required: false }
       - { label: "Judul untuk Google (EN)", name: seoTitle_en, widget: string, required: false }
       - { label: "Deskripsi untuk Google (opsional, sekitar 150 karakter)", name: seoDescription, widget: text, required: false }
@@ -101,6 +102,7 @@ collections:
       - { label: Foto Paket, name: image, widget: image, required: false }
       - { label: Tampil di Beranda, name: featured, widget: boolean, default: false }
       - { label: Tandai sebagai Data Contoh (label kuning), name: dummy, widget: boolean, default: false }
+      - { label: "Tampilkan di website (matikan untuk menyembunyikan)", name: published, widget: boolean, default: true, required: false }
       - { label: "Judul untuk Google (opsional, kosongkan agar otomatis)", name: seoTitle, widget: string, required: false }
       - { label: "Judul untuk Google (EN)", name: seoTitle_en, widget: string, required: false }
       - { label: "Deskripsi untuk Google (opsional, sekitar 150 karakter)", name: seoDescription, widget: text, required: false }
@@ -267,6 +269,7 @@ collections:
               - { label: Foto, name: image, widget: image }
               - { label: "Nama Lokasi (tampil kecil di pojok kanan atas hero)", name: label, widget: string, required: false }
               - { label: "Nama Lokasi (EN)", name: label_en, widget: string, required: false }
+          - { label: "Foto Latar Diam (1 foto landscape 1920x1080, di bawah 600 KB). Tampil diam di belakang Layanan Utama, Paket Tour Populer, dan Tentang Kami saat halaman digulir. Kosong = tanpa foto", name: backdropPhoto, widget: image, required: false }
           - label: 'Foto Kartu "Mengapa Memilih" (5 foto, urut sesuai kartu 1 sampai 5)'
             name: whyPhotos
             widget: list
