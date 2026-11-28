@@ -1,5 +1,22 @@
 {
-  "heroSlides": [],
+  "heroSlides": [
+    {
+      "image": "/armada/970531_720.jpg",
+      "label": "",
+      "label_en": ""
+    },
+    {
+      "image": "/armada/970534_720.jpg",
+      "label": "",
+      "label_en": ""
+    },
+    {
+      "image": "/armada/pantai-trikora-ca001.jpg",
+      "label": "",
+      "label_en": ""
+    }
+  ],
+  "backdropPhoto": "/armada/Bintan-Island-sampan-ca002b.jpg",
   "whyPhotos": [],
   "servicePhotos": []
 }
