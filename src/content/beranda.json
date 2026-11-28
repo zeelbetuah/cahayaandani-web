@@ -17,6 +17,12 @@
     }
   ],
   "backdropPhoto": "/armada/Bintan-Island-sampan-ca002b.jpg",
-  "whyPhotos": [],
+  "whyPhotos": [
+    "/armada/01.jpg",
+    "/armada/02.jpg",
+    "/armada/03.jpg",
+    "/armada/04.jpg",
+    "/armada/05.jpg"
+  ],
   "servicePhotos": []
 }
