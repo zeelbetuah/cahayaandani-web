@@ -1,25 +1,41 @@
 {
-  "order": 30,
-  "name": "Paket Day Trip ke Tanjungpinang",
+  "name": "Paket Day Trip Jelajah Tanjungpinang",
+  "name_en": "Explore Tanjungpinang Day Trip Package",
   "type": "Day Trip",
   "duration": "1 Hari",
-  "minPax": null,
+  "duration_en": "1 Day",
+  "minPax": 4,
   "priceAdult": 250000,
   "priceChild": null,
   "priceNote": "",
-  "meetingPoint": "",
+  "priceNote_en": "",
   "summary": "Wisata sehari di Tanjungpinang. Rute dan titik jemput dikonfirmasi saat pemesanan via WhatsApp.",
+  "summary_en": "A one-day excursion in Tanjungpinang. The route and pickup point will be confirmed upon booking via WhatsApp.",
+  "meetingPoint": "",
+  "meetingPoint_en": "",
   "itinerary": [],
+  "itinerary_en": [],
   "includes": [
     "Tiket masuk wisata",
-    "Makan siang",
     "Transportasi + driver",
     "Pemandu wisata"
   ],
+  "includes_en": [],
   "excludes": [
-    "Pengeluaran pribadi"
+    "Pengeluaran pribadi",
+    "Biaya makan siang"
+  ],
+  "excludes_en": [
+    "Personal expenses",
+    "Lunch cost"
   ],
   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSELuKMn23UBJrU2-KZ0sVG8T9eCCPrrb9hn31xRXx5dSGrX0SWppclIP9D&s=10",
-  "featured": false,
-  "dummy": true
+  "featured": true,
+  "dummy": false,
+  "published": true,
+  "seoTitle": "",
+  "seoTitle_en": "",
+  "seoDescription": "Bersama Cahaya Andani Travel: Wisata sehari di Tanjungpinang. Rute dan titik jemput dikonfirmasi saat pemesanan via WhatsApp.",
+  "seoDescription_en": "With Cahaya Andani Travel: A one-day tour in Tanjungpinang. The route and pickup point will be confirmed upon booking via WhatsApp.",
+  "order": 3
 }
