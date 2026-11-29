@@ -25,7 +25,7 @@
     "why": null,
     "services": {
       "show": true,
-      "bg": "default",
+      "bg": "photo",
       "color": "",
       "photo": "/armada/970534_720.jpg",
       "fixed": true
@@ -33,7 +33,7 @@
     "fleet": null,
     "tours": {
       "show": true,
-      "bg": "default",
+      "bg": "photo",
       "color": "",
       "photo": "/armada/pasted-image-1795694643563.png",
       "fixed": true
@@ -41,7 +41,7 @@
     "reviews": null,
     "blog": {
       "show": true,
-      "bg": "default",
+      "bg": "photo",
       "color": "",
       "photo": "/armada/pantai-trikora-ca001.jpg",
       "fixed": true
@@ -49,7 +49,7 @@
     "about": null,
     "contact": {
       "show": true,
-      "bg": "default",
+      "bg": "photo",
       "color": "",
       "photo": "/armada/Bintan-Island-sampan-ca002b.jpg",
       "fixed": true
