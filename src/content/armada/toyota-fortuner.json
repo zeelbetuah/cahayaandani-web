@@ -1,0 +1,32 @@
+{
+  "name": "Toyota Fortuner",
+  "name_en": "Toyota Fortuner",
+  "category": "Premium MPV",
+  "seats": 6,
+  "transmission": "Automatic",
+  "priceSelf": null,
+  "priceDriver": 2000000,
+  "priceNote": "Termasuk BBM",
+  "priceNote_en": "Petrol Included",
+  "suitable": "Umum",
+  "suitable_en": "General",
+  "features": [
+    "Camilan",
+    "Buah",
+    "Air Mineral"
+  ],
+  "features_en": [
+    "Snack",
+    "Fruits",
+    "Mineral Water"
+  ],
+  "image": "https://d1g6w7sntckt92.cloudfront.net/public/images/color_option_images/pcTQhCjtIQpwNN698j6yw4tDZA5TkIkZa3OwuGcj.png",
+  "featured": true,
+  "dummy": false,
+  "published": true,
+  "seoTitle": "",
+  "seoTitle_en": "",
+  "seoDescription": "",
+  "seoDescription_en": "",
+  "order": 2
+}
