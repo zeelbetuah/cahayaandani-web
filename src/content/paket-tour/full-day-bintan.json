@@ -1,14 +1,18 @@
 {
-  "order": 20,
-  "name": "Paket Full Day di Bintan",
+  "name": "Paket Full Day Jelajah Bintan",
+  "name_en": "Full-Day Bintan Exploration Package",
   "type": "Full Day",
   "duration": "1 Hari Penuh",
+  "duration_en": "Full Day",
   "minPax": 2,
   "priceAdult": 600000,
   "priceChild": 300000,
   "priceNote": "Harga anak untuk usia 4-11 tahun. Minimal 2 peserta",
-  "meetingPoint": "Jemput di akomodasi area Lagoi atau Pelabuhan Tanjung Uban. Antar kembali ke pelabuhan atau hotel.",
+  "priceNote_en": "Child rate applies to ages 4–11. Minimum of 2 participants.",
   "summary": "Rute lebih panjang: wisata alam, vihara, kuliner Tanjungpinang, pasar lokal, dan Pantai Trikora.",
+  "summary_en": "Longer route: nature attractions, a vihara (Buddhist temple), Tanjungpinang culinary spots, local markets, and Trikora Beach.",
+  "meetingPoint": "Jemput di akomodasi area Lagoi atau Pelabuhan Tanjung Uban. Antar kembali ke pelabuhan atau hotel.",
+  "meetingPoint_en": "Pick-up from your accommodation in the Lagoi area or from Tanjung Uban Ferry Terminal. Drop-off back at the ferry terminal or your hotel.",
   "itinerary": [
     "Titik kumpul di Pelabuhan Tanjung Uban atau hotel",
     "Sleeping Buddha (Tanjung Uban)",
@@ -21,18 +25,47 @@
     "Pantai Trikora",
     "Antar kembali ke pelabuhan atau hotel"
   ],
+  "itinerary_en": [
+    "Meeting point at Tanjung Uban Port or hotel",
+    "Sleeping Buddha (Tanjung Uban)",
+    "Bintan Desert",
+    "Blue Lake",
+    "Mitra Graha Vihara",
+    "Temple of a Thousand Statues",
+    "Local culinary lunch in Tanjungpinang",
+    "Local market",
+    "Trikora Beach",
+    "Transfer back to the port or hotel"
+  ],
   "includes": [
     "Tiket masuk wisata",
-    "Makan siang",
     "Transportasi + driver",
     "Pemandu wisata",
     "Dokumentasi",
     "Air mineral"
   ],
+  "includes_en": [
+    "Entrance tickets to tourist attractions",
+    "Transportation + driver",
+    "Tour guide",
+    "Documentation",
+    "Mineral water"
+  ],
   "excludes": [
-    "Pengeluaran pribadi"
+    "Pengeluaran pribadi",
+    "Biaya makan siang"
+  ],
+  "excludes_en": [
+    "Personal expenses",
+    "Lunch cost"
   ],
   "image": "https://travelbuddies.co.id/_next/image?url=https%3A%2F%2Fapi.travelbuddies.co.id%2Fuploads%2FCuplikan%20layar%202025-12-11%20160355.png&w=3840&q=75",
   "featured": true,
-  "dummy": true
+  "dummy": false,
+  "published": true,
+  "seoTitle": "",
+  "seoTitle_en": "",
+  "seoDescription": "Bersama Cahaya Andani Travel: Rute lebih panjang: wisata alam, vihara, kuliner Tanjungpinang, pasar lokal, dan Pantai Trikora.",
+  "seoDescription_en": "With Cahaya Andani Travel: Longer route: nature attractions, a vihara (Buddhist temple), Tanjungpinang culinary spots, local markets, and Trikora Beach.",
+  "order": 2
 }
