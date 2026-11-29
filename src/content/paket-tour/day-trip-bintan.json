@@ -48,14 +48,16 @@
     "Mineral water"
   ],
   "excludes": [
-    "Pengeluaran pribadi"
+    "Pengeluaran pribadi",
+    "Biaya Makan Siang"
   ],
   "excludes_en": [
-    "Personal expenses"
+    "Personal expenses",
+    "Lunch cost"
   ],
   "image": "https://res.klook.com/image/upload/w_500,h_313,c_fill,q_85/activities/mw6147xnzsrgex4zpa64.jpg",
   "featured": true,
-  "dummy": true,
+  "dummy": false,
   "published": true,
   "seoTitle": "Jalajah Bintan - Cahaya Andani",
   "seoTitle_en": "Explore Bintan - Cahaya Andani",
