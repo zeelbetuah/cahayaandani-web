@@ -1,20 +1,34 @@
 {
-  "order": 30,
-  "name": "Toyota Innova Reborn",
-  "category": "Premium MPV",
+  "name": "Innova Zenix G/V",
+  "name_en": "Innova Zenix G/V",
+  "category": "MPV",
   "seats": 7,
-  "transmission": "Automatic",
+  "transmission": "Manual / Automatic",
   "priceSelf": null,
-  "priceDriver": 750000,
-  "priceNote": "Dengan driver, BBM tidak termasuk",
+  "priceDriver": 1400000,
+  "priceNote": "Dengan driver, BBM termasuk",
+  "priceNote_en": "With driver, petrol Included",
   "suitable": "Tamu VVIP, perjalanan dinas, keluarga premium",
+  "suitable_en": "VVIP guests, business travel, premium families",
   "features": [
     "AC double blower",
     "Kursi nyaman",
     "Audio",
     "Bagasi luas"
   ],
-  "image": "https://res.cloudinary.com/mufautoshow/image/upload/f_auto,f_auto/w_1200/v1608086374/moas/news/1604391565_toyota-innova-reborn-ini-dia-spesifikasi-dan-fitur-barunya.jpg",
+  "features_en": [
+    "Double Blower AC",
+    "Comfortable chairs",
+    "Audio",
+    "Spacious trunk"
+  ],
+  "image": "https://d1g6w7sntckt92.cloudfront.net/public/images/color_option_images/ZV73c85sDKCeTgcuikB3ieubIvq9tLzsdrfunRb0.png",
   "featured": true,
-  "dummy": true
+  "dummy": false,
+  "published": true,
+  "seoTitle": "",
+  "seoTitle_en": "",
+  "seoDescription": "",
+  "seoDescription_en": "",
+  "order": 3
 }
