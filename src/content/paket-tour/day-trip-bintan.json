@@ -1,36 +1,65 @@
 {
-  "order": 10,
-  "name": "Paket Day Trip ke Bintan",
+  "name": "Paket Jelajah Bintan",
+  "name_en": "Explore Bintan Package",
   "type": "Day Trip",
   "duration": "1 Hari",
+  "duration_en": "1 Day",
   "minPax": 4,
   "priceAdult": 330000,
   "priceChild": null,
-  "priceNote": "Minimal 4 peserta",
-  "meetingPoint": "Pelabuhan Tanjung Uban (pagi). Jemput di hotel area Lagoi atau pelabuhan Tanjungpinang bisa diatur.",
+  "priceNote": "Minimal 4 person",
+  "priceNote_en": "Minimum 4 person",
   "summary": "Wisata sehari keliling ikon Bintan: patung Buddha tidur, gurun pasir, danau biru, hingga pantai Lagoi.",
+  "summary_en": "A one-day tour around Bintan’s iconic landmarks: the Sleeping Buddha statue, the sand dunes, the blue lake, and Lagoi Beach.",
+  "meetingPoint": "Pelabuhan Tanjung Uban (pagi). Jemput di hotel area Lagoi atau pelabuhan Tanjungpinang bisa diatur.",
+  "meetingPoint_en": "Tanjung Uban Port (morning). Pick-up from hotels in the Lagoi area or from Tanjungpinang Port can be arranged.",
   "itinerary": [
     "Kumpul di Pelabuhan Tanjung Uban",
     "Sleeping Buddha (Tanjung Uban)",
     "Gurun Pasir Bintan",
     "Danau Biru",
     "Lagoi Bay",
-    "Makan siang di Pujasera Lagoi",
+    "Makan siang di Pujasera Lagoi (Biaya tidak termasuk)",
     "Treasure Bay Bintan",
     "Antar kembali ke Pelabuhan Tanjung Uban"
   ],
+  "itinerary_en": [
+    "Gather at Tanjung Uban Harbor",
+    "Sleeping Buddha (Tanjung Uban)",
+    "Bintan Desert",
+    "Blue Lake",
+    "Lagoi Bay",
+    "Lunch at Pujasera Lagoi (Cost not included)",
+    "Treasure Bay Bintan",
+    "Return to Tanjung Uban Port"
+  ],
   "includes": [
     "Tiket masuk wisata",
-    "Makan siang",
     "Transportasi + driver",
     "Pemandu wisata",
     "Dokumentasi",
     "Air mineral"
   ],
+  "includes_en": [
+    "Tourist entrance ticket",
+    "Transportation + driver",
+    "Tour guide",
+    "Documentation",
+    "Mineral water"
+  ],
   "excludes": [
     "Pengeluaran pribadi"
   ],
+  "excludes_en": [
+    "Personal expenses"
+  ],
   "image": "https://res.klook.com/image/upload/w_500,h_313,c_fill,q_85/activities/mw6147xnzsrgex4zpa64.jpg",
   "featured": true,
-  "dummy": true
+  "dummy": true,
+  "published": true,
+  "seoTitle": "Jalajah Bintan - Cahaya Andani",
+  "seoTitle_en": "Explore Bintan - Cahaya Andani",
+  "seoDescription": "Bersama Cahaya Andani Travel: Wisata sehari keliling ikon Bintan: patung Buddha tidur, gurun pasir, danau biru, hingga pantai Lagoi.",
+  "seoDescription_en": "With Cahaya Andani Travel: A one-day tour around Bintan’s iconic landmarks: the Sleeping Buddha statue, the sand dunes, the blue lake, and Lagoi Beach.",
+  "order": 1
 }
