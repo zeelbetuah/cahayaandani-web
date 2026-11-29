@@ -9,9 +9,9 @@ export const ui = {
     langName: 'Bahasa Indonesia',
     nav: [
       { label: 'Beranda', key: 'home' },
-      { label: 'Pilihan Armada', key: 'fleet' },
+      { label: 'Armada', key: 'fleet' },
       { label: 'Paket Tour', key: 'tours' },
-      { label: 'Sewa Korporat/VVIP', key: 'home', hash: '#layanan' },
+      { label: 'Layanan', key: 'home', hash: '#layanan' },
       { label: 'Tentang Kami', key: 'about' },
       { label: 'Blog', key: 'blog' },
       { label: 'FAQ', key: 'faq' },
@@ -184,7 +184,8 @@ export const ui = {
     home: {
       title: 'Sewa Mobil & Travel Terpercaya di Tanjungpinang, Bintan & Batam',
       description: 'Rental mobil lepas kunci, dengan driver, paket tour Bintan, dan layanan korporat VVIP. Mulai Rp250.000/hari.',
-      h1: 'Sewa Mobil & Travel Terpercaya di Tanjungpinang, Bintan & Batam',
+      h1: 'Sewa Mobil & Travel Terpercaya',
+      h1Sub: ' di Tanjungpinang, Bintan & Batam',
       sub: (motto) => `Layanan penyewaan mobil lepas kunci, pengemudi profesional, hingga paket wisata & tamu korporat VVIP. ${motto}.`,
       ctaAsk: 'Tanya Harga / Booking WA',
       ctaFleet: 'Lihat Armada Kami',
@@ -286,9 +287,9 @@ export const ui = {
     langName: 'English',
     nav: [
       { label: 'Home', key: 'home' },
-      { label: 'Our Fleet', key: 'fleet' },
+      { label: 'Fleet', key: 'fleet' },
       { label: 'Tour Packages', key: 'tours' },
-      { label: 'Corporate/VVIP Rental', key: 'home', hash: '#layanan' },
+      { label: 'Services', key: 'home', hash: '#layanan' },
       { label: 'About Us', key: 'about' },
       { label: 'Blog', key: 'blog' },
       { label: 'FAQ', key: 'faq' },
@@ -338,7 +339,7 @@ export const ui = {
         ],
       },
       {
-        title: 'Bintan One Day Trip Packages',
+        title: 'Bintan Trip Packages',
         icon: 'tree-palm',
         link: { key: 'tours', label: 'View Tour Packages' },
         points: [
@@ -461,7 +462,8 @@ export const ui = {
     home: {
       title: 'Trusted Car Rental & Travel in Tanjungpinang, Bintan & Batam',
       description: 'Self-drive and chauffeur car rental, Bintan tour packages, and VVIP corporate services. From Rp250,000/day.',
-      h1: 'Trusted Car Rental & Travel in Tanjungpinang, Bintan & Batam',
+      h1: 'Trusted Car Rental & Travel',
+      h1Sub: ' in Tanjungpinang, Bintan & Batam',
       sub: (motto) => `Self-drive car rental, professional drivers, tour packages, and VVIP corporate guest services. ${motto}.`,
       ctaAsk: 'Ask Price / Book on WhatsApp',
       ctaFleet: 'View Our Fleet',
