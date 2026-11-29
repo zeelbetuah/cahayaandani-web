@@ -8,8 +8,7 @@ const b = ui[lang].blog;
 const list = posts.slice(0, 4);
 ---
 {list.length > 0 && (
-  <section class="bento on-dark">
-    <div class="container">
+  <div class="container">
       <div class="head">
         <p class="eyebrow">{b.blog}</p>
         <h2>{b.sectionTitle}</h2>
@@ -27,17 +26,13 @@ const list = posts.slice(0, 4);
         ))}
       </div>
       <p class="more"><a class="btn btn-accent" href={href(lang, 'blog')}>{b.all} <Icon name="arrow-right" /></a></p>
-    </div>
-  </section>
+  </div>
 )}
 
 <style>
-  .bento { background: var(--hero-grad); color: var(--on-dark); border-radius: 32px; margin: 0 16px; padding: 72px 0; }
   .head { text-align: center; margin-bottom: 36px; }
-  .head h2 { color: #fff; }
-  .head .eyebrow { color: var(--muted-on-dark); }
   .grid { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 200px; }
-  .tile { position: relative; overflow: hidden; border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-border); color: #fff; text-decoration: none; display: flex; align-items: flex-end; }
+  .tile { position: relative; overflow: hidden; border-radius: 22px; background: rgba(17, 17, 20, .82); border: 1px solid rgba(255, 255, 255, .2); color: #fff; text-decoration: none; display: flex; align-items: flex-end; }
   .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(17,17,20,.85), rgba(17,17,20,.1)); }
   .txt { position: relative; z-index: 1; padding: 20px 22px; display: grid; gap: 6px; }
@@ -54,8 +49,7 @@ const list = posts.slice(0, 4);
   .n4 { grid-template-columns: 1.4fr 1fr 1fr; }
   .more { text-align: center; margin-top: 32px; }
   @media (max-width: 820px) {
-    .bento { margin: 0 10px; padding: 52px 0; }
-    .grid { grid-template-columns: 1fr !important; grid-auto-rows: 180px; }
+      .grid { grid-template-columns: 1fr !important; grid-auto-rows: 180px; }
     .big { grid-row: span 1; }
     .big h3 { font-size: 1.2rem; }
   }

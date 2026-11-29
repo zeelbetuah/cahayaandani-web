@@ -34,7 +34,7 @@
   --radius-sm: 14px;
   --shadow: 0 10px 30px rgba(70, 40, 25, .09);
   --shadow-lg: 0 18px 44px rgba(70, 40, 25, .16);
-  --header-h: 84px;
+  --header-h: 71px;
   --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-head: 'Lora', Georgia, 'Times New Roman', serif;
 }
@@ -58,8 +58,10 @@ h3 { font-size: 1.15rem; }
 /* Tombol: bentuk pil, gradasi tipis, bayangan lembut */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 26px; border-radius: 999px; font-family: var(--font-body); font-weight: 600; font-size: .92rem; border: 1px solid transparent; cursor: pointer; transition: transform .18s, box-shadow .18s, filter .18s; }
 .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-.btn-wa { background: linear-gradient(135deg, var(--green-light), var(--green)); color: #fff; box-shadow: 0 8px 20px rgba(21, 128, 61, .32); }
-.btn-accent { background: linear-gradient(135deg, var(--accent-light), var(--accent-dark)); color: #fff; box-shadow: 0 8px 20px rgba(179, 25, 30, .34); }
+.btn-wa { background: #fff; color: var(--green); border-color: var(--green); box-shadow: 0 4px 12px rgba(21, 128, 61, .18); }
+.btn-accent { background: #fff; color: var(--accent); border-color: var(--accent); box-shadow: 0 4px 12px rgba(179, 25, 30, .18); }
+.btn-accent:hover { background: linear-gradient(135deg, var(--accent-light), var(--accent-dark)); color: #fff; border-color: var(--accent); filter: none; box-shadow: 0 8px 20px rgba(179, 25, 30, .34); }
+.btn-wa:hover { background: linear-gradient(135deg, var(--green-light), var(--green)); color: #fff; border-color: var(--green); filter: none; box-shadow: 0 8px 20px rgba(21, 128, 61, .32); }
 .btn-outline { background: var(--glass); border-color: var(--glass-border); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .btn-outline:hover { background: var(--glass-strong); }
 
@@ -79,3 +81,15 @@ h3 { font-size: 1.15rem; }
 .icon-list .icon { color: var(--accent); margin-top: .2em; }
 
 input, select, textarea { font-family: var(--font-body); }
+
+/* Kartu "Mengapa Memilih": rata tengah */
+.why-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.why-grid .card { flex: 1 1 300px; max-width: 340px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.why-grid .icon-badge { margin: 0 auto 12px; }
+
+/* Efek muncul perlahan (fade-in) saat kartu pertama kali terlihat di layar. Skrip di Layout.astro menambah kelas "in". */
+@keyframes reveal-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal:not(.in) { opacity: 0; }
+  .reveal.in { animation: reveal-up .6s ease backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+}

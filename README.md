@@ -3,7 +3,7 @@
 Website rental mobil & travel CV Berkah Cahaya Andani (Tanjungpinang, Bintan, Batam).
 Booking lewat WhatsApp. Dibangun dengan Astro (situs statis), diedit lewat Sveltia CMS, tayang di Cloudflare Pages.
 
-Versi saat ini: **v1.6.0**
+Versi saat ini: **v1.7.0**
 Situs online: https://cahayaandanibintantravel.com
 
 ## Status
@@ -23,6 +23,7 @@ Situs online: https://cahayaandanibintantravel.com
 | 7a-7d | Tema baru (krem, kaca, Lora+Poppins), kartu foto beranda, halaman detail armada/tour, blog | Selesai |
 | 8a | Landing SEO lokal (4 halaman, CMS), footer 5 kolom | Selesai |
 | 8b | Panduan admin final, SETUP, README final | Selesai |
+| 9 | Pengaturan tampilan lewat /admin (bagian Beranda, hero halaman), sembunyikan armada/tour, tombol dan efek baru | Selesai |
 
 Dokumen lain: `PLAN.md` (rencana), `SETUP.md` (menjalankan lokal), `CLOUDFLARE.md` (hosting), `ADMIN-GUIDE.md` (pakai /admin), `SEO-GUIDE.md` (Google Search Console dan Business Profile).
 
@@ -53,7 +54,8 @@ src/pages/sitemap.xml.js  peta situs ID+EN otomatis
 src/pages/           halaman Indonesia (index, armada, paket-tour, ...) dan en/ (fleet, tours, about, ...); hanya pembungkus tipis
 src/views/           isi tiap halaman (dipakai ID dan EN)
 src/i18n/            index.js (fungsi bahasa), ui.js (teks tetap ID/EN), en-draft.js (draf terjemahan data)
-scripts/             tambah-kolom-en.mjs, tambah-beranda-cms.mjs, tambah-seo-cms.mjs, tambah-blog-cms.mjs, tambah-landing-cms.mjs (jalankan sekali, menambah ke config CMS)
+scripts/             tambah-kolom-en.mjs, tambah-beranda-cms.mjs, tambah-seo-cms.mjs, tambah-blog-cms.mjs, tambah-landing-cms.mjs, tambah-sembunyi-cms.mjs, tambah-bagian-cms.mjs, tambah-hero-halaman-cms.mjs (jalankan sekali, menambah ke config CMS)
+src/content/tampilan-halaman.json  latar hero halaman selain Beranda (umum + per halaman)
 src/content/landing/   satu file = satu halaman landing SEO (alamat = nama file)
 src/content/blog/      satu file = satu artikel (Markdown di dalam JSON)
 src/content/beranda.json  foto hero, kartu keunggulan, layanan
@@ -103,6 +105,7 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | v1.4.0 | Tema baru, halaman detail armada/tour, blog (CMS + beranda), perbaikan flicker (ClientRouter) |
 | v1.5.0 | Landing SEO lokal (4 halaman ID/EN, CMS), footer 5 kolom, perbaikan logo header |
 | v1.6.0 | Dokumentasi final: ADMIN-GUIDE ditulis ulang, SETUP, PLAN, SEO-GUIDE, README |
+| v1.7.0 | Pengaturan bagian Beranda dan hero halaman di /admin, sembunyikan armada/tour, tombol putih, fade-in, header dan hero disesuaikan |
 
 ## Jam kerja (perkiraan dari waktu pesan)
 
@@ -123,11 +126,22 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | 26 Nov sore | Bantuan Git (ref rusak, tag), diskusi riwayat commit | sekitar 15 menit |
 | 26 Nov malam | Sesi 8a: landing SEO, footer 5 kolom, update | sekitar 45 menit |
 | 26 Nov malam | Sesi 8b: dokumentasi final, update | sekitar 20 menit |
-| **Total** | | **sekitar 7 jam 40 menit** |
+| 28 Nov | Sembunyikan armada/tour, perbaikan skrip, gambar pratinjau, foto latar | sekitar 35 menit |
+| 29 Nov | Sesi 9a-9b (bagian Beranda, hero halaman), tinggi hero/header, tombol, fade-in, update | sekitar 1 jam 55 menit |
+| **Total** | | **sekitar 10 jam 10 menit** |
 
 Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
 
 ## Change log
+
+### v1.7.0 - Pengaturan tampilan lewat /admin dan penyempurnaan
+- Sembunyikan armada dan paket tour: sakelar "Tampilkan di website" (`tambah-sembunyi-cms.mjs`). Data tetap tersimpan, halaman detail dan sitemap ikut hilang.
+- Beranda: "Pengaturan Bagian Beranda" di /admin (`tambah-bagian-cms.mjs`): tiap bagian bisa disembunyikan, diberi warna atau foto latar (foto diam atau ikut bergulir), teks menyesuaikan otomatis. Komponen `HomeSection.astro`. Blok blog ikut bisa diganti latarnya. "Mengapa Memilih" kembali ke kartu ikon tanpa foto.
+- Hero halaman selain Beranda: "Tampilan Halaman (Hero)" (`tambah-hero-halaman-cms.mjs`), pengaturan umum + per halaman (warna terlalu terang digelapkan otomatis).
+- Tombol: merah dan hijau kini putih dengan teks berwarna, hover terisi warna (hijau hover hijau, merah hover merah). Tombol WhatsApp header dan melayang tetap hijau.
+- Efek fade-in kartu (armada, paket tour, blog, Mengapa Memilih). Kartu Mengapa Memilih rata tengah (Beranda dan Tentang).
+- Header 85% lebih rendah, bayangan tipis, logo menyesuaikan. Hero Beranda 30% lebih tinggi, di HP tepat satu layar dengan form ringkas. Armada populer di Beranda maksimal 3.
+- `tambah-latar-cms.mjs` tidak dipakai lagi (diganti `tambah-bagian-cms.mjs`).
 
 ### v1.6.0 - Dokumentasi final
 - `ADMIN-GUIDE.md` ditulis ulang: daftar isi, pengaturan awal, token, tabel skrip sekali jalan, pekerjaan sehari-hari (mobil, tour, EN, beranda, blog, landing, FAQ, kontak, ulasan Google), ukuran foto, daftar periksa, masalah umum.
@@ -202,3 +216,20 @@ Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu ker
 ### Sesi 1 - Kerangka
 - Kerangka Astro, beranda, header, footer, tombol WA melayang, form booking ke WhatsApp.
 - Astro dinaikkan ke versi 7 (0 celah keamanan pada `npm audit`).
+
+## Cara commit ke GitHub (setelah update ini)
+
+```bash
+git pull origin main
+npm install
+git status
+git add .
+git commit -m "feat: pengaturan tampilan lewat /admin, sembunyikan armada/tour, tombol dan efek baru (v1.7.0)" -m "- Pengaturan bagian Beranda dan hero halaman (warna/foto, tampil/sembunyi)
+- Sakelar sembunyikan armada dan paket tour
+- Tombol putih dengan hover berwarna, fade-in kartu, kartu Mengapa Memilih rata tengah
+- Header lebih ramping, hero Beranda lebih tinggi (HP satu layar), armada populer 3"
+git tag -a v1.7.0 -m "v1.7.0 pengaturan tampilan dan penyempurnaan"
+git push origin main --follow-tags
+```
+
+Cloudflare membangun ulang otomatis (1 sampai 2 menit). Jika `git push` ditolak karena ada perubahan dari /admin: `git pull --rebase origin main`, lalu push lagi.

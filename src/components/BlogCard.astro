@@ -9,7 +9,7 @@ const b = ui[lang].blog;
 const url = detailPath(lang, 'blog', post.slug);
 const title = tr(lang, post, 'title');
 ---
-<article class="card bcard">
+<article class="card bcard reveal">
   <a class="cover" href={url} tabindex="-1" aria-hidden="true">
     {post.cover
       ? <img src={post.cover} alt="" loading="lazy" />

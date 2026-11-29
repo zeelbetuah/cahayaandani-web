@@ -11,7 +11,7 @@ const name = tr(lang, car, 'name');
 const message = u.car.msg(name);
 const detail = detailPath(lang, 'fleet', car.slug);
 ---
-<article class="car card" data-category={car.category}>
+<article class="car card reveal" data-category={car.category}>
   <a class="photo" href={detail} tabindex="-1" aria-hidden="true">
     {car.image
       ? <img src={car.image} alt={name} loading="lazy" />

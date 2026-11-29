@@ -82,7 +82,8 @@ Cara: buka terminal di folder proyek, jalankan, lalu commit dan push.
 | `node scripts/tambah-beranda-cms.mjs` | Menu Tampilan Beranda (foto) |
 | `node scripts/tambah-blog-cms.mjs` | Menu Blog (Artikel) |
 | `node scripts/tambah-landing-cms.mjs` | Menu Landing SEO |
-| `node scripts/tambah-latar-cms.mjs` | Kolom Foto Latar Diam di Tampilan Beranda (jalankan setelah `tambah-beranda-cms.mjs`) |
+| `node scripts/tambah-bagian-cms.mjs` | Pengaturan Bagian Beranda: tampil/sembunyi, warna atau foto latar tiap bagian (jalankan setelah `tambah-beranda-cms.mjs`). Menggantikan `tambah-latar-cms.mjs` yang tidak perlu dijalankan lagi |
+| `node scripts/tambah-hero-halaman-cms.mjs` | Menu Tampilan Halaman (Hero): warna atau foto banner halaman selain Beranda |
 | `node scripts/tambah-sembunyi-cms.mjs` | Sakelar "Tampilkan di website" di Armada dan Paket Tour |
 
 Cara memeriksa: setelah push dan Cloudflare selesai, muat ulang /admin. Menu atau kolom baru harus muncul.
@@ -110,12 +111,25 @@ Urutan terjemahan data: (1) kolom **(EN)** di /admin jika diisi, (2) draf bawaan
 Jadi **saat mengubah teks Indonesia, isi juga kolom (EN)** di bawahnya. Untuk daftar (fasilitas, rute), isi dengan urutan yang sama. Untuk item baru, selalu isi kolom EN.
 Teks tetap situs (menu, tombol) ada di `src/i18n/ui.js`. Minta saya untuk mengubahnya.
 
-### 5.4 Tampilan Beranda (foto)
-**Pengaturan & Halaman** > **Tampilan Beranda (Foto)**. Semua boleh kosong (memakai gradasi dan ikon).
+### 5.4 Tampilan Beranda
+**Pengaturan & Halaman** > **Tampilan Beranda (Foto)**. Semua boleh kosong (memakai tampilan bawaan).
 - **Foto Latar Hero:** 3 sampai 5 foto, berganti tiap 6 detik. Isi nama lokasi (dan versi EN) yang tampil kecil di pojok.
-- **Foto Latar Diam:** 1 foto lanskap (sekitar 1920x1080, di bawah 600 KB). Foto tidak ikut bergulir dan hanya terlihat di belakang **Layanan Utama**, **Paket Tour Populer**, dan **Tentang Kami**, dengan lapisan gelap dan teks putih. Pilih foto yang tidak terlalu ramai. Kosong = ketiga bagian tampil krem seperti biasa.
-- **Foto Kartu "Mengapa Memilih":** 5 foto, urut seperti kartu 01 sampai 05.
 - **Foto Lingkaran "Layanan Utama":** 3 foto: Sewa Mobil, Korporat, Paket Wisata.
+- **Pengaturan Bagian Beranda:** satu kotak per bagian (Mengapa Memilih, Layanan Utama, Armada, Paket Tour, Ulasan, Blok Blog, Tentang Kami, Kontak). Klik nama bagian untuk membukanya:
+  - **Tampilkan bagian ini:** matikan untuk menyembunyikan bagian dari Beranda (hero selalu tampil).
+  - **Latar bagian:** *Bawaan* (krem), *Warna*, atau *Foto*.
+  - **Warna latar:** dipakai jika Latar = Warna. Warna teks menyesuaikan otomatis (warna gelap = teks putih, warna terang = teks gelap).
+  - **Foto latar:** dipakai jika Latar = Foto. Lanskap sekitar 1920x1080, di bawah 600 KB. Foto diberi lapisan gelap dan teks putih. Jika Latar = Foto tetapi foto kosong, tampil bawaan.
+  - **Foto diam:** nyala = foto tidak ikut bergulir (efek foto diam di balik bagian); mati = foto ikut bergulir.
+  Kartu putih (mobil, paket tour, ulasan, kontak) tetap putih di atas latar apa pun. Bagian "Mengapa Memilih" tampil sebagai kartu ikon tanpa foto.
+
+### 5.4b Tampilan Halaman (Hero)
+**Pengaturan & Halaman** > **Tampilan Halaman (Hero)**. Mengatur banner judul di Armada, Paket Tour, Tentang, Kontak, FAQ, Syarat, Blog, dan Landing SEO (Beranda diatur di Tampilan Beranda).
+- **Pengaturan Umum:** satu pilihan Bawaan, Warna, atau Foto yang berlaku untuk semua halaman itu.
+- **Pengaturan Per Halaman:** buka nama halaman untuk menggantikan pengaturan umum hanya di halaman itu. *Ikut pengaturan umum* = memakai pengaturan umum, *Bawaan* = gradasi gelap merah walau pengaturan umum diisi.
+- **Warna:** pilih warna gelap. Warna terlalu terang otomatis digelapkan supaya menu putih di atas banner tetap terbaca.
+- **Foto:** lanskap lebar (sekitar 1920x600 atau lebih), di bawah 500 KB. Foto diberi lapisan gelap tipis.
+- Halaman detail mengikuti induknya: detail mobil mengikuti Armada, detail paket mengikuti Paket Tour, artikel mengikuti Blog.
 
 ### 5.5 Blog
 **Blog (Artikel)** > **Artikel Baru**. Artikel tampil di `/blog`, `/en/blog`, dan 4 yang terbaru di beranda.

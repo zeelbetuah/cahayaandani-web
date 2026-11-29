@@ -29,9 +29,9 @@ const a = ui[lang].about;
   <section class="alt">
     <div class="container">
       <h2 class="center">{a.strengths}</h2>
-      <div class="grid grid-3">
+      <div class="why-grid">
         {ui[lang].whyUs.map((w) => (
-          <div class="card"><span class="icon-badge"><Icon name={w.icon} size="24px" /></span><h3>{w.title}</h3><p class="muted">{w.text}</p></div>
+          <div class="card reveal"><span class="icon-badge"><Icon name={w.icon} size="24px" /></span><h3>{w.title}</h3><p class="muted">{w.text}</p></div>
         ))}
       </div>
       <p class="center cta"><a class="btn btn-wa" href={waLink(waMsg(lang))} target="_blank" rel="noopener">{a.cta}</a></p>

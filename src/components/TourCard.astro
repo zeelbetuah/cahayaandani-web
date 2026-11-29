@@ -11,7 +11,7 @@ const name = tr(lang, tour, 'name');
 const message = u.tour.msg(name);
 const detail = detailPath(lang, 'tours', tour.slug);
 ---
-<article class="tour card" data-type={tour.type}>
+<article class="tour card reveal" data-type={tour.type}>
   <a class="photo" href={detail} tabindex="-1" aria-hidden="true">
     {tour.image
       ? <img src={tour.image} alt={name} loading="lazy" />

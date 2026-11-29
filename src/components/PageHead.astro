@@ -1,13 +1,17 @@
 ---
 // Banner judul halaman dalam: gradasi gelap, label kecil, judul serif.
 import { getLang, ui, pageKey } from '../i18n/index.js';
+import { pageHeadBg } from '../data/tampilan.js';
 
 const { title, subtitle = '', eyebrow = '' } = Astro.props;
 const lang = getLang(Astro.url);
 const key = pageKey(Astro.url);
 const label = eyebrow || ui[lang].eyebrows?.[key] || '';
+const bg = pageHeadBg(key);
+const style = bg?.type === 'color' ? `background: radial-gradient(600px 300px at 85% 0%, rgba(255, 255, 255, .14), transparent 70%), ${bg.color}` : undefined;
 ---
-<section class="page-head on-dark">
+<section class:list={['page-head', 'on-dark', bg?.type === 'photo' && 'has-photo']} style={style}>
+  {bg?.type === 'photo' && <div class="ph-bg" aria-hidden="true"><img src={bg.photo} alt="" fetchpriority="high" /></div>}
   <div class="container">
     <slot name="top" />
     {label && <span class="eyebrow">{label}</span>}
@@ -25,6 +29,10 @@ const label = eyebrow || ui[lang].eyebrows?.[key] || '';
       var(--hero-grad);
     border-radius: 0 0 40px 40px;
   }
+  .ph-bg { position: absolute; inset: 0; }
+  .ph-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(17, 17, 20, .88) 0%, rgba(43, 19, 22, .7) 55%, rgba(143, 19, 23, .5) 100%); }
+  .page-head > :global(.container) { position: relative; z-index: 1; }
   .page-head h1 { color: #fff; font-size: clamp(1.9rem, 4.2vw, 2.9rem); margin-bottom: 12px; }
   .page-head p { color: var(--on-dark); max-width: 640px; }
 </style>

@@ -96,5 +96,28 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
     <main><slot /></main>
     <Footer />
     <WhatsAppButton />
+    <script>
+      // Efek fade-in: kartu bertanda .reveal muncul perlahan saat pertama kali terlihat
+      const initReveal = () => {
+        const items = document.querySelectorAll('.reveal:not(.in)');
+        if (!items.length) return;
+        if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('in')); return; }
+        const group = new Map();
+        items.forEach((el) => {
+          const n = group.get(el.parentElement) ?? 0;
+          el.style.setProperty('--i', String(n % 4));
+          group.set(el.parentElement, n + 1);
+        });
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        items.forEach((el) => io.observe(el));
+      };
+      document.addEventListener('astro:page-load', initReveal);
+    </script>
   </body>
 </html>

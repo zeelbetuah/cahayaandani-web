@@ -269,14 +269,191 @@ collections:
               - { label: Foto, name: image, widget: image }
               - { label: "Nama Lokasi (tampil kecil di pojok kanan atas hero)", name: label, widget: string, required: false }
               - { label: "Nama Lokasi (EN)", name: label_en, widget: string, required: false }
-          - { label: "Foto Latar Diam (1 foto landscape 1920x1080, di bawah 600 KB). Tampil diam di belakang Layanan Utama, Paket Tour Populer, dan Tentang Kami saat halaman digulir. Kosong = tanpa foto", name: backdropPhoto, widget: image, required: false }
-          - label: 'Foto Kartu "Mengapa Memilih" (5 foto, urut sesuai kartu 1 sampai 5)'
-            name: whyPhotos
-            widget: list
-            required: false
-            field: { label: Foto, name: image, widget: image }
           - label: 'Foto Lingkaran "Layanan Utama" (3 foto, urut: Sewa Mobil, Korporat, Paket Wisata)'
             name: servicePhotos
             widget: list
             required: false
             field: { label: Foto, name: image, widget: image }
+          - label: "Pengaturan Bagian Beranda (tampil/sembunyi, warna atau foto latar). Hero diatur di atas."
+            name: sections
+            widget: object
+            required: false
+            fields:
+              - label: "Mengapa Memilih Cahaya Andani?"
+                name: why
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Tampilkan bagian ini (matikan untuk menyembunyikan)", name: show, widget: boolean, default: true, required: false }
+                  - { label: "Latar bagian", name: bg, widget: select, default: default, required: false, options: [{ label: "Bawaan (krem)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Teks menyesuaikan otomatis", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x1080, di bawah 600 KB", name: photo, widget: image, required: false }
+                  - { label: "Foto diam (tidak ikut bergulir)", name: fixed, widget: boolean, default: true, required: false }
+              - label: "Layanan Utama Kami"
+                name: services
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Tampilkan bagian ini (matikan untuk menyembunyikan)", name: show, widget: boolean, default: true, required: false }
+                  - { label: "Latar bagian", name: bg, widget: select, default: default, required: false, options: [{ label: "Bawaan (krem)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Teks menyesuaikan otomatis", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x1080, di bawah 600 KB", name: photo, widget: image, required: false }
+                  - { label: "Foto diam (tidak ikut bergulir)", name: fixed, widget: boolean, default: true, required: false }
+              - label: "Pilihan Armada"
+                name: fleet
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Tampilkan bagian ini (matikan untuk menyembunyikan)", name: show, widget: boolean, default: true, required: false }
+                  - { label: "Latar bagian", name: bg, widget: select, default: default, required: false, options: [{ label: "Bawaan (krem)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Teks menyesuaikan otomatis", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x1080, di bawah 600 KB", name: photo, widget: image, required: false }
+                  - { label: "Foto diam (tidak ikut bergulir)", name: fixed, widget: boolean, default: true, required: false }
+              - label: "Paket Tour Populer"
+                name: tours
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Tampilkan bagian ini (matikan untuk menyembunyikan)", name: show, widget: boolean, default: true, required: false }
+                  - { label: "Latar bagian", name: bg, widget: select, default: default, required: false, options: [{ label: "Bawaan (krem)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Teks menyesuaikan otomatis", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x1080, di bawah 600 KB", name: photo, widget: image, required: false }
+                  - { label: "Foto diam (tidak ikut bergulir)", name: fixed, widget: boolean, default: true, required: false }
+              - label: "Ulasan Pelanggan"
+                name: reviews
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Tampilkan bagian ini (matikan untuk menyembunyikan)", name: show, widget: boolean, default: true, required: false }
+                  - { label: "Latar bagian", name: bg, widget: select, default: default, required: false, options: [{ label: "Bawaan (krem)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Teks menyesuaikan otomatis", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x1080, di bawah 600 KB", name: photo, widget: image, required: false }
+                  - { label: "Foto diam (tidak ikut bergulir)", name: fixed, widget: boolean, default: true, required: false }
+              - label: "Blok Blog (Artikel & Tips Perjalanan)"
+                name: blog
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Tampilkan bagian ini (matikan untuk menyembunyikan)", name: show, widget: boolean, default: true, required: false }
+                  - { label: "Latar bagian", name: bg, widget: select, default: default, required: false, options: [{ label: "Bawaan (krem)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Teks menyesuaikan otomatis", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x1080, di bawah 600 KB", name: photo, widget: image, required: false }
+                  - { label: "Foto diam (tidak ikut bergulir)", name: fixed, widget: boolean, default: true, required: false }
+              - label: "Tentang Kami"
+                name: about
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Tampilkan bagian ini (matikan untuk menyembunyikan)", name: show, widget: boolean, default: true, required: false }
+                  - { label: "Latar bagian", name: bg, widget: select, default: default, required: false, options: [{ label: "Bawaan (krem)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Teks menyesuaikan otomatis", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x1080, di bawah 600 KB", name: photo, widget: image, required: false }
+                  - { label: "Foto diam (tidak ikut bergulir)", name: fixed, widget: boolean, default: true, required: false }
+              - label: "Kontak"
+                name: contact
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Tampilkan bagian ini (matikan untuk menyembunyikan)", name: show, widget: boolean, default: true, required: false }
+                  - { label: "Latar bagian", name: bg, widget: select, default: default, required: false, options: [{ label: "Bawaan (krem)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Teks menyesuaikan otomatis", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x1080, di bawah 600 KB", name: photo, widget: image, required: false }
+                  - { label: "Foto diam (tidak ikut bergulir)", name: fixed, widget: boolean, default: true, required: false }
+      - name: tampilan-halaman
+        label: "Tampilan Halaman (Hero)"
+        file: src/content/tampilan-halaman.json
+        format: json
+        fields:
+          - label: "Pengaturan Umum (berlaku untuk hero semua halaman selain Beranda)"
+            name: umum
+            widget: object
+            required: false
+            fields:
+              - { label: "Latar hero", name: bg, widget: select, default: default, required: false, options: [{ label: "Bawaan (gradasi gelap merah)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+              - { label: "Warna latar (dipakai jika Latar = Warna). Pilih warna gelap, warna terang digelapkan otomatis agar menu terbaca", name: color, widget: color, required: false }
+              - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x600 atau lebih, di bawah 500 KB. Diberi lapisan gelap", name: photo, widget: image, required: false }
+          - label: "Pengaturan Per Halaman (menggantikan pengaturan umum untuk halaman itu)"
+            name: halaman
+            widget: object
+            required: false
+            fields:
+              - label: "Pilihan Armada (dan halaman detail mobil)"
+                name: fleet
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Latar hero halaman ini", name: bg, widget: select, default: inherit, required: false, options: [{ label: "Ikut pengaturan umum", value: inherit }, { label: "Bawaan (gradasi gelap merah)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Pilih warna gelap, warna terang digelapkan otomatis agar menu terbaca", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x600 atau lebih, di bawah 500 KB. Diberi lapisan gelap", name: photo, widget: image, required: false }
+              - label: "Paket Tour (dan halaman detail paket)"
+                name: tours
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Latar hero halaman ini", name: bg, widget: select, default: inherit, required: false, options: [{ label: "Ikut pengaturan umum", value: inherit }, { label: "Bawaan (gradasi gelap merah)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Pilih warna gelap, warna terang digelapkan otomatis agar menu terbaca", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x600 atau lebih, di bawah 500 KB. Diberi lapisan gelap", name: photo, widget: image, required: false }
+              - label: "Tentang Kami"
+                name: about
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Latar hero halaman ini", name: bg, widget: select, default: inherit, required: false, options: [{ label: "Ikut pengaturan umum", value: inherit }, { label: "Bawaan (gradasi gelap merah)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Pilih warna gelap, warna terang digelapkan otomatis agar menu terbaca", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x600 atau lebih, di bawah 500 KB. Diberi lapisan gelap", name: photo, widget: image, required: false }
+              - label: "Kontak"
+                name: contact
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Latar hero halaman ini", name: bg, widget: select, default: inherit, required: false, options: [{ label: "Ikut pengaturan umum", value: inherit }, { label: "Bawaan (gradasi gelap merah)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Pilih warna gelap, warna terang digelapkan otomatis agar menu terbaca", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x600 atau lebih, di bawah 500 KB. Diberi lapisan gelap", name: photo, widget: image, required: false }
+              - label: "FAQ"
+                name: faq
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Latar hero halaman ini", name: bg, widget: select, default: inherit, required: false, options: [{ label: "Ikut pengaturan umum", value: inherit }, { label: "Bawaan (gradasi gelap merah)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Pilih warna gelap, warna terang digelapkan otomatis agar menu terbaca", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x600 atau lebih, di bawah 500 KB. Diberi lapisan gelap", name: photo, widget: image, required: false }
+              - label: "Syarat & Ketentuan"
+                name: terms
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Latar hero halaman ini", name: bg, widget: select, default: inherit, required: false, options: [{ label: "Ikut pengaturan umum", value: inherit }, { label: "Bawaan (gradasi gelap merah)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Pilih warna gelap, warna terang digelapkan otomatis agar menu terbaca", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x600 atau lebih, di bawah 500 KB. Diberi lapisan gelap", name: photo, widget: image, required: false }
+              - label: "Blog (daftar dan artikel)"
+                name: blog
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Latar hero halaman ini", name: bg, widget: select, default: inherit, required: false, options: [{ label: "Ikut pengaturan umum", value: inherit }, { label: "Bawaan (gradasi gelap merah)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Pilih warna gelap, warna terang digelapkan otomatis agar menu terbaca", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x600 atau lebih, di bawah 500 KB. Diberi lapisan gelap", name: photo, widget: image, required: false }
+              - label: "Halaman Landing SEO"
+                name: landing
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { label: "Latar hero halaman ini", name: bg, widget: select, default: inherit, required: false, options: [{ label: "Ikut pengaturan umum", value: inherit }, { label: "Bawaan (gradasi gelap merah)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
+                  - { label: "Warna latar (dipakai jika Latar = Warna). Pilih warna gelap, warna terang digelapkan otomatis agar menu terbaca", name: color, widget: color, required: false }
+                  - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x600 atau lebih, di bawah 500 KB. Diberi lapisan gelap", name: photo, widget: image, required: false }

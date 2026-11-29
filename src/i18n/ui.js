@@ -53,7 +53,7 @@ export const ui = {
       },
       {
         title: 'Rental Korporat & Dinas',
-        icon: 'shield-check',
+        icon: 'building-2',
         link: { key: 'contact', label: 'Hubungi Kami' },
         points: [
           'Kontrak sewa jangka panjang (bulanan hingga tahunan) untuk perusahaan, BUMN, dan kementerian.',
@@ -330,7 +330,7 @@ export const ui = {
       },
       {
         title: 'Corporate & Government Rental',
-        icon: 'shield-check',
+        icon: 'building-2',
         link: { key: 'contact', label: 'Contact Us' },
         points: [
           'Long-term rental contracts (monthly to yearly) for companies, state-owned enterprises, and ministries.',

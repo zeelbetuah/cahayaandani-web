@@ -14,8 +14,7 @@ const u = ui[lang];
 const found = String(site.elfsightId ?? '').match(/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/i);
 const appId = found ? found[0] : null;
 ---
-<section id="ulasan">
-  <div class="container">
+<div class="container">
     <SectionHead eyebrow={u.reviews.eyebrow} title={u.reviews.title} />
 
     {appId ? (
@@ -34,8 +33,7 @@ const appId = found ? found[0] : null;
     {site.mapsUrl && (
       <p class="more"><a class="btn btn-accent" href={site.mapsUrl} target="_blank" rel="noopener">{u.reviews.maps} <Icon name="arrow-right" /></a></p>
     )}
-  </div>
-</section>
+</div>
 <style>
   .reviews-wrap { min-height: 220px; }
   .more { text-align: center; margin-top: 32px; }

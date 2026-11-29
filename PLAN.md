@@ -24,6 +24,7 @@ Kamu tidak perlu coding. Semua kode saya yang buat. Tugasmu: buat akun, siapkan 
 | 7a-7d | Tema baru (krem, kaca, Lora+Poppins), halaman detail armada/tour, blog | Tampilan dan SEO per halaman | SELESAI (v1.4.0) |
 | 8a | Landing SEO lokal (4 halaman, CMS), footer 5 kolom | Siap bersaing kata kunci lokal | SELESAI (v1.5.0) |
 | 8b | Panduan admin final, SETUP, README final | Dokumentasi | SELESAI |
+| 9 | Pengaturan tampilan lewat /admin (bagian Beranda, hero halaman), sembunyikan armada/tour, tombol dan efek | Pengelola bisa mengatur tampilan tanpa coding | SELESAI (v1.7.0) |
 
 Sisa daftar tunggu (setelah konten asli ada): cek kecepatan, teks alternatif foto, halaman 404; landing tambahan (Rental Mobil Lagoi, Sewa Hiace); artikel blog rutin; Google Search Console dan Business Profile (tugas pemilik, lihat `SEO-GUIDE.md`).
 

@@ -6,19 +6,20 @@ import Icon from '../components/Icon.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ReviewsWidget from '../components/ReviewsWidget.astro';
 import BlogHighlights from '../components/BlogHighlights.astro';
+import HomeSection from '../components/HomeSection.astro';
+import { posts } from '../data/blog.js';
 import { site, waLink, waMsg } from '../data/site.js';
 import { fleet } from '../data/fleet.js';
 import { tours } from '../data/tours.js';
-import { heroSlides, whyPhotos, servicePhotos, backdropPhoto } from '../data/beranda.js';
+import { heroSlides, servicePhotos } from '../data/beranda.js';
 import { getLang, ui, href, trList, tr } from '../i18n/index.js';
 
 const lang = getLang(Astro.url);
 const u = ui[lang];
 const h = u.home;
 const e = h.eyebrows;
-const featured = fleet.filter((c) => c.featured);
+const featured = fleet.filter((c) => c.featured).slice(0, 3);
 const featuredTours = tours.filter((t) => t.featured);
-const fx = backdropPhoto ? 'fx on-dark' : '';
 const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'label') || '' }));
 ---
 <Layout title={h.title} description={h.description}>
@@ -67,27 +68,22 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
     </div>
   </section>
 
-  <section>
+  <HomeSection name="why">
     <div class="container">
       <SectionHead eyebrow={e.why} title={h.why} />
-      <div class="why">
-        {u.whyUs.map((w, i) => (
-          <article class="why-card">
-            <div class="why-photo">
-              {whyPhotos[i]
-                ? <img src={whyPhotos[i]} alt={w.title} loading="lazy" />
-                : <div class="ph" aria-hidden="true"><Icon name={w.icon} size="3.4rem" /></div>}
-              <span class="num">{String(i + 1).padStart(2, '0')}</span>
-            </div>
-            <div class="why-body"><h3>{w.title}</h3><p class="muted">{w.text}</p></div>
-          </article>
+      <div class="why-grid">
+        {u.whyUs.map((w) => (
+          <div class="card reveal">
+            <span class="icon-badge"><Icon name={w.icon} size="1.5rem" /></span>
+            <h3>{w.title}</h3>
+            <p class="muted">{w.text}</p>
+          </div>
         ))}
       </div>
     </div>
-  </section>
+  </HomeSection>
 
-  <section id="layanan" class:list={['alt', fx]}>
-    {backdropPhoto && <div class="fxbg" aria-hidden="true"><img src={backdropPhoto} alt="" loading="lazy" /></div>}
+  <HomeSection name="services" id="layanan" tone="alt">
     <div class="container">
       <SectionHead eyebrow={e.services} title={h.services} />
       <div class="steps">
@@ -110,9 +106,9 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
         ))}
       </div>
     </div>
-  </section>
+  </HomeSection>
 
-  <section id="armada">
+  <HomeSection name="fleet" id="armada">
     <div class="container">
       <SectionHead eyebrow={e.fleet} title={h.fleet} />
       <div class="grid grid-3">
@@ -120,10 +116,9 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
       </div>
       <p class="more"><a class="btn btn-accent" href={href(lang, 'fleet')}>{h.fleetAll} <Icon name="arrow-right" /></a></p>
     </div>
-  </section>
+  </HomeSection>
 
-  <section id="paket-tour" class:list={['alt', fx]}>
-    {backdropPhoto && <div class="fxbg" aria-hidden="true"><img src={backdropPhoto} alt="" loading="lazy" /></div>}
+  <HomeSection name="tours" id="paket-tour" tone="alt">
     <div class="container">
       <SectionHead eyebrow={e.tours} title={h.tours} />
       <div class="grid grid-3">
@@ -131,14 +126,17 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
       </div>
       <p class="more"><a class="btn btn-accent" href={href(lang, 'tours')}>{h.toursAll} <Icon name="arrow-right" /></a></p>
     </div>
-  </section>
+  </HomeSection>
 
-  <ReviewsWidget />
+  <HomeSection name="reviews" id="ulasan">
+    <ReviewsWidget />
+  </HomeSection>
 
-  <BlogHighlights />
+  <HomeSection name="blog" tone="bento" hide={posts.length === 0}>
+    <BlogHighlights />
+  </HomeSection>
 
-  <section id="tentang" class:list={['alt', fx]}>
-    {backdropPhoto && <div class="fxbg" aria-hidden="true"><img src={backdropPhoto} alt="" loading="lazy" /></div>}
+  <HomeSection name="about" id="tentang" tone="alt">
     <div class="container narrow">
       <SectionHead eyebrow={e.about} title={h.about} />
       <p>{h.aboutP(site.legalName)}</p>
@@ -146,9 +144,9 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
       <p><strong>{h.motto}</strong> "{site.motto}"</p>
       <p><strong>{h.area}</strong> {trList(lang, site, 'areas').join(', ')}.</p>
     </div>
-  </section>
+  </HomeSection>
 
-  <section id="kontak">
+  <HomeSection name="contact" id="kontak">
     <div class="container narrow">
       <SectionHead eyebrow={e.contact} title={h.contact} />
       <div class="card contact">
@@ -159,7 +157,7 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
         <p><a class="btn btn-accent" href={href(lang, 'contact')}>{h.mapFull} <Icon name="arrow-right" /></a></p>
       </div>
     </div>
-  </section>
+  </HomeSection>
 
   <script>
     let heroTimer;
@@ -218,7 +216,11 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
 
 <style>
   /* ---------- Hero ---------- */
-  .hero { position: relative; overflow: hidden; background: var(--hero-grad); color: #fff; padding: calc(var(--header-h) + 60px) 0 84px; border-radius: 0 0 48px 48px; }
+  /* Tinggi hero +30% dari versi sebelumnya (628px desktop, 707px tablet, 1086px HP) */
+  .hero { position: relative; overflow: hidden; background: var(--hero-grad); color: #fff; padding: calc(var(--header-h) + 60px) 0 84px; border-radius: 0 0 48px 48px; min-height: 816px; display: flex; flex-direction: column; justify-content: center; }
+  .hero-in { width: 100%; }
+  @media (max-width: 1180px) { .hero { min-height: 919px; } }
+  @media (max-width: 800px) { .hero { min-height: 885px; } }
   .slides { position: absolute; inset: 0; }
   .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; transform: scale(1.04); }
   .slide.on { opacity: 1; transform: scale(1.1); transition: opacity 1.4s ease, transform 8s ease-out; }
@@ -237,37 +239,12 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
   .dot { width: 8px; height: 8px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .45); cursor: pointer; transition: width .25s, background .25s; padding: 0; }
   .dot.on { width: 22px; background: #fff; }
 
-  /* ---------- Foto latar diam (Layanan Utama, Paket Tour, Tentang Kami) ---------- */
-  .fx { position: relative; clip-path: inset(0); background: var(--ink-dark); color: var(--on-dark); }
-  .alt.fx { background: var(--ink-dark); }
-  .fxbg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-  .fxbg img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .fxbg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17, 17, 20, .74), rgba(43, 19, 22, .7)); }
-  .fx > .container { position: relative; z-index: 1; }
-  .fx :global(h2), .fx .step h3, .fx .narrow strong { color: #fff; }
-  .fx .step .icon-list, .fx .narrow p { color: var(--on-dark); }
-  .fx .circle .n { border-color: var(--ink-dark); }
-  .fx .step:not(:last-child)::after { border-top-color: rgba(255, 143, 148, .6); }
-
   /* ---------- Bagian umum ---------- */
-  .alt { background: var(--surface-alt); }
   .more { text-align: center; margin-top: 36px; }
   .narrow { max-width: 760px; }
   .narrow p { margin-bottom: 10px; }
   .contact p { margin-bottom: 8px; }
   .contact .icon { color: var(--accent); }
-
-  /* ---------- Mengapa memilih: kartu foto bernomor ---------- */
-  .why { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
-  .why-card { flex: 1 1 280px; max-width: 340px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid rgba(120, 80, 50, .06); transition: transform .2s, box-shadow .2s; }
-  .why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-  .why-photo { position: relative; aspect-ratio: 16 / 10; background: #222; }
-  .why-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, .35); background: radial-gradient(circle at 30% 20%, rgba(209, 42, 48, .5), transparent 60%), var(--hero-grad); }
-  .num { position: absolute; right: 16px; bottom: 6px; font-family: var(--font-head); font-weight: 700; font-size: 2.6rem; line-height: 1; color: rgba(255, 255, 255, .85); text-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
-  .why-body { padding: 20px 22px 24px; }
-  .why-body h3 { margin-bottom: 6px; }
-  .why-body p { font-size: .9rem; }
 
   /* ---------- Layanan utama: 3 lingkaran bernomor ---------- */
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
@@ -282,4 +259,18 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
     .steps { grid-template-columns: 1fr; gap: 44px; }
     .step:not(:last-child)::after { display: none; }
   }
+
+  /* HP: hero kira-kira satu layar, form dibuat ringkas */
+  @media (max-width: 560px) {
+    .hero { min-height: 100svh; padding: calc(var(--header-h) + 26px) 0 32px; border-radius: 0 0 32px 32px; }
+    .hero h1 { font-size: 1.65rem; margin-bottom: 10px; }
+    .sub { font-size: .92rem; margin-bottom: 18px; }
+    .cta { gap: 10px; margin-bottom: 20px; }
+    .cta .btn { padding: 10px 20px; font-size: .86rem; }
+    .booking { grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
+    .booking label:nth-child(-n+2), .booking .btn { grid-column: 1 / -1; }
+    .booking select, .booking input { padding: 8px 10px; font-size: .85rem; }
+    .booking .btn { padding: 11px 20px; }
+  }
+
 </style>
