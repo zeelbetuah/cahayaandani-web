@@ -16,6 +16,45 @@
       "label_en": ""
     }
   ],
+  "servicePhotos": [
+    "/armada/b02.jpg",
+    "/armada/01.jpg",
+    "/armada/b05.jpg"
+  ],
+  "sections": {
+    "why": null,
+    "services": {
+      "show": true,
+      "bg": "default",
+      "color": "",
+      "photo": "/armada/970534_720.jpg",
+      "fixed": true
+    },
+    "fleet": null,
+    "tours": {
+      "show": true,
+      "bg": "default",
+      "color": "",
+      "photo": "/armada/pasted-image-1795694643563.png",
+      "fixed": true
+    },
+    "reviews": null,
+    "blog": {
+      "show": true,
+      "bg": "default",
+      "color": "",
+      "photo": "/armada/pantai-trikora-ca001.jpg",
+      "fixed": true
+    },
+    "about": null,
+    "contact": {
+      "show": true,
+      "bg": "default",
+      "color": "",
+      "photo": "/armada/Bintan-Island-sampan-ca002b.jpg",
+      "fixed": true
+    }
+  },
   "backdropPhoto": "/armada/Bintan-Island-sampan-ca002b.jpg",
   "whyPhotos": [
     "/armada/b01.jpg",
@@ -23,6 +62,5 @@
     "/armada/b03.jpg",
     "/armada/b04.jpg",
     "/armada/b05.jpg"
-  ],
-  "servicePhotos": []
+  ]
 }
