@@ -1,19 +1,32 @@
 {
   "name": "Toyota Alphard",
+  "name_en": "Toyota Alphard",
   "category": "Premium MPV",
   "seats": 6,
   "transmission": "Automatic",
   "priceSelf": null,
   "priceDriver": 5000000,
-  "priceNote": "",
-  "suitable": "VVIP",
+  "priceNote": "Termasuk BBM",
+  "priceNote_en": "Petrol Included",
+  "suitable": "VVIP, Selebriti",
+  "suitable_en": "VVIP, Celebrity",
   "features": [
-    "Snack",
+    "Camilan",
     "Buah",
+    "Air Mineral"
+  ],
+  "features_en": [
+    "Snack",
+    "Fruits",
     "Mineral Water"
   ],
   "image": "/armada/pasted-image-1794919396759.png",
   "featured": true,
-  "dummy": true,
+  "dummy": false,
+  "published": true,
+  "seoTitle": "",
+  "seoTitle_en": "",
+  "seoDescription": "",
+  "seoDescription_en": "",
   "order": 1
 }
