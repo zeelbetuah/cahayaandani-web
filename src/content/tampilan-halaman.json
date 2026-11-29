@@ -1,4 +1,8 @@
 {
-  "umum": {},
-  "halaman": {}
+  "umum": {
+    "bg": "default",
+    "color": "",
+    "photo": "/armada/970534_720.jpg"
+  },
+  "halaman": null
 }
