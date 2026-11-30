@@ -7,7 +7,7 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../data/site.js';
 import { getLang, altPaths, pageKey, routes, ui, trList, tr } from '../i18n/index.js';
 
-const { title = '', description = '', image = '/og-image.png', schema = null } = Astro.props;
+const { title = '', description = '', image = '/og-image.png', schema = null, noindex = false } = Astro.props;
 const extraSchemas = (Array.isArray(schema) ? schema : schema ? [schema] : []).map((o) => JSON.stringify(o).replace(/</g, '\\u003c'));
 const lang = getLang(Astro.url);
 const fullTitle = !title ? site.name : title.includes(site.name) ? title : `${title} | ${site.name}`;
@@ -61,6 +61,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
     <ClientRouter />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

@@ -1,0 +1,139 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink, waMsg } from '../data/site.js';
+import { getLang, ui, href, altPaths, pageKey, tr, trList } from '../i18n/index.js';
+
+const lang = getLang(Astro.url);
+const u = ui[lang];
+const alt = altPaths(Astro.url);
+const idUrl = alt ? alt.id : '/';
+const enUrl = alt ? alt.en : '/en/';
+const current = pageKey(Astro.url);
+// Menu aktif: halaman yang sedang dibuka (menu berisi #anchor tidak pernah aktif)
+const isActive = (n) => !n.hash && n.key === current;
+---
+<div class="topbar" transition:name="site-topbar" transition:animate="none">
+  <div class="container topbar-in">
+    <span><Icon name="phone" /> {site.phones.join(' | ')}</span>
+    <span><Icon name="clock" /> {tr(lang, site, 'hours')}</span>
+    <span><Icon name="map-pin" /> {trList(lang, site, 'areas').join(' | ')}</span>
+  </div>
+</div>
+<header class="header" id="site-header" transition:name="site-header" transition:animate="none">
+  <div class="container wide header-in">
+    <a href={href(lang, 'home')} class="brand" aria-label={site.name}>
+      <img class="logo-light" src="/logo-white.png" alt={site.name} width="158" height="56" />
+      <img class="logo-dark" src="/logo.png" alt="" aria-hidden="true" width="158" height="56" />
+    </a>
+    <div class="mob">
+      <span class="lang lang-m" role="group" aria-label={u.common.switchLabel}>
+        <a href={idUrl} hreflang="id" lang="id" aria-current={lang === 'id' ? 'true' : undefined} class:list={[lang === 'id' && 'on']}>ID</a>
+        <a href={enUrl} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined} class:list={[lang === 'en' && 'on']}>EN</a>
+      </span>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg class="i-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      <svg class="i-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+    </button>
+    </div>
+    <nav class="nav" id="site-nav">
+      <div class="pill">
+        {u.nav.map((n) => (
+          <a class:list={['nl', isActive(n) && 'on']} href={href(lang, n.key, n.hash)} aria-current={isActive(n) ? 'page' : undefined}>{n.label}</a>
+        ))}
+      </div>
+      <div class="actions">
+        <span class="lang" role="group" aria-label={u.common.switchLabel}>
+          <a href={idUrl} hreflang="id" lang="id" aria-current={lang === 'id' ? 'true' : undefined} class:list={[lang === 'id' && 'on']}>ID</a>
+          <a href={enUrl} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined} class:list={[lang === 'en' && 'on']}>EN</a>
+        </span>
+        <a class="btn btn-wa" href={waLink(waMsg(lang))} target="_blank" rel="noopener"><Icon name="whatsapp" /> {u.common.waButton}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<script>
+  const getHeader = () => document.getElementById('site-header');
+  const syncScroll = () => getHeader()?.classList.toggle('scrolled', window.scrollY > 24);
+  const setOpen = (open) => {
+    const header = getHeader();
+    if (!header) return;
+    header.classList.toggle('open', open);
+    header.querySelector('.burger')?.setAttribute('aria-expanded', String(open));
+  };
+
+  window.addEventListener('scroll', syncScroll, { passive: true });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('astro:after-swap', () => {
+    setOpen(false);
+    syncScroll();
+  });
+
+  const bindHeader = () => {
+    const header = getHeader();
+    if (!header || header.dataset.bound) return;
+    header.dataset.bound = '1';
+    header.querySelector('.burger')?.addEventListener('click', () => setOpen(!header.classList.contains('open')));
+    header.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    syncScroll();
+  };
+
+  document.addEventListener('astro:page-load', bindHeader);
+  bindHeader();
+</script>
+<style>
+  .topbar { background: var(--ink-dark); color: var(--on-dark); font-size: .78rem; padding: 6px 0; }
+  .topbar-in { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center; }
+  .topbar .icon { color: #ff6b70; }
+  @media (max-width: 560px) { .topbar-in span:nth-child(n+2) { display: none; } }
+
+  /* Header melayang di atas banner (transparan), solid gelap saat digulir */
+  .header { position: sticky; top: 0; z-index: 40; height: var(--header-h); margin-bottom: calc(var(--header-h) * -1); color: #fff; --g: var(--glass); --gs: var(--glass-strong); --gb: var(--glass-border); --fg: #fff; transition: background .25s, box-shadow .25s, backdrop-filter .25s; }
+  .header.scrolled, .header.open { background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 2px 8px rgba(40, 20, 10, .10); border-bottom: 1px solid rgba(255, 255, 255, .6); color: var(--ink); --g: rgba(27, 27, 31, .06); --gs: rgba(27, 27, 31, .12); --gb: rgba(27, 27, 31, .14); --fg: var(--ink); }
+  .header.open { background: rgba(255, 255, 255, .94); }
+  .wide { max-width: 1320px; }
+  .header-in { height: var(--header-h); display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: 16px; }
+  .brand { display: block; line-height: 0; justify-self: start; }
+  .brand img { height: 44px; width: auto; max-width: none; flex-shrink: 0; }
+  .logo-dark { display: none; }
+  .header.scrolled .logo-light, .header.open .logo-light { display: none; }
+  .header.scrolled .logo-dark, .header.open .logo-dark { display: block; }
+  .mob { display: none; }
+  .burger { display: none; }
+  .nav { display: contents; }
+
+  .pill { display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 999px; background: var(--g); border: 1px solid var(--gb); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+  .pill a.nl { padding: 8px 15px; border-radius: 999px; font-size: .82rem; font-weight: 500; color: var(--fg); white-space: nowrap; transition: background .18s, color .18s; }
+  .pill a.nl:hover { background: var(--gs); }
+  .pill a.nl.on { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+
+  .actions { display: flex; align-items: center; gap: 12px; justify-self: end; }
+  .actions .btn { padding: 10px 20px; font-size: .84rem; white-space: nowrap; }
+  .actions .btn-wa, .actions .btn-wa:hover { background: linear-gradient(135deg, var(--green-light), var(--green)); color: #fff; border-color: transparent; box-shadow: 0 8px 20px rgba(21, 128, 61, .32); }
+  .actions .btn-wa:hover { filter: brightness(1.06); }
+  .lang { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--g); border: 1px solid var(--gb); }
+  .lang a { padding: 4px 11px; border-radius: 999px; font-size: .74rem; font-weight: 600; color: var(--fg); }
+  .lang a.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+  .lang a:not(.on):hover { background: var(--gs); }
+
+  /* Layar kecil: menu jadi tombol hamburger */
+  @media (max-width: 1360px) {
+    .header-in { display: flex; flex-wrap: wrap; align-content: flex-start; padding-top: 14px; }
+    .header { height: auto; min-height: var(--header-h); }
+    .header-in { height: auto; min-height: var(--header-h); justify-content: space-between; }
+    .brand { margin-top: 0; }
+    .mob { display: flex; align-items: center; gap: 10px; }
+    .nav .actions .lang { display: none; }
+    .lang-m { height: 44px; align-items: center; }
+    .lang-m a { padding: 7px 12px; }
+    .burger { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--g); border: 1px solid var(--gb); color: var(--fg); cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .burger .i-close { display: none; }
+    .header.open .burger .i-open { display: none; }
+    .header.open .burger .i-close { display: block; }
+    .nav { display: none; flex-basis: 100%; flex-direction: column; gap: 14px; padding: 6px 0 18px; max-height: calc(100vh - 150px); overflow-y: auto; }
+    .header.open .nav { display: flex; }
+    .pill { flex-direction: column; align-items: stretch; border-radius: 24px; padding: 8px; }
+    .pill a.nl { padding: 12px 16px; font-size: .95rem; }
+    .actions { justify-self: stretch; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .actions .btn { align-self: stretch; padding: 13px 20px; }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { waLink, waMsg } from '../data/site.js';
+import { href } from '../i18n/index.js';
+
+// Halaman 404 (dua bahasa). Cloudflare Pages menampilkan /404.html untuk alamat yang tidak ada.
+// Alamat berawalan /en/ menampilkan versi Inggris (diatur skrip di bawah).
+const text = {
+  id: { cls: 'l-id', h: 'Halaman tidak ditemukan', p: 'Alamat yang Anda buka tidak ada atau sudah dipindahkan. Silakan kembali ke beranda atau pilih menu di bawah ini.', home: 'Ke Beranda', fleet: 'Lihat Armada', tours: 'Lihat Paket Tour', wa: 'Hubungi Kami via WhatsApp' },
+  en: { cls: 'l-en', h: 'Page not found', p: 'The page you are looking for does not exist or has been moved. Go back to the home page or choose a link below.', home: 'Back to Home', fleet: 'View Fleet', tours: 'View Tour Packages', wa: 'Contact Us on WhatsApp' },
+};
+---
+<Layout title="404 | Halaman tidak ditemukan / Page not found" description="Halaman tidak ditemukan / Page not found" noindex>
+  <PageHead title="404" subtitle="Halaman tidak ditemukan / Page not found" eyebrow="Oops" />
+  <section>
+    <div class="container narrow">
+      {Object.entries(text).map(([lang, t]) => (
+        <div class:list={['nf', t.cls]}>
+          <span class="icon-badge"><Icon name="map-pin" size="1.5rem" /></span>
+          <h2>{t.h}</h2>
+          <p class="muted">{t.p}</p>
+          <div class="row">
+            <a class="btn btn-accent" href={href(lang, 'home')}>{t.home}</a>
+            <a class="btn btn-accent" href={href(lang, 'fleet')}>{t.fleet}</a>
+            <a class="btn btn-accent" href={href(lang, 'tours')}>{t.tours}</a>
+            <a class="btn btn-wa" href={waLink(waMsg(lang))} target="_blank" rel="noopener"><Icon name="whatsapp" /> {t.wa}</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <script is:inline>
+    if (location.pathname.indexOf('/en/') === 0 || location.pathname === '/en') document.documentElement.setAttribute('data-nf', 'en');
+  </script>
+</Layout>
+<style>
+  .narrow { max-width: 720px; }
+  .nf { text-align: center; display: grid; gap: 12px; justify-items: center; }
+  .nf h2 { margin: 0; }
+  .nf .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+  .l-en { display: none; }
+  :global(html[data-nf='en']) .l-id { display: none; }
+  :global(html[data-nf='en']) .l-en { display: grid; }
+</style>

@@ -25,10 +25,16 @@ const isActive = (n) => !n.hash && n.key === current;
       <img class="logo-light" src="/logo-white.png" alt={site.name} width="158" height="56" />
       <img class="logo-dark" src="/logo.png" alt="" aria-hidden="true" width="158" height="56" />
     </a>
+    <div class="mob">
+      <span class="lang lang-m" role="group" aria-label={u.common.switchLabel}>
+        <a href={idUrl} hreflang="id" lang="id" aria-current={lang === 'id' ? 'true' : undefined} class:list={[lang === 'id' && 'on']}>ID</a>
+        <a href={enUrl} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined} class:list={[lang === 'en' && 'on']}>EN</a>
+      </span>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
       <svg class="i-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
       <svg class="i-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
     </button>
+    </div>
     <nav class="nav" id="site-nav">
       <div class="pill">
         {u.nav.map((n) => (
@@ -91,6 +97,7 @@ const isActive = (n) => !n.hash && n.key === current;
   .logo-dark { display: none; }
   .header.scrolled .logo-light, .header.open .logo-light { display: none; }
   .header.scrolled .logo-dark, .header.open .logo-dark { display: block; }
+  .mob { display: none; }
   .burger { display: none; }
   .nav { display: contents; }
 
@@ -114,6 +121,10 @@ const isActive = (n) => !n.hash && n.key === current;
     .header { height: auto; min-height: var(--header-h); }
     .header-in { height: auto; min-height: var(--header-h); justify-content: space-between; }
     .brand { margin-top: 0; }
+    .mob { display: flex; align-items: center; gap: 10px; }
+    .nav .actions .lang { display: none; }
+    .lang-m { height: 44px; align-items: center; }
+    .lang-m a { padding: 7px 12px; }
     .burger { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--g); border: 1px solid var(--gb); color: var(--fg); cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
     .burger .i-close { display: none; }
     .header.open .burger .i-open { display: none; }
