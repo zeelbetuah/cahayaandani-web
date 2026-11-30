@@ -12,10 +12,12 @@
   "suitable_en": "",
   "features": [
     "AC",
-    "Audio",
-    "Irit BBM"
+    "Audio"
   ],
-  "features_en": [],
+  "features_en": [
+    "AC",
+    "Audi"
+  ],
   "image": "https://imgcdnblog.carbay.com/wp-content/uploads/2023/03/27081758/Toyota-agya-vs-honda-brio.jpeg",
   "featured": true,
   "dummy": false,
