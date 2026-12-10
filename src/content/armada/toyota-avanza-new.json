@@ -12,11 +12,15 @@
   "suitable_en": "Family Trip, Business Trip",
   "features": [
     "Air Mineral",
+    "AC",
+    "Audio",
     "Kursi Nyaman"
   ],
   "features_en": [
     "Mineral Water",
-    "Confortable Seat"
+    "AC",
+    "Audio",
+    "Comfortable Seats"
   ],
   "image": "https://d1g6w7sntckt92.cloudfront.net/public/images/color_option_images/aiW76LqZ2F7MwI9RutOamSKFpdUvGxKncEcJsMSD.png",
   "featured": false,
