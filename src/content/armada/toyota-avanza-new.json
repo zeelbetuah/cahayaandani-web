@@ -1,0 +1,30 @@
+{
+  "name": "Toyota Avanza (New)",
+  "name_en": "Toyota Avanza (New)",
+  "category": "MPV",
+  "seats": 7,
+  "transmission": "Automatic",
+  "priceSelf": null,
+  "priceDriver": 900000,
+  "priceNote": "Termasuk BBM",
+  "priceNote_en": "Petrol Included",
+  "suitable": "Perjalanan Keluarga, Perjalanan Bisnis",
+  "suitable_en": "Family Trip, Business Trip",
+  "features": [
+    "Air Mineral",
+    "Kursi Nyaman"
+  ],
+  "features_en": [
+    "Mineral Water",
+    "Confortable Seat"
+  ],
+  "image": "https://d1g6w7sntckt92.cloudfront.net/public/images/color_option_images/aiW76LqZ2F7MwI9RutOamSKFpdUvGxKncEcJsMSD.png",
+  "featured": false,
+  "dummy": false,
+  "published": true,
+  "seoTitle": "",
+  "seoTitle_en": "",
+  "seoDescription": "",
+  "seoDescription_en": "",
+  "order": 5
+}
