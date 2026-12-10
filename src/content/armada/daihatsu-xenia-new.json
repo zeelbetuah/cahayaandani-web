@@ -1,0 +1,28 @@
+{
+  "name": "Daihatsu Xenia (New)",
+  "name_en": "Daihatsu Xenia (New)",
+  "category": "MPV",
+  "seats": 7,
+  "transmission": "Automatic",
+  "priceSelf": null,
+  "priceDriver": 900000,
+  "priceNote": "Termasuk BBM",
+  "priceNote_en": "Petrol Included",
+  "suitable": "Perjalanan Keluarga, Perjalanan Bisnis",
+  "suitable_en": "Family Trip, Business Trip",
+  "features": [
+    "Air Mineral"
+  ],
+  "features_en": [
+    "Mineral Water"
+  ],
+  "image": "https://astradaihatsuyogyakarta.com/wp-content/uploads/2024/03/Xenia-1.3-M.png.webp",
+  "featured": false,
+  "dummy": false,
+  "published": true,
+  "seoTitle": "",
+  "seoTitle_en": "",
+  "seoDescription": "",
+  "seoDescription_en": "",
+  "order": 7
+}
