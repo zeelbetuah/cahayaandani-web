@@ -9,14 +9,18 @@
   "priceNote": "BBM tidak termasuk",
   "priceNote_en": "",
   "suitable": "Perjalanan dalam kota, pasangan, bisnis singkat",
-  "suitable_en": "",
+  "suitable_en": "Intra-city travel, couples, short business trips",
   "features": [
     "AC",
-    "Audio"
+    "Audio",
+    "Air Mineral",
+    "Kursi Nyaman"
   ],
   "features_en": [
     "AC",
-    "Audi"
+    "Audio",
+    "Mineral Water",
+    "Comfortable Seats"
   ],
   "image": "https://imgcdnblog.carbay.com/wp-content/uploads/2023/03/27081758/Toyota-agya-vs-honda-brio.jpeg",
   "featured": true,
