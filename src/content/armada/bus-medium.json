@@ -1,0 +1,28 @@
+{
+  "name": "Bus (Medium)",
+  "name_en": "Bus (Medium)",
+  "category": "Van",
+  "seats": 31,
+  "transmission": "Manual",
+  "priceSelf": null,
+  "priceDriver": 2500000,
+  "priceNote": "Termasuk BBM",
+  "priceNote_en": "Petrol Included",
+  "suitable": "Medium Group Trip",
+  "suitable_en": "Medium Group Trip",
+  "features": [
+    "Air Mineral"
+  ],
+  "features_en": [
+    "Mineral"
+  ],
+  "image": "/armada/Bus Medium.jpeg",
+  "featured": false,
+  "dummy": false,
+  "published": true,
+  "seoTitle": "",
+  "seoTitle_en": "",
+  "seoDescription": "",
+  "seoDescription_en": "",
+  "order": 15
+}
