@@ -1,0 +1,30 @@
+{
+  "name": "Innova Reborn",
+  "name_en": "Innova Reborn",
+  "category": "MPV",
+  "seats": 7,
+  "transmission": "Automatic",
+  "priceSelf": null,
+  "priceDriver": 1200000,
+  "priceNote": "Termasuk BBM",
+  "priceNote_en": "Petrol Included",
+  "suitable": "Perjalanan Keluarga, Trip Bisnis",
+  "suitable_en": "Family Trip, Business Trip",
+  "features": [
+    "Air Mineral",
+    "Kursin Nyaman"
+  ],
+  "features_en": [
+    "Mineral Water",
+    "Comfortable Seat"
+  ],
+  "image": "https://d1g6w7sntckt92.cloudfront.net/public/images/color_option_images/SqJHHohIUR1q42UKravETwc2x6Wq9WeCBcbYtYO8.png",
+  "featured": true,
+  "dummy": false,
+  "published": true,
+  "seoTitle": "",
+  "seoTitle_en": "",
+  "seoDescription": "",
+  "seoDescription_en": "",
+  "order": 6
+}
