@@ -12,11 +12,12 @@
   "suitable_en": "",
   "features": [
     "AC",
-    "Audio",
-    "Bagasi besar",
-    "Cocok rombongan"
+    "Audio"
   ],
-  "features_en": [],
+  "features_en": [
+    "AC",
+    "Audio"
+  ],
   "image": "https://d1g6w7sntckt92.cloudfront.net/public/images/car_gallery_images/B17HCQ4YCm6pCsdObfEETjYXYQJziN4YZokMuh0H.jpg",
   "featured": false,
   "dummy": false,
