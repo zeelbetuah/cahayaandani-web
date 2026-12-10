@@ -11,10 +11,16 @@
   "suitable": "Perjalanan Keluarga, Perjalanan Bisnis",
   "suitable_en": "Family Trip, Business Trip",
   "features": [
-    "Air Mineral"
+    "Air Mineral",
+    "AC",
+    "Audio",
+    "Kursi Nyaman"
   ],
   "features_en": [
-    "Mineral Water"
+    "Mineral Water",
+    "AC",
+    "Audio",
+    "Comfortable Seats"
   ],
   "image": "https://astradaihatsuyogyakarta.com/wp-content/uploads/2024/03/Xenia-1.3-M.png.webp",
   "featured": false,
