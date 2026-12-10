@@ -1,0 +1,32 @@
+{
+  "name": "Toyota Hiace Premio",
+  "name_en": "Toyota Hiace Premio",
+  "category": "Premium MPV",
+  "seats": 9,
+  "transmission": "Automatic",
+  "priceSelf": null,
+  "priceDriver": 2500000,
+  "priceNote": "",
+  "priceNote_en": "",
+  "suitable": "Premium Family & Business Trip",
+  "suitable_en": "Premium Family & Business Trip",
+  "features": [
+    "AC",
+    "Audio",
+    "Kursi Nyaman"
+  ],
+  "features_en": [
+    "AC",
+    "Audio",
+    "Comfortable Seats"
+  ],
+  "image": "https://d1g6w7sntckt92.cloudfront.net/public/images/color_option_images/jrchaMpJ9QGyryBy00kXCX5RWWrIFKYjXNuCenfy.png",
+  "featured": false,
+  "dummy": false,
+  "published": true,
+  "seoTitle": "",
+  "seoTitle_en": "",
+  "seoDescription": "",
+  "seoDescription_en": "",
+  "order": 7
+}
