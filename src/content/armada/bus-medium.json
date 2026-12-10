@@ -10,12 +10,8 @@
   "priceNote_en": "Petrol Included",
   "suitable": "Medium Group Trip",
   "suitable_en": "Medium Group Trip",
-  "features": [
-    "Air Mineral"
-  ],
-  "features_en": [
-    "Mineral"
-  ],
+  "features": [],
+  "features_en": [],
   "image": "/armada/Bus Medium.jpeg",
   "featured": false,
   "dummy": false,
