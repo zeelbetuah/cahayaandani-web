@@ -13,12 +13,18 @@
   "features": [
     "Camilan",
     "Buah",
-    "Air Mineral"
+    "Air Mineral",
+    "AC",
+    "Audio",
+    "Kursi Nyaman"
   ],
   "features_en": [
     "Snack",
     "Fruits",
-    "Mineral Water"
+    "Mineral Water",
+    "Air Conditioning",
+    "Audio",
+    "Comfortable Seats"
   ],
   "image": "/armada/pasted-image-1794919396759.png",
   "featured": true,
