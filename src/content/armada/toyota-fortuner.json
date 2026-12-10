@@ -8,8 +8,8 @@
   "priceDriver": 2000000,
   "priceNote": "Termasuk BBM",
   "priceNote_en": "Petrol Included",
-  "suitable": "Umum",
-  "suitable_en": "General",
+  "suitable": "Perjalanan Keluarga, Perjalanan Bisnis Premium",
+  "suitable_en": "Family Tril, Business Trip Premium",
   "features": [
     "Camilan",
     "Buah",
@@ -28,5 +28,5 @@
   "seoTitle_en": "",
   "seoDescription": "",
   "seoDescription_en": "",
-  "order": 11
+  "order": 3
 }
