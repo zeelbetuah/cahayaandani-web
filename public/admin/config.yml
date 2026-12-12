@@ -10,6 +10,10 @@ backend:
 site_url: https://cahayaandanibintantravel.com
 display_url: https://cahayaandanibintantravel.com
 
+# Logo di halaman login /admin (file ada di public/logo.png)
+logo:
+  src: /logo.png
+
 # Foto yang diunggah disimpan di public/armada dan tampil sebagai /armada/namafile
 media_folder: public/armada
 public_folder: /armada

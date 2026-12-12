@@ -5,6 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Admin - Cahaya Andani Rent Car &amp; Travel</title>
+    <script>
+      // Sembunyikan tombol "Sign In with GitHub" di halaman login.
+      // Login memakai Access Token (tombol GitHub memang tidak berfungsi di proyek ini).
+      // Hanya mengubah tampilan, tidak mempengaruhi login token.
+      (function () {
+        var queued = false;
+        function hideGithubButton() {
+          queued = false;
+          var buttons = document.querySelectorAll('button');
+          var onLoginScreen = false;
+          buttons.forEach(function (b) {
+            if (/token/i.test(b.textContent || '')) onLoginScreen = true;
+          });
+          if (!onLoginScreen) return;
+          buttons.forEach(function (b) {
+            var t = b.textContent || '';
+            if (/github/i.test(t) && !/token/i.test(t)) {
+              b.style.display = 'none';
+            }
+          });
+        }
+        function schedule() {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(hideGithubButton);
+        }
+        new MutationObserver(schedule).observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+        schedule();
+      })();
+    </script>
   </head>
   <body>
     <!-- Sveltia CMS, versi dikunci agar tidak berubah tiba-tiba -->
