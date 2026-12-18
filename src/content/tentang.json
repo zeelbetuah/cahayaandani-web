@@ -1,8 +1,15 @@
 {
+<<<<<<< HEAD
   "profil": "",
   "profil_en": "",
   "visi": "",
   "visi_en": "",
+=======
+  "profil": "CV Berkah Cahaya Andani adalah perusahaan jasa transportasi penyedia rental mobil dan paket perjalanan wisata berbasis di Tanjungpinang, Kepulauan Riau.",
+  "profil_en": "CV Berkah Cahaya Andani is a transportation service company that provides car rentals and travel packages, based in Tanjungpinang, Riau Islands.",
+  "visi": "Menjadi penyedia jasa transportasi dan pariwisata terbaik dan terpercaya di wilayah Kepulauan Riau dengan standar pelayanan VVIP.",
+  "visi_en": "To become the best and most trusted provider of transportation and tourism services in the Riau Islands region, with VVIP service standards.",
+>>>>>>> 13f41571e247edea70c11ff9dbd889b3455c868d
   "legalJudul": "",
   "legalJudul_en": "",
   "legal": "",
