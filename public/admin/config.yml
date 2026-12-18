@@ -273,6 +273,11 @@ collections:
               - { label: Foto, name: image, widget: image }
               - { label: "Nama Lokasi (tampil kecil di pojok kanan atas hero)", name: label, widget: string, required: false }
               - { label: "Nama Lokasi (EN)", name: label_en, widget: string, required: false }
+          - { label: "Sub teks hero (Indonesia). Kalimat di bawah judul utama. Kosongkan untuk teks bawaan", name: heroSub, widget: text, required: false }
+          - { label: "Sub teks hero (English). Kosongkan untuk memakai versi Indonesia/bawaan", name: heroSub_en, widget: text, required: false }
+          - { label: "Judul hero (Indonesia). Pisahkan dua baris dengan tanda |. Contoh: Sewa Mobil & Travel Terpercaya | di Tanjungpinang, Bintan & Batam. Kosongkan untuk judul bawaan", name: heroTitle, widget: text, required: false }
+          - { label: "Judul hero (English). Kosongkan untuk memakai versi Indonesia/bawaan", name: heroTitle_en, widget: text, required: false }
+          - { label: "Warna baris atas judul hero (baris sebelum tanda |)", name: heroTitleColor, widget: color, default: "#f6a800", required: false }
           - label: 'Foto Lingkaran "Layanan Utama" (3 foto, urut: Sewa Mobil, Korporat, Paket Wisata)'
             name: servicePhotos
             widget: list
@@ -461,3 +466,16 @@ collections:
                   - { label: "Latar hero halaman ini", name: bg, widget: select, default: inherit, required: false, options: [{ label: "Ikut pengaturan umum", value: inherit }, { label: "Bawaan (gradasi gelap merah)", value: default }, { label: "Warna", value: color }, { label: "Foto", value: photo }] }
                   - { label: "Warna latar (dipakai jika Latar = Warna). Pilih warna gelap, warna terang digelapkan otomatis agar menu terbaca", name: color, widget: color, required: false }
                   - { label: "Foto latar (dipakai jika Latar = Foto). Lanskap 1920x600 atau lebih, di bawah 500 KB. Diberi lapisan gelap", name: photo, widget: image, required: false }
+      - name: tentang
+        label: "Tentang Kami"
+        file: src/content/tentang.json
+        format: json
+        fields:
+          - { label: "Profil (Indonesia). Kosongkan untuk teks bawaan", name: profil, widget: text, required: false }
+          - { label: "Profil (English)", name: profil_en, widget: text, required: false }
+          - { label: "Visi (Indonesia). Kosongkan untuk teks bawaan", name: visi, widget: text, required: false }
+          - { label: "Visi (English)", name: visi_en, widget: text, required: false }
+          - { label: "Judul bagian tambahan (Indonesia). Contoh: Legalitas Usaha", name: legalJudul, widget: string, required: false }
+          - { label: "Judul bagian tambahan (English). Contoh: Business Legality", name: legalJudul_en, widget: string, required: false }
+          - { label: "Isi bagian tambahan (Indonesia). Contoh: nomor NIB, izin usaha, akta, NPWP. Kosongkan untuk menyembunyikan bagian ini", name: legal, widget: markdown, required: false }
+          - { label: "Isi bagian tambahan (English)", name: legal_en, widget: markdown, required: false }

@@ -5,6 +5,26 @@ import data from '../content/beranda.json';
 const img = (x) => (typeof x === 'string' ? x : x?.image) || '';
 
 export const heroSlides = (data.heroSlides ?? []).filter((s) => img(s));
+// Sub teks hero (boleh kosong = teks bawaan)
+export const heroSub = (lang) => {
+  const id = String(data.heroSub ?? '').trim();
+  const en = String(data.heroSub_en ?? '').trim();
+  return lang === 'en' ? en || id : id;
+};
+
+// Judul hero. Pemisah baris "|": teks sebelum "|" = baris atas (berwarna), sesudahnya = baris bawah.
+// Kosong = judul bawaan situs (hasil null).
+export const heroTitle = (lang) => {
+  const id = String(data.heroTitle ?? '').trim();
+  const en = String(data.heroTitle_en ?? '').trim();
+  const t = lang === 'en' ? en || id : id;
+  if (!t) return null;
+  const [a, ...rest] = t.split('|');
+  const c = String(data.heroTitleColor ?? '').trim().replace('#', '');
+  const color = /^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? '#' + c : '#f6a800';
+  return { line1: a.trim(), line2: rest.join('|').trim(), color };
+};
+
 export const servicePhotos = (data.servicePhotos ?? []).map(img);
 
 // Terang atau gelap sebuah warna (hex) untuk memilih warna teks

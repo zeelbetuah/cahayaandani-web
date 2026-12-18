@@ -84,6 +84,8 @@ Cara: buka terminal di folder proyek, jalankan, lalu commit dan push.
 | `node scripts/tambah-landing-cms.mjs` | Menu Landing SEO |
 | `node scripts/tambah-bagian-cms.mjs` | Pengaturan Bagian Beranda: tampil/sembunyi, warna atau foto latar tiap bagian (jalankan setelah `tambah-beranda-cms.mjs`). Menggantikan `tambah-latar-cms.mjs` yang tidak perlu dijalankan lagi |
 | `node scripts/tambah-hero-halaman-cms.mjs` | Menu Tampilan Halaman (Hero): warna atau foto banner halaman selain Beranda |
+| `node scripts/tambah-judul-hero-cms.mjs` | Kolom Judul hero (ID/EN) dan warna baris atas di Tampilan Beranda; juga menyambungkan `Home.astro` (jalankan setelah `tambah-tentang-cms.mjs`) |
+| `node scripts/tambah-tentang-cms.mjs` | Kolom Sub teks hero di Tampilan Beranda, dan menu Tentang Kami (profil, visi, legalitas) |
 | `node scripts/tambah-sembunyi-cms.mjs` | Sakelar "Tampilkan di website" di Armada dan Paket Tour |
 
 Cara memeriksa: setelah push dan Cloudflare selesai, muat ulang /admin. Menu atau kolom baru harus muncul.
@@ -130,6 +132,23 @@ Teks tetap situs (menu, tombol) ada di `src/i18n/ui.js`. Minta saya untuk mengub
 - **Warna:** pilih warna gelap. Warna terlalu terang otomatis digelapkan supaya menu putih di atas banner tetap terbaca.
 - **Foto:** lanskap lebar (sekitar 1920x600 atau lebih), di bawah 500 KB. Foto diberi lapisan gelap tipis.
 - Halaman detail mengikuti induknya: detail mobil mengikuti Armada, detail paket mengikuti Paket Tour, artikel mengikuti Blog.
+
+### 5.4c Judul hero, sub teks hero, dan halaman Tentang Kami
+
+**Judul hero (Beranda):** Tampilan Beranda > **Judul hero** (Indonesia dan English). Pisahkan dua baris dengan tanda `|`, contoh: `Sewa Mobil & Travel Terpercaya | di Tanjungpinang, Bintan & Batam`. Teks sebelum `|` menjadi baris atas dan warnanya diatur di kolom **Warna baris atas judul hero**; teks sesudahnya putih. Tanpa tanda `|` seluruh judul putih. Kosong = judul bawaan.
+
+**Sub teks hero (Beranda):** /admin > Pengaturan & Halaman > Tampilan Beranda > kolom **Sub teks hero** (Indonesia dan English). Kosong = memakai teks bawaan.
+
+**Tentang Kami:** /admin > Pengaturan & Halaman > **Tentang Kami**.
+
+| Kolom | Fungsi |
+|---|---|
+| Profil | Paragraf profil perusahaan. Kosong = teks bawaan |
+| Visi | Paragraf visi. Kosong = teks bawaan |
+| Judul bagian tambahan | Contoh: Legalitas Usaha. Kosong = "Legalitas & Informasi Tambahan" |
+| Isi bagian tambahan | Contoh: nomor NIB, izin usaha, akta pendirian, NPWP. Mendukung daftar (`- item`), tebal (`**teks**`), dan tautan. **Kosong = bagian ini tidak tampil** |
+
+Kolom English kosong = memakai versi Indonesia. Motto dan Cakupan Area tetap diambil dari menu Info Perusahaan.
 
 ### 5.5 Blog
 **Blog (Artikel)** > **Artikel Baru**. Artikel tampil di `/blog`, `/en/blog`, dan 4 yang terbaru di beranda.

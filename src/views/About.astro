@@ -4,25 +4,34 @@ import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import { site, waLink, waMsg } from '../data/site.js';
 import { getLang, ui, trList } from '../i18n/index.js';
+import { aboutContent } from '../data/tentang.js';
 
 const lang = getLang(Astro.url);
 const a = ui[lang].about;
+const c = aboutContent(lang);
 ---
 <Layout title={a.title} description={a.description}>
   <PageHead title={a.title} subtitle={site.motto} />
   <section>
     <div class="container narrow">
       <h2>{a.profile}</h2>
-      <p>{a.profileP(site.legalName)}</p>
+      <p>{c.profile || a.profileP(site.legalName)}</p>
 
       <h2>{a.vision}</h2>
-      <p>{a.visionP}</p>
+      <p>{c.vision || a.visionP}</p>
 
       <h2>{a.motto}</h2>
       <p>"{site.motto}"</p>
 
       <h2>{a.area}</h2>
       <p>{trList(lang, site, 'areas').join(', ')}.</p>
+
+      {c.legalHtml && (
+        <>
+          <h2>{c.legalTitle || (lang === 'en' ? 'Legality & Additional Information' : 'Legalitas & Informasi Tambahan')}</h2>
+          <div class="legal" set:html={c.legalHtml} />
+        </>
+      )}
     </div>
   </section>
 
@@ -45,4 +54,9 @@ const a = ui[lang].about;
   .center { text-align: center; }
   .alt { background: var(--surface-alt); }
   .cta { margin-top: 24px; }
+  .legal :global(p) { margin: 0 0 12px; line-height: 1.75; }
+  .legal :global(h3) { font-size: 1.05rem; margin: 18px 0 6px; }
+  .legal :global(ul), .legal :global(ol) { margin: 0 0 12px; padding-left: 22px; color: var(--text); }
+  .legal :global(li) { margin-bottom: 4px; color: var(--text); }
+  .legal :global(a) { color: var(--accent); text-decoration: underline; }
 </style>
