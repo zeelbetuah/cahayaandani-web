@@ -16,15 +16,10 @@
       "label_en": ""
     }
   ],
-  "heroSub": "Layanan penyewaan mobil lepas kunci, pengemudi profesional, hingga paket wisata & tamu korporat VVIP. We Prepare The Best For You.",
-  "heroSub_en": "Layanan penyewaan mobil lepas kunci, pengemudi profesional, hingga paket wisata & tamu korporat VVIP. We Prepare The Best For You.",
-  "heroTitle": "Sewa Mobil & Travel Terpercaya | di Tanjungpinang, Bintan & Batam",
-  "heroTitle_en": "Sewa Mobil & Travel Terpercaya | di Tanjungpinang, Bintan & Batam",
-  "heroTitleColor": "#f6a800",
   "servicePhotos": [
-    "/armada/b02.jpg",
-    "/armada/01.jpg",
-    "/armada/b05.jpg"
+    "/armada/IMG_0009.jpeg",
+    "/armada/54e95d7d-e9c1-42f9-91eb-8e2417bf8a7d.jpeg",
+    "/armada/ed299481-9a3d-4a39-a01d-417921200d86.jpeg"
   ],
   "sections": {
     "why": null,
@@ -61,6 +56,11 @@
     }
   },
   "backdropPhoto": "/armada/Bintan-Island-sampan-ca002b.jpg",
+  "heroSub": "Layanan penyewaan mobil lepas kunci, pengemudi profesional, hingga paket wisata & tamu korporat VVIP. We Prepare The Best For You.",
+  "heroSub_en": "Layanan penyewaan mobil lepas kunci, pengemudi profesional, hingga paket wisata & tamu korporat VVIP. We Prepare The Best For You.",
+  "heroTitle": "Sewa Mobil & Travel Terpercaya | di Tanjungpinang, Bintan & Batam",
+  "heroTitle_en": "Sewa Mobil & Travel Terpercaya | di Tanjungpinang, Bintan & Batam",
+  "heroTitleColor": "#f6a800",
   "whyPhotos": [
     "/armada/b01.jpg",
     "/armada/b02.jpg",
