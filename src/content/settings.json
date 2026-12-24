@@ -1,23 +1,26 @@
 {
   "name": "Cahaya Andani Rent Car & Travel",
   "legalName": "CV Berkah Cahaya Andani",
-  "motto": "We Prepare The Best For You",
+  "motto": "“We Prepare The Best For You”",
   "whatsapp": "6282385775444",
   "phones": [
     "(62) 823-8577-5444"
   ],
   "hours": "Layanan 24 Jam (Senin - Minggu)",
+  "hours_en": "",
   "address": "Perumahan Bandara Asri Blok C2 No. 25, Batu IX, Tanjungpinang Timur, Kota Tanjungpinang, Kepulauan Riau 29122",
   "areas": [
     "Tanjungpinang",
     "Pulau Bintan",
     "Batam"
   ],
+  "areas_en": [],
   "instagram": "cahaya_andani_rentcar_travel",
   "instagramUrl": "https://www.instagram.com/cahaya_andani_rentcar_travel/",
   "facebookUrl": "https://www.facebook.com/cahaya.andani.car.rent/",
   "mapsUrl": "https://maps.app.goo.gl/SaSbEM6yzGDKg1ZJ9",
   "startingPrice": "Rp250.000",
   "defaultMessage": "Halo Cahaya Andani, saya ingin bertanya mengenai ketersediaan unit sewa mobil / paket wisata Bintan.",
+  "defaultMessage_en": "",
   "elfsightId": "93fa008d-177f-4b48-92d8-2e8af3970d5f"
 }
