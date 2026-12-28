@@ -84,6 +84,8 @@ Cara: buka terminal di folder proyek, jalankan, lalu commit dan push.
 | `node scripts/tambah-landing-cms.mjs` | Menu Landing SEO |
 | `node scripts/tambah-bagian-cms.mjs` | Pengaturan Bagian Beranda: tampil/sembunyi, warna atau foto latar tiap bagian (jalankan setelah `tambah-beranda-cms.mjs`). Menggantikan `tambah-latar-cms.mjs` yang tidak perlu dijalankan lagi |
 | `node scripts/tambah-hero-halaman-cms.mjs` | Menu Tampilan Halaman (Hero): warna atau foto banner halaman selain Beranda |
+| `node scripts/tambah-kartu-cms.mjs` | Menu Kartu Beranda: atur kartu Mengapa Memilih dan Layanan Utama |
+| `node scripts/tambah-ulasan-cms.mjs` | Sakelar ulasan Google (Elfsight) on/off di Tampilan Beranda |
 | `node scripts/tambah-judul-hero-cms.mjs` | Kolom Judul hero (ID/EN) dan warna baris atas di Tampilan Beranda; juga menyambungkan `Home.astro` (jalankan setelah `tambah-tentang-cms.mjs`) |
 | `node scripts/tambah-tentang-cms.mjs` | Kolom Sub teks hero di Tampilan Beranda, dan menu Tentang Kami (profil, visi, legalitas) |
 | `node scripts/tambah-sembunyi-cms.mjs` | Sakelar "Tampilkan di website" di Armada dan Paket Tour |
@@ -149,6 +151,17 @@ Teks tetap situs (menu, tombol) ada di `src/i18n/ui.js`. Minta saya untuk mengub
 | Isi bagian tambahan | Contoh: nomor NIB, izin usaha, akta pendirian, NPWP. Mendukung daftar (`- item`), tebal (`**teks**`), dan tautan. **Kosong = bagian ini tidak tampil** |
 
 Kolom English kosong = memakai versi Indonesia. Motto dan Cakupan Area tetap diambil dari menu Info Perusahaan.
+
+### 5.4d Kartu Beranda (Mengapa Memilih dan Layanan Utama)
+
+/admin > Pengaturan & Halaman > **Kartu Beranda**. Berisi dua daftar. Tombol **Add** menambah kartu, ikon tempat sampah menghapus, tarik untuk menggeser urutan.
+
+| Daftar | Isi tiap kartu |
+|---|---|
+| Mengapa Memilih Cahaya Andani | Ikon, judul, isi (ID dan EN). Tampil di Beranda dan halaman Tentang Kami |
+| Layanan Utama Kami | Judul, foto lingkaran (kosong = foto urutan di Tampilan Beranda, lalu ikon), daftar poin (ikon, teks), tujuan dan teks tombol |
+
+Kolom English kosong = memakai versi Indonesia. Jika semua kartu dihapus, situs memakai teks bawaan. Nomor 1, 2, 3 pada layanan mengikuti urutan.
 
 ### 5.5 Blog
 **Blog (Artikel)** > **Artikel Baru**. Artikel tampil di `/blog`, `/en/blog`, dan 4 yang terbaru di beranda.

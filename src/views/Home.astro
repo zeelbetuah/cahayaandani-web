@@ -12,6 +12,7 @@ import { site, waLink, waMsg } from '../data/site.js';
 import { fleet } from '../data/fleet.js';
 import { tours } from '../data/tours.js';
 import { heroSlides, servicePhotos, heroSub, heroTitle } from '../data/beranda.js';
+import { whyCards, serviceCards } from '../data/kartu.js';
 import { getLang, ui, href, trList, tr } from '../i18n/index.js';
 
 const lang = getLang(Astro.url);
@@ -72,9 +73,9 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
   <HomeSection name="why">
     <div class="container">
       <SectionHead eyebrow={e.why} title={h.why} />
-      <div class="grid grid-3">
-        {u.whyUs.map((w) => (
-          <div class="card">
+      <div class="why-grid">
+        {whyCards(lang).map((w) => (
+          <div class="card reveal">
             <span class="icon-badge"><Icon name={w.icon} size="1.5rem" /></span>
             <h3>{w.title}</h3>
             <p class="muted">{w.text}</p>
@@ -88,11 +89,11 @@ const slides = heroSlides.map((s) => ({ image: s.image, label: tr(lang, s, 'labe
     <div class="container">
       <SectionHead eyebrow={e.services} title={h.services} />
       <div class="steps">
-        {u.services.map((s, i) => (
+        {serviceCards(lang).map((s, i) => (
           <div class="step">
             <div class="circle">
-              {servicePhotos[i]
-                ? <img src={servicePhotos[i]} alt={s.title} loading="lazy" />
+              {(s.photo || servicePhotos[i])
+                ? <img src={(s.photo || servicePhotos[i])} alt={s.title} loading="lazy" />
                 : <Icon name={s.icon} size="3.2rem" />}
               <span class="n">{i + 1}</span>
             </div>

@@ -6,13 +6,14 @@ import { site, testimonials } from '../data/site.js';
 import SectionHead from './SectionHead.astro';
 import Icon from './Icon.astro';
 import { getLang, ui, tr } from '../i18n/index.js';
+import { reviewsWidgetOn } from '../data/beranda.js';
 
 const lang = getLang(Astro.url);
 const u = ui[lang];
 
 // Ambil ID (format UUID) dari apa pun yang ditempel, misalnya "elfsight-app-xxxxxxxx-xxxx-...".
 const found = String(site.elfsightId ?? '').match(/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/i);
-const appId = found ? found[0] : null;
+const appId = found && reviewsWidgetOn ? found[0] : null;
 ---
 <div class="container">
     <SectionHead eyebrow={u.reviews.eyebrow} title={u.reviews.title} />

@@ -4,6 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import { site, waLink, waMsg } from '../data/site.js';
 import { getLang, ui, trList } from '../i18n/index.js';
+import { whyCards } from '../data/kartu.js';
 import { aboutContent } from '../data/tentang.js';
 
 const lang = getLang(Astro.url);
@@ -39,7 +40,7 @@ const c = aboutContent(lang);
     <div class="container">
       <h2 class="center">{a.strengths}</h2>
       <div class="why-grid">
-        {ui[lang].whyUs.map((w) => (
+        {whyCards(lang).map((w) => (
           <div class="card reveal"><span class="icon-badge"><Icon name={w.icon} size="24px" /></span><h3>{w.title}</h3><p class="muted">{w.text}</p></div>
         ))}
       </div>

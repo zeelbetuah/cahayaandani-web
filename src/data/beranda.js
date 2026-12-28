@@ -25,6 +25,9 @@ export const heroTitle = (lang) => {
   return { line1: a.trim(), line2: rest.join('|').trim(), color };
 };
 
+// Sakelar ulasan: false = pakai kartu testimoni manual (widget Elfsight tidak dipanggil)
+export const reviewsWidgetOn = data.reviewsWidgetOn !== false;
+
 export const servicePhotos = (data.servicePhotos ?? []).map(img);
 
 // Terang atau gelap sebuah warna (hex) untuk memilih warna teks

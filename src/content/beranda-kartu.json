@@ -1,0 +1,119 @@
+{
+  "why": [
+    {
+      "icon": "shield-check",
+      "title": "Layanan VVIP & Profesional",
+      "title_en": "Professional VVIP Service",
+      "text": "Berpengalaman menangani kunjungan dinas instansi pemerintah serta tamu VIP.",
+      "text_en": "Experienced in handling official visits by government agencies and VIP guests."
+    },
+    {
+      "icon": "car",
+      "title": "Armada Bersih & Terawat",
+      "title_en": "Clean, Well-Maintained Fleet",
+      "text": "Pilihan kendaraan dari City Car, Innova Reborn, hingga Hiace Commuter (14 seat).",
+      "text_en": "Choose from city cars and the Innova Reborn up to the Hiace Commuter (14 seats)."
+    },
+    {
+      "icon": "timer",
+      "title": "Layanan 24/7",
+      "title_en": "24/7 Service",
+      "text": "Siap melayani penjemputan bandara, pelabuhan, dan pemesanan kapan saja.",
+      "text_en": "Ready for airport and ferry terminal pickups and bookings at any time."
+    },
+    {
+      "icon": "wallet",
+      "title": "Harga Transparan",
+      "title_en": "Transparent Pricing",
+      "text": "Sewa mobil mulai dari Rp250.000.",
+      "text_en": "Car rental from Rp250,000."
+    },
+    {
+      "icon": "globe",
+      "title": "Mitra Wisata Internasional",
+      "title_en": "International Travel Partner",
+      "text": "Berpengalaman mendampingi wisatawan dari Singapura, Malaysia, dan negara lainnya.",
+      "text_en": "Experienced in assisting visitors from Singapore, Malaysia, and other countries."
+    }
+  ],
+  "services": [
+    {
+      "title": "Sewa Mobil Lepas Kunci & Driver",
+      "title_en": "Self-Drive & Chauffeur Car Rental",
+      "icon": "car",
+      "photo": "",
+      "points": [
+        {
+          "icon": "check",
+          "text": "Lepas Kunci (Self Drive): hemat dan fleksibel di Tanjungpinang dan Bintan.",
+          "text_en": "Self-Drive: economical and flexible around Tanjungpinang and Bintan."
+        },
+        {
+          "icon": "check",
+          "text": "Dengan Driver Profesional: aman, nyaman, paham rute lokal.",
+          "text_en": "With a Professional Driver: safe, comfortable, and knows the local roads."
+        },
+        {
+          "icon": "check",
+          "text": "Harga mulai Rp250.000/hari.",
+          "text_en": "Prices from Rp250,000/day."
+        }
+      ],
+      "linkKey": "fleet",
+      "linkLabel": "Lihat Armada",
+      "linkLabel_en": "View Fleet"
+    },
+    {
+      "title": "Rental Korporat & Dinas",
+      "title_en": "Corporate & Government Rental",
+      "icon": "shield-check",
+      "photo": "",
+      "points": [
+        {
+          "icon": "check",
+          "text": "Kontrak sewa jangka panjang (bulanan hingga tahunan) untuk perusahaan, BUMN, dan kementerian.",
+          "text_en": "Long-term rental contracts (monthly to yearly) for companies, state-owned enterprises, and ministries."
+        },
+        {
+          "icon": "check",
+          "text": "Layanan khusus penjemputan tamu penting VVIP/protokoler.",
+          "text_en": "Dedicated pickup service for VVIP/protocol guests."
+        }
+      ],
+      "linkKey": "contact",
+      "linkLabel": "Hubungi Kami",
+      "linkLabel_en": "Contact Us"
+    },
+    {
+      "title": "Paket Wisata One Day Trip Bintan",
+      "title_en": "Bintan One Day Trip Packages",
+      "icon": "tree-palm",
+      "photo": "",
+      "points": [
+        {
+          "icon": "landmark",
+          "text": "Vihara Patung 1000",
+          "text_en": "Thousand Buddha Temple"
+        },
+        {
+          "icon": "sun",
+          "text": "Gurun Pasir & Danau Biru Bintan",
+          "text_en": "Bintan Desert Sands & Blue Lake"
+        },
+        {
+          "icon": "waves",
+          "text": "Lagoi Bay Bintan",
+          "text_en": "Lagoi Bay Bintan"
+        },
+        {
+          "icon": "trees",
+          "text": "Wisata Mangrove Bintan",
+          "text_en": "Bintan Mangrove Tour"
+        }
+      ],
+      "linkKey": "tours",
+      "linkLabel": "Lihat Paket Tour",
+      "linkLabel_en": "View Tour Packages"
+    }
+  ]
+}

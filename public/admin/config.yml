@@ -278,6 +278,7 @@ collections:
           - { label: "Judul hero (Indonesia). Pisahkan dua baris dengan tanda |. Contoh: Sewa Mobil & Travel Terpercaya | di Tanjungpinang, Bintan & Batam. Kosongkan untuk judul bawaan", name: heroTitle, widget: text, required: false }
           - { label: "Judul hero (English). Kosongkan untuk memakai versi Indonesia/bawaan", name: heroTitle_en, widget: text, required: false }
           - { label: "Warna baris atas judul hero (baris sebelum tanda |)", name: heroTitleColor, widget: color, default: "#f6a800", required: false }
+          - { label: "Ulasan: tampilkan widget Google (Elfsight). Matikan untuk memakai kartu testimoni manual (menu Testimoni)", name: reviewsWidgetOn, widget: boolean, default: true, required: false }
           - label: 'Foto Lingkaran "Layanan Utama" (3 foto, urut: Sewa Mobil, Korporat, Paket Wisata)'
             name: servicePhotos
             widget: list
@@ -479,3 +480,41 @@ collections:
           - { label: "Judul bagian tambahan (English). Contoh: Business Legality", name: legalJudul_en, widget: string, required: false }
           - { label: "Isi bagian tambahan (Indonesia). Contoh: nomor NIB, izin usaha, akta, NPWP. Kosongkan untuk menyembunyikan bagian ini", name: legal, widget: markdown, required: false }
           - { label: "Isi bagian tambahan (English)", name: legal_en, widget: markdown, required: false }
+      - name: beranda-kartu
+        label: "Kartu Beranda (Mengapa Memilih & Layanan Utama)"
+        file: src/content/beranda-kartu.json
+        format: json
+        fields:
+          - label: "Kartu Mengapa Memilih Cahaya Andani (tampil di Beranda dan halaman Tentang Kami). Tambah, ubah, hapus, atau geser urutan"
+            name: why
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Ikon", name: icon, widget: select, default: shield-check, options: [{ label: "Mobil", value: car }, { label: "Perisai centang", value: shield-check }, { label: "Timer", value: timer }, { label: "Dompet", value: wallet }, { label: "Dunia", value: globe }, { label: "Bangunan/Vihara", value: landmark }, { label: "Matahari/Gurun", value: sun }, { label: "Ombak/Pantai", value: waves }, { label: "Pohon/Mangrove", value: trees }, { label: "Pohon palem", value: tree-palm }, { label: "Centang", value: check }, { label: "Jam", value: clock }, { label: "Orang", value: users }, { label: "Lokasi", value: map-pin }, { label: "Telepon", value: phone }] }
+              - { label: "Judul (Indonesia)", name: title, widget: string }
+              - { label: "Judul (English). Kosong = memakai versi Indonesia", name: title_en, widget: string, required: false }
+              - { label: "Isi (Indonesia)", name: text, widget: text, required: false }
+              - { label: "Isi (English)", name: text_en, widget: text, required: false }
+          - label: "Layanan Utama Kami (kartu bernomor di Beranda). Tambah, ubah, hapus, atau geser urutan"
+            name: services
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Judul (Indonesia)", name: title, widget: string }
+              - { label: "Judul (English). Kosong = memakai versi Indonesia", name: title_en, widget: string, required: false }
+              - { label: "Foto lingkaran (persegi, 600x600, di bawah 200 KB). Kosong = foto sesuai urutan di Tampilan Beranda, atau ikon", name: photo, widget: image, required: false }
+              - { label: "Ikon (dipakai jika tidak ada foto)", name: icon, widget: select, default: car, options: [{ label: "Mobil", value: car }, { label: "Perisai centang", value: shield-check }, { label: "Timer", value: timer }, { label: "Dompet", value: wallet }, { label: "Dunia", value: globe }, { label: "Bangunan/Vihara", value: landmark }, { label: "Matahari/Gurun", value: sun }, { label: "Ombak/Pantai", value: waves }, { label: "Pohon/Mangrove", value: trees }, { label: "Pohon palem", value: tree-palm }, { label: "Centang", value: check }, { label: "Jam", value: clock }, { label: "Orang", value: users }, { label: "Lokasi", value: map-pin }, { label: "Telepon", value: phone }] }
+              - label: "Daftar poin (tambah, ubah, hapus)"
+                name: points
+                widget: list
+                required: false
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Ikon", name: icon, widget: select, default: check, required: false, options: [{ label: "Mobil", value: car }, { label: "Perisai centang", value: shield-check }, { label: "Timer", value: timer }, { label: "Dompet", value: wallet }, { label: "Dunia", value: globe }, { label: "Bangunan/Vihara", value: landmark }, { label: "Matahari/Gurun", value: sun }, { label: "Ombak/Pantai", value: waves }, { label: "Pohon/Mangrove", value: trees }, { label: "Pohon palem", value: tree-palm }, { label: "Centang", value: check }, { label: "Jam", value: clock }, { label: "Orang", value: users }, { label: "Lokasi", value: map-pin }, { label: "Telepon", value: phone }] }
+                  - { label: "Teks (Indonesia)", name: text, widget: string }
+                  - { label: "Teks (English)", name: text_en, widget: string, required: false }
+              - { label: "Tombol mengarah ke", name: linkKey, widget: select, default: contact, options: [{ label: "Armada", value: fleet }, { label: "Paket Tour", value: tours }, { label: "Kontak", value: contact }, { label: "Tentang Kami", value: about }, { label: "Blog", value: blog }, { label: "FAQ", value: faq }, { label: "Syarat & Ketentuan", value: terms }, { label: "Beranda", value: home }] }
+              - { label: "Teks tombol (Indonesia)", name: linkLabel, widget: string, required: false }
+              - { label: "Teks tombol (English)", name: linkLabel_en, widget: string, required: false }
