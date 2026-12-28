@@ -31,7 +31,9 @@ const style = s.bg === 'color' ? `background:${s.color}` : undefined;
   .light :global(.step .icon-list), .light :global(.narrow > p), .light :global(.sub) { color: var(--on-dark); }
   .light :global(.card) { color: var(--text); }
   .light :global(.card h3) { color: var(--ink); }
-  .light :global(.circle .n) { border-color: var(--ink-dark); }
-  .light :global(.step:not(:last-child)::after) { border-top-color: rgba(255, 143, 148, .6); }
+  .light :global(.circle) { border-color: #fff; box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
+  .light :global(.circle .n) { background: #fff; color: var(--ink); border-color: var(--ink); }
+  .light :global(.step .icon-list), .light :global(.step .icon-list li), .light :global(.step .icon-list span), .light :global(.step .icon-list svg), .light :global(.step .icon-list .icon) { color: #fff; }
+  .light :global(.step:not(:last-child)::after) { border-top-color: rgba(255, 255, 255, .6); }
   @media (max-width: 820px) { .hs-bento { margin: 0 10px; } }
 </style>

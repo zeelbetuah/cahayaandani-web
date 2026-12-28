@@ -4,8 +4,5 @@ dist/
 .env
 .DS_Store
 
-# all files ending with .rsls
-*.rsls
-./*.rsls
-./*/*.rsls
-./*/*/*.rsls
+# all files ending with .rsls, including subfolders
+**/*.rsls
