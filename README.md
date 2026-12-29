@@ -3,7 +3,7 @@
 Website rental mobil & travel CV Berkah Cahaya Andani (Tanjungpinang, Bintan, Batam).
 Booking lewat WhatsApp. Dibangun dengan Astro (situs statis), diedit lewat Sveltia CMS, tayang di Cloudflare Pages.
 
-Versi saat ini: **v1.7.0**
+Versi saat ini: **v1.9.0**
 Situs online: https://cahayaandanibintantravel.com
 
 ## Status
@@ -25,8 +25,9 @@ Situs online: https://cahayaandanibintantravel.com
 | 8b | Panduan admin final, SETUP, README final | Selesai |
 | 9 | Pengaturan tampilan lewat /admin (bagian Beranda, hero halaman), sembunyikan armada/tour, tombol dan efek baru | Selesai |
 | 10 | Halaman 404, tombol bahasa mobile, sub teks dan judul hero, halaman Tentang Kami, sakelar ulasan, kartu Mengapa Memilih dan Layanan Utama lewat /admin | Selesai |
+| 11 | Kompresi foto: otomatis saat upload di /admin, dan skrip untuk foto lama | Selesai |
 
-Dokumen lain: `PLAN.md` (rencana), `SETUP.md` (menjalankan lokal), `CLOUDFLARE.md` (hosting), `ADMIN-GUIDE.md` (pakai /admin), `SEO-GUIDE.md` (Google Search Console dan Business Profile).
+Dokumen lain: `PLAN.md` (rencana), `SETUP.md` (menjalankan lokal), `CLOUDFLARE.md` (hosting), `ADMIN-GUIDE.md` (pakai /admin), `SEO-GUIDE.md` (Google Search Console dan Business Profile), `MEDIA-GUIDE.md` (foto dan video).
 
 ## Menjalankan lokal
 
@@ -56,6 +57,7 @@ src/pages/           halaman Indonesia (index, armada, paket-tour, ...) dan en/ 
 src/views/           isi tiap halaman (dipakai ID dan EN)
 src/i18n/            index.js (fungsi bahasa), ui.js (teks tetap ID/EN), en-draft.js (draf terjemahan data)
 scripts/             tambah-kolom-en.mjs, tambah-beranda-cms.mjs, tambah-seo-cms.mjs, tambah-blog-cms.mjs, tambah-landing-cms.mjs, tambah-sembunyi-cms.mjs, tambah-bagian-cms.mjs, tambah-hero-halaman-cms.mjs (jalankan sekali, menambah ke config CMS), tambah-tentang-cms.mjs, tambah-judul-hero-cms.mjs, tambah-ulasan-cms.mjs, tambah-kartu-cms.mjs
+                     tambah-kompres-cms.mjs (sekali jalan: kompresi upload), kompres-foto.mjs (kecilkan foto lama, boleh diulang)
 src/content/tampilan-halaman.json  latar hero halaman selain Beranda (umum + per halaman)
 src/content/landing/   satu file = satu halaman landing SEO (alamat = nama file)
 src/content/blog/      satu file = satu artikel (Markdown di dalam JSON)
@@ -109,6 +111,7 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | v1.6.0 | Dokumentasi final: ADMIN-GUIDE ditulis ulang, SETUP, PLAN, SEO-GUIDE, README |
 | v1.7.0 | Pengaturan bagian Beranda dan hero halaman di /admin, sembunyikan armada/tour, tombol putih, fade-in, header dan hero disesuaikan |
 | v1.8.0 | Halaman 404, tombol bahasa di mobile, judul dan sub teks hero, Tentang Kami, sakelar ulasan, dan kartu Beranda bisa diatur lewat /admin |
+| v1.9.0 | Kompresi foto (upload /admin dan foto lama), MEDIA-GUIDE |
 
 ## Jam kerja (perkiraan dari waktu pesan)
 
@@ -131,11 +134,18 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | 26 Nov malam | Sesi 8b: dokumentasi final, update | sekitar 20 menit |
 | 28 Nov | Sembunyikan armada/tour, perbaikan skrip, gambar pratinjau, foto latar | sekitar 35 menit |
 | 29 Nov | Sesi 9a-9b (bagian Beranda, hero halaman), tinggi hero/header, tombol, fade-in, update | sekitar 1 jam 55 menit |
-| **Total** | | **sekitar 10 jam 10 menit** |
+| 29 Des | Kompresi foto, perbaikan versi Astro, update | sekitar 30 menit |
+| **Total** | | **sekitar 10 jam 40 menit** |
 
 Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
 
 ## Change log
+
+### v1.9.0 - Kompresi foto
+- Upload di /admin otomatis menjadi WebP, maksimal 1920 px (`scripts/tambah-kompres-cms.mjs`).
+- Foto lama dikecilkan dengan `scripts/kompres-foto.mjs`; nama dan format tetap, asli disalin ke `foto-asli/` (tidak ikut GitHub).
+- Tambah `MEDIA-GUIDE.md`. File kompresi sudah ikut terkirim di commit v1.8.0.
+- Jangan jalankan `npm audit fix --force`: bisa menurunkan versi Astro.
 
 ### v1.8.0 - Teks utama dan kartu Beranda lewat /admin
 - Halaman 404 dua bahasa (`404.astro`, noindex). Tombol ID | EN di mobile berada di kiri hamburger.
