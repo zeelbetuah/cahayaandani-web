@@ -24,6 +24,7 @@ Situs online: https://cahayaandanibintantravel.com
 | 8a | Landing SEO lokal (4 halaman, CMS), footer 5 kolom | Selesai |
 | 8b | Panduan admin final, SETUP, README final | Selesai |
 | 9 | Pengaturan tampilan lewat /admin (bagian Beranda, hero halaman), sembunyikan armada/tour, tombol dan efek baru | Selesai |
+| 10 | Halaman 404, tombol bahasa mobile, sub teks dan judul hero, halaman Tentang Kami, sakelar ulasan, kartu Mengapa Memilih dan Layanan Utama lewat /admin | Selesai |
 
 Dokumen lain: `PLAN.md` (rencana), `SETUP.md` (menjalankan lokal), `CLOUDFLARE.md` (hosting), `ADMIN-GUIDE.md` (pakai /admin), `SEO-GUIDE.md` (Google Search Console dan Business Profile).
 
@@ -54,7 +55,7 @@ src/pages/sitemap.xml.js  peta situs ID+EN otomatis
 src/pages/           halaman Indonesia (index, armada, paket-tour, ...) dan en/ (fleet, tours, about, ...); hanya pembungkus tipis
 src/views/           isi tiap halaman (dipakai ID dan EN)
 src/i18n/            index.js (fungsi bahasa), ui.js (teks tetap ID/EN), en-draft.js (draf terjemahan data)
-scripts/             tambah-kolom-en.mjs, tambah-beranda-cms.mjs, tambah-seo-cms.mjs, tambah-blog-cms.mjs, tambah-landing-cms.mjs, tambah-sembunyi-cms.mjs, tambah-bagian-cms.mjs, tambah-hero-halaman-cms.mjs (jalankan sekali, menambah ke config CMS)
+scripts/             tambah-kolom-en.mjs, tambah-beranda-cms.mjs, tambah-seo-cms.mjs, tambah-blog-cms.mjs, tambah-landing-cms.mjs, tambah-sembunyi-cms.mjs, tambah-bagian-cms.mjs, tambah-hero-halaman-cms.mjs (jalankan sekali, menambah ke config CMS), tambah-tentang-cms.mjs, tambah-judul-hero-cms.mjs, tambah-ulasan-cms.mjs, tambah-kartu-cms.mjs
 src/content/tampilan-halaman.json  latar hero halaman selain Beranda (umum + per halaman)
 src/content/landing/   satu file = satu halaman landing SEO (alamat = nama file)
 src/content/blog/      satu file = satu artikel (Markdown di dalam JSON)
@@ -88,6 +89,7 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 - SEO: lihat `SEO-GUIDE.md`. Pemilik perlu mendaftar di Google Search Console dan melengkapi Google Business Profile.
 - `public/admin/config.yml`: `repo:` harus berisi `USERNAME-GITHUB/cahayaandani-web` (bukan `GANTI-USERNAME`).
 - Pembayaran online dan kalender ketersediaan tidak termasuk.
+- Ulasan Google: sakelar "Ulasan: tampilkan widget Google (Elfsight)" di Tampilan Beranda. Mati = testimoni manual. Elfsight gratis dibatasi 200 views/bulan, setelah habis widget kosong sampai bulan berikutnya.
 
 ## Versi
 
@@ -106,6 +108,7 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 | v1.5.0 | Landing SEO lokal (4 halaman ID/EN, CMS), footer 5 kolom, perbaikan logo header |
 | v1.6.0 | Dokumentasi final: ADMIN-GUIDE ditulis ulang, SETUP, PLAN, SEO-GUIDE, README |
 | v1.7.0 | Pengaturan bagian Beranda dan hero halaman di /admin, sembunyikan armada/tour, tombol putih, fade-in, header dan hero disesuaikan |
+| v1.8.0 | Halaman 404, tombol bahasa di mobile, judul dan sub teks hero, Tentang Kami, sakelar ulasan, dan kartu Beranda bisa diatur lewat /admin |
 
 ## Jam kerja (perkiraan dari waktu pesan)
 
@@ -133,6 +136,15 @@ Aturan penting: isi `src/content/` diubah lewat /admin, jangan ditimpa dari komp
 Rentang kalender: 3 Nov 23:25 sampai 21 Nov 16:39 (sekitar 17,7 hari). Waktu kerja di luar chat (setup GitHub/Cloudflare, uji lokal, pengumpulan konten) tidak terhitung.
 
 ## Change log
+
+### v1.8.0 - Teks utama dan kartu Beranda lewat /admin
+- Halaman 404 dua bahasa (`404.astro`, noindex). Tombol ID | EN di mobile berada di kiri hamburger.
+- Beranda: judul hero (baris atas berwarna, pemisah `|`) dan sub teks hero diatur di Tampilan Beranda (`tambah-judul-hero-cms.mjs`).
+- Menu Tentang Kami: profil, visi, dan bagian tambahan legalitas, ID/EN (`tambah-tentang-cms.mjs`, `src/data/tentang.js`).
+- Sakelar ulasan widget Elfsight on/off (`tambah-ulasan-cms.mjs`).
+- Menu Kartu Beranda: kartu Mengapa Memilih (juga di Tentang) dan Layanan Utama bisa ditambah, diubah, dihapus, digeser (`tambah-kartu-cms.mjs`, `src/data/kartu.js`).
+- Bagian bertema gelap: lingkaran layanan dan angka putih, teks putih.
+- Perbaikan: `Home.astro` yang sempat mundur ke versi lama (kartu rata kiri, tanpa fade) dikembalikan.
 
 ### v1.7.0 - Pengaturan tampilan lewat /admin dan penyempurnaan
 - Sembunyikan armada dan paket tour: sakelar "Tampilkan di website" (`tambah-sembunyi-cms.mjs`). Data tetap tersimpan, halaman detail dan sitemap ikut hilang.

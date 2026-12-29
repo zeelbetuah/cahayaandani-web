@@ -20,6 +20,20 @@ public_folder: /armada
 
 locale: id
 
+# Kompresi otomatis saat upload: diubah ke WebP, sisi terpanjang maks. 1920 px
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 80
+          width: 1920
+          height: 1920
+        svg:
+          optimize: true
+
 collections:
   # ---------------------------------------------------------------
   # ARMADA: satu file per mobil
